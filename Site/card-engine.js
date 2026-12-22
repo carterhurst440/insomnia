@@ -30,7 +30,7 @@ const FRAME=lock({
  text:{x:70,width:858,size:39,min:33,leading:10,lines:2,maxGrow:196},
  label:{y:1018,size:30},
  basic:{rim:24,radius:46,art:[24,24,952,932],panel:956,rules:[1094,1211],footer:1296},
- first:{border:18,radius:41,art:[0,0,1000,1400],panel:884,rules:[1087,1213],footer:1306},
+ first:{border:18,radius:41,art:[0,0,1000,1400],rules:[1087,1213],footer:1306},
  dark:{art:[0,146,1000,864],panel:1002,rules:[1094,1211],footer:1310}
 })
 
@@ -53,6 +53,7 @@ function grain(dark){
  for(let j=0,seed=191;j<17500;j++){seed=seed*16807%2147483647;const x=W*seed/2147483647;seed=seed*16807%2147483647;c.fillRect(x,H*seed/2147483647,1+j%3,1.4)}
  return grains[dark]=g
 }
+const EDGE='#0d0a10'
 const typeOf=nature=>{const n=(nature||'').split('/')[0].trim().toLowerCase();return Object.keys(TYPES).find(k=>k.toLowerCase()===n)}
 
 /* i: template index in kinds. d: {v:[name,type,meta,move,effect,more,second,aura,serial],mode,zoom,x,y}
@@ -71,15 +72,21 @@ function draw(cv,i,d,art,frame=false){
 
  function rect(x,y,w,h,f){c.fillStyle=f;c.fillRect(x,y,w,h)}
  // Long words get a smaller size instead of being squeezed.
+ // Full art has no tint. Each letter carries its own dark edge instead, so the art keeps its color.
+ function edge(t,x,y,s){
+  if(!first)return
+  c.save();c.lineJoin='round';c.strokeStyle=EDGE;c.lineWidth=Math.max(8,s*.24);c.shadowColor=EDGE;c.shadowBlur=14;c.shadowOffsetX=c.shadowOffsetY=0
+  c.strokeText(t,x,y);c.strokeText(t,x,y);c.restore()
+ }
  function txt(t,x,y,s,w,k=ink,align='left',font=s=>'bold '+s+'px '+FONT.display){
   c.textAlign=align;c.fillStyle=k;c.font=font(s)
   while(c.measureText(t).width>w&&s>14)c.font=font(--s)
-  c.fillText(t,x,y)
+  edge(t,x,y,s);c.fillText(t,x,y)
  }
  function caps(t,x,y,s,w,k=accent,align='left'){if(!(frame&&t===nature))txt(t.toUpperCase(),x,y,s,w,k,align)}
  function circle(x,y,r,k,l=0){c.beginPath();c.arc(x,y,r,0,2*p);if(l){c.strokeStyle=k;c.lineWidth=l;c.stroke()}else{c.fillStyle=k;c.fill()}}
- function stroke(a,k,l=3){c.beginPath();for(let j=0;j<a.length;j+=2)c.lineTo(a[j],a[j+1]);c.strokeStyle=k;c.lineWidth=l;c.stroke()}
- function star(x,y,s,k){c.beginPath();for(let j=0;j<8;j++){const r=j%2?s*.27:s;c.lineTo(x+r*Math.sin(p*j/4),y+r*Math.cos(p*j/4))}c.fillStyle=k;c.fill()}
+ function stroke(a,k,l=3){c.beginPath();for(let j=0;j<a.length;j+=2)c.lineTo(a[j],a[j+1]);if(first){c.strokeStyle=EDGE;c.lineWidth=l+6;c.stroke()}c.strokeStyle=k;c.lineWidth=l;c.stroke()}
+ function star(x,y,s,k){c.beginPath();for(let j=0;j<8;j++){const r=j%2?s*.27:s;c.lineTo(x+r*Math.sin(p*j/4),y+r*Math.cos(p*j/4))}c.closePath();if(first){c.strokeStyle=EDGE;c.lineWidth=8;c.lineJoin='round';c.stroke()}c.fillStyle=k;c.fill()}
  function fade(y,h,a,b){const g=c.createLinearGradient(0,y,0,y+h);g.addColorStop(0,paper+a);g.addColorStop(1,paper+b);rect(0,y,W,h,g)}
 
  // Text block. The footer never moves. Extra lines push the panel up over the art.
@@ -104,7 +111,7 @@ function draw(cv,i,d,art,frame=false){
   if(grow<=T.maxGrow||size<=T.min)break
  }
  const ok=grow<=T.maxGrow;grow=Math.min(grow,T.maxGrow)
- function paragraph(rows,y){rows.forEach((line,j)=>{let x=T.x;for(const [word,len,f,col] of line){c.font=f;c.fillStyle=col;c.textAlign='left';c.fillText(word,x,y+j*step);x+=len+size*.26}})}
+ function paragraph(rows,y){rows.forEach((line,j)=>{let x=T.x;for(const [word,len,f,col] of line){c.font=f;c.fillStyle=col;c.textAlign='left';edge(word,x,y+j*step,size);c.fillText(word,x,y+j*step);x+=len+size*.26}})}
  function editionLabel(){
   const tag=kinds[i].toUpperCase().split('').join(' '),y=FRAME.label.y-grow
   c.font='bold '+FRAME.label.size+'px '+FONT.display
@@ -124,11 +131,7 @@ function draw(cv,i,d,art,frame=false){
 
  if(first){
   if(show){rect(0,0,W,H,'#321532');paint()}
-  const glow=(y,h,stops)=>{const g=c.createLinearGradient(0,y,0,y+h);for(const [pos,alpha] of stops)g.addColorStop(pos,'#220c32'+alpha);rect(0,y,W,h,g)}
-  glow(0,214,[[0,'ef'],[.49,'aa'],[1,'00']])
-  const span=516+grow
-  glow(F.panel-grow,span,[[0,'00'],[124/span,'d9'],[(273+grow)/span,'e9'],[1,'fc']])
-  c.strokeStyle=accent;c.lineWidth=3;c.beginPath();c.roundRect(F.border,F.border,964,1364,F.radius);c.stroke()
+  c.beginPath();c.roundRect(F.border,F.border,964,1364,F.radius);c.strokeStyle=EDGE+'b0';c.lineWidth=8;c.stroke();c.strokeStyle=accent;c.lineWidth=3;c.stroke()
   c.fillStyle=type?TYPES[type].color:'#651137';c.beginPath();c.moveTo(62,0);c.lineTo(174,0);c.lineTo(174,96);c.arc(118,96,56,0,p);c.fill()
   icon(c,type,118,89)
   c.save();c.shadowColor='#200725';c.shadowBlur=11

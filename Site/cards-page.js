@@ -1,7 +1,7 @@
 // Cards tab. Runs at build time through export.cjs.
 const templateSet=[
  ['basic','Basic','Gray rim, square art window, ivory text panel, epithet in the footer.'],
- ['first-thought','First Thought','Gold line border, art to every edge, origin year in the footer.'],
+ ['first-thought','First Thought','Full art to every edge with no tint, gold line border, origin year in the footer.'],
  ['zeitgeist','Zeitgeist','Black field, gold footer, trigger line, Zeitgeist name in the footer.']]
 const shot=(attrs,label)=>`<button class="shot" ${attrs} aria-label="Enlarge ${label}"><img alt="${label}" width="500" height="700"></button>`
 const typeCard=name=>`<figure class="typecard"><div class="tab" style="background:${palette.natures[name]}"><img src="brand/${name}-White.svg" alt=""></div><figcaption><b>${name}</b><code>${palette.natures[name]}</code><span class="files"><a download href="brand/${name}-White.svg">White</a><a download href="brand/${name}.svg">Color</a></span></figcaption></figure>`
