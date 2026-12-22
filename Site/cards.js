@@ -20,6 +20,6 @@ const cardSet=[
  {id:'andor-zeitgeist',template:'zeitgeist',status:'draft',name:'Andor',type:'Hallucination  /  Wonder',aura:30,serial:'ZG  ·  001',title:'The Indivisible',
   ability:'One Wingbeat',text:'Andor shields an ally and strikes across the arena in a single pass.',
   ability2:'Trigger',text2:'Both sides of the crowd chant different names in the same rhythm.',
-  art:'cards/andor-zeitgeist.webp',crop:{fit:'contain',zoom:1.22}}
+  art:'cards/andor-zeitgeist.webp',crop:{fit:'contain'}}
 ]
 if(typeof module!=='undefined')module.exports=cardSet

@@ -64,6 +64,10 @@ node export.cjs
 
 Then open `Site/index.html`. Use a local server to see the Cards tab, since browsers block drawing local image files. More detail is in `Site/README.md`.
 
+## Root Designs and cards
+
+**Root Designs** are the core look of each Somni, without any card design: the natural form and its one transformation. They appear on the Somni profiles and live in `Site/assets/` (preview) and `Site/originals/` (full size). Card art is separate and lives in `Site/cards/`. Updating a Root Design does not change any card.
+
 ## Card system
 
 Cards are never redrawn as whole images. Each one is three layers: the art, a locked template on top, and the words.

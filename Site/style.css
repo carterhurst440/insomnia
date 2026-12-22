@@ -175,3 +175,5 @@ section[id]{scroll-margin-top:16px}
 .cardgrid.three figure{flex:0 0 76%;scroll-snap-align:center}
 .typegrid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
+
+.roots h2{margin:22px 0 0}.roots .forms{margin-top:12px}

@@ -5,7 +5,7 @@ function render(){
  function forms(o){
   const art=illustrations(o)
   if(!art.length)return ''
-  return `<div class="forms">${art.map(v=>`<button class="study" data-file="${v.key}">${image(v.key,o.name+' · '+v.label)}<span>${v.label}</span></button>`).join('')}</div>`
+  return `<section class="roots"><h2>Root Designs</h2><div class="forms">${art.map(v=>`<button class="study" data-file="${v.key}">${image(v.key,o.name+' · '+v.label)}<span>${v.label}</span></button>`).join('')}</div></section>`
  }
  function cards(o){
   if(!o.cards.length)return ''
