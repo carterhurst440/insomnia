@@ -17,9 +17,17 @@ const cardSet=[
   ability:'Sky Tide',text:'Skip raises the sea above the roofs, and boats sail into the clouds.',
   ability2:'Trigger',text2:'A whole town wishes it could fly.',
   art:'cards/skip-zeitgeist.webp',crop:{fit:'contain'}},
+ {id:'andor-first-thought',template:'first-thought',status:'draft',name:'Andor',type:'Hallucination  /  Wonder',aura:'',serial:'FT  ·  001',title:'18,000 BCE',
+  ability:'Double Sight',text:'The moth tracks light while the owl follows movement in shadow.',
+  ability2:'Origin',text2:'Two people saw the same wings. One saw a moth. The other saw an owl.',
+  art:'cards/andor-first-thought.webp',crop:{fit:'cover'}},
+ {id:'andor-basic',template:'basic',status:'draft',name:'Andor',type:'Hallucination  /  Wonder',aura:'',serial:'BA  ·  001',title:'The Moth and the Owl',
+  ability:'Double Sight',text:'The moth tracks light while the owl follows movement in shadow.',
+  ability2:'Silent Strike',text2:'Andor flutters toward a flash and strikes silently at the hand that cast it.',
+  art:'cards/andor-basic.webp',crop:{fit:'cover'}},
  {id:'andor-zeitgeist',template:'zeitgeist',status:'draft',name:'Andor',type:'Hallucination  /  Wonder',aura:30,serial:'ZG  ·  001',title:'The Indivisible',
   ability:'One Wingbeat',text:'Andor shields an ally and strikes across the arena in a single pass.',
   ability2:'Trigger',text2:'Both sides of the crowd chant different names in the same rhythm.',
-  art:'cards/andor-zeitgeist.webp',crop:{fit:'contain'}}
+  art:'cards/andor-zeitgeist.webp',crop:{fit:'cover'}}
 ]
 if(typeof module!=='undefined')module.exports=cardSet
