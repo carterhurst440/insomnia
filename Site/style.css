@@ -181,3 +181,4 @@ section[id]{scroll-margin-top:16px}
 .era{display:inline-block;margin:6px 8px 2px 0;font:700 12px system-ui;border-radius:99px;padding:4px 10px;background:#e4e8f5;color:#0a1531}
 .detail table{width:100%;border-collapse:collapse}.detail th,.detail td{text-align:left;padding:8px 8px 8px 0;vertical-align:top}
 .timeline table{table-layout:auto}.timeline th,.timeline td{overflow-wrap:normal;word-break:normal}.timeline td:nth-child(2){white-space:nowrap}
+.detail th,.detail td{overflow-wrap:normal;word-break:normal}

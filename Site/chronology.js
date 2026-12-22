@@ -19,11 +19,11 @@ function dateOf(id){
 }
 
 // Eras come from the First Thought year. Rename an era or move its start here and every page follows.
-// from: first year of the era. pace: new Somni per century.
+// from: first year of the era. pace: new Somni per century. alive: how many remain today.
 const eras=[
- {name:'Ancient',from:-Infinity,span:'Before 1 CE',pace:'1 or 2',why:'Few people, so few shared dreams. Before about 3000 BCE, a thousand years could pass without a new Somni.'},
- {name:'Storied',from:1,span:'1 to 1799 CE',pace:'3 to 5',why:'Cities, trade and written stories carry the same dream to more minds.'},
- {name:'Modern',from:1800,span:'1800 CE to now',pace:'100 or more',why:'Billions of dreamers and constant invention. New Somni arrive every year.'}]
+ {name:'Ancient',from:-Infinity,span:'Before 1 CE',pace:'1 or 2',alive:'Fewer than 30',why:'The rarest Somni. Few people meant few shared dreams, and before about 3000 BCE a thousand years could pass without a new Somni. Most Ancients have since died, often because the people who dreamed them were gone. Each survivor embodies something humans have never stopped feeling.'},
+ {name:'Storied',from:1,span:'1 to 1799 CE',pace:'3 to 5',alive:'50 to 90',why:'Cities, trade and written stories carry the same dream to more minds.'},
+ {name:'Modern',from:1800,span:'1800 CE to now',pace:'100 or more',alive:'250 or more',why:'Billions of dreamers and constant invention. New Somni arrive every year.'}]
 function eraOf(id){
  const {year}=dateOf(id)
  return year==null?eras[0]:eras.findLast(e=>year>=e.from)
