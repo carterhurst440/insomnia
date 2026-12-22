@@ -30,6 +30,11 @@ const mechanics=`
 <p><b>4 · One individual.</b> Somni have no biological parents and do not reproduce. There is only one of each. Other Somni can share an origin, an element or a family resemblance and still embody different experiences.</p>
 <blockquote>A child falls asleep beside a fire and dreams of safety. A smith dreams of shaping iron. A family fleeing a burning city dreams of the roof falling in.</blockquote>
 <p>Those experiences could give rise to Hearth, Temper and Cinderfall. Fire connects them. Each has a different reason to exist.</p>
+<h2>Three eras of Somni</h2>
+<p>A Somni’s era comes from the year of its First Thought. Each era has more sleeping minds than the last, so new Somni arrive faster and older ones are rarer.</p>
+<table><thead><tr><th>Era</th><th>First Thought</th><th>New Somni per century</th></tr></thead><tbody>${eras.map(e=>`<tr><td><b>${e.name}</b></td><td>${e.span}</td><td>${e.pace}</td></tr>`).join('')}</tbody></table>
+${eras.map(e=>`<p><b>${e.name}.</b> ${e.why}</p>`).join('')}
+<p><small>Draft · Era names and dates may change</small></p>
 <h2>New Somni or new strength?</h2>
 <p>A new meaning may give rise to a new individual. A surge of attention around an existing meaning can empower a Somni who already embodies it. When the meaning itself changes for an existing Somni, distortion becomes possible.</p>
 <p>One eruption might awaken Caldera, strengthen Kindling, terrify Cinderfall and send Hearth to shelter displaced families. What people collectively feel about the eruption determines which Somni it reaches.</p>

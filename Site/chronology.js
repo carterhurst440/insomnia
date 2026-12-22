@@ -17,3 +17,14 @@ function dateOf(id){
  const source=age!=null?'Card age · '+age.toLocaleString('en-US')+' years in '+referenceYear:id==='mirage'?'Disputed · proposed date':'Proposed date'
  return {year,label,source}
 }
+
+// Eras come from the First Thought year. Rename an era or move its start here and every page follows.
+// from: first year of the era. pace: new Somni per century.
+const eras=[
+ {name:'Ancient',from:-Infinity,span:'Before 1 CE',pace:'1 or 2',why:'Few people, so few shared dreams. Before about 3000 BCE, a thousand years could pass without a new Somni.'},
+ {name:'Storied',from:1,span:'1 to 1799 CE',pace:'3 to 5',why:'Cities, trade and written stories carry the same dream to more minds.'},
+ {name:'Modern',from:1800,span:'1800 CE to now',pace:'100 or more',why:'Billions of dreamers and constant invention. New Somni arrive every year.'}]
+function eraOf(id){
+ const {year}=dateOf(id)
+ return year==null?eras[0]:eras.findLast(e=>year>=e.from)
+}
