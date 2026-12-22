@@ -27,19 +27,7 @@ viewer.onclick=e=>{if(e.target===viewer)viewer.close()}
 if(main){all('input',main).forEach(el=>el.oninput=calculate);calculate()}
 document.body.classList.add('ready')
 
-function pageChanged(){
- if(document.body.classList.contains("individual"))return
- if(location.hash==='#world')location.replace('#lore')
- if(viewer.open)viewer.close()
- const target=document.getElementById(location.hash.slice(1))
- const active=target?.classList.contains('page')?target:$('#somni')
- const key=active.classList.contains('profile')?'somni':active.id
- all('nav a').forEach(a=>a.hash==='#'+key?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'))
- document.title=active.querySelector('h1').textContent+' · INSOMNIA'
- window.scrollTo(0,0)
-}
-window.addEventListener('hashchange',pageChanged)
-pageChanged()
+$('nav a[aria-current]')?.scrollIntoView({block:'nearest',inline:'center'})
 function filterIdeas(){
  const search=$('#ideas input').value.toLowerCase().trim(),topic=$('#ideas select').value
  let count=0

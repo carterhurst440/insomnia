@@ -16,18 +16,18 @@ Every night, sleeping humans lend part of their consciousness to **Somnia**, a w
 | Page | File | Contents |
 | --- | --- | --- |
 | Somni | `index.html`, `somni-*.html` | Cast directory and 11 character profiles with art and cards |
-| Somni Ideas | `ideas.html` | 100 dream prompts plus character sketches, with search |
-| Lore | `lore.html` | World mechanics, timeline, open story questions |
+| Ideas | `ideas.html` | Lore and timeline, then 100 dream prompts and character sketches with search |
 | Game | `game.html` | Aura tournament rules in development, with a stakes calculator |
 | Brand | `brand.html` | Wordmark, eye mark, type symbols, palette, card back |
-| Studio | `studio.html` | Browser card editor. Saves JSON, exports 1000 × 1400 PNG |
+| Cards | `cards.html` | Card set, locked templates, card back, logos, dream types |
+| Studio | `studio.html` | Card editor, opened from Cards. Saves JSON, exports 1000 × 1400 PNG |
 
 ## Repository layout
 
 | Folder | Purpose |
 | --- | --- |
 | `Site/` | The website, published as the web root |
-| `Source/` | Readable snapshots of the studio scripts. Reference only |
+| `Source/` | Original studio script snapshots. Replaced by `Site/card-engine.js`, kept for reference |
 | `Templates/` | Empty card templates, with type-specific frames in subfolders |
 | `Examples/` | Filled example cards to load in the studio |
 | `Skip/` | Approved Skip 016 artwork, white type symbols, font licenses |
@@ -48,6 +48,8 @@ The pages are generated. Change the data files, not the HTML:
 | Natural and transformed forms | `forms.js` |
 | Lore and story events | `lore.js`, `timeline.js` |
 | Game rules | `game.js`, plus `calculate()` in `app.js` |
+| Cards in the set | `cards.js`, with art in `cards/` |
+| Cards page layout | `cards-page.js`, `cards-view.js` |
 | Brand page | `brand.js`, `brand/palette.json` |
 | Page shell and styles | `template.html`, `style.css` |
 
@@ -60,7 +62,20 @@ cd Site
 node export.cjs
 ```
 
-Then open `Site/index.html`. The script also writes two large offline editions, which are ignored by git. More detail is in `Site/README.md`.
+Then open `Site/index.html`. Use a local server to see the Cards tab, since browsers block drawing local image files. More detail is in `Site/README.md`.
+
+## Card system
+
+Cards are never redrawn as whole images. Each one is three layers: the art, a locked template on top, and the words.
+
+- `Site/card-engine.js` draws every frame, for both the Cards tab and the Studio. Its `FRAME` values (borders, text positions, footer) and `TYPES` values (icons and colors) are locked. Change them only to change the design of every card.
+- `Site/cards.js` lists the cards as data: template, name, dream type, Aura, text and art file.
+- `Site/fonts/` holds the card fonts, so a card looks the same on every device.
+- Longer text raises the text panel by up to 196 px. The header, border, footer and art do not move. Past that, the text shrinks slightly, then the Cards tab shows a warning.
+
+**To add a card:** save the art, without text or borders, in `Site/cards/`, then add a record to `cards.js`. Use `status: 'draft'` until it is approved. The build stops if a dream type, template or art file is wrong.
+
+Art sizes: First Thought 1000 × 1400 or larger. Basic 1000 × 1000 or larger, quiet at the top. Zeitgeist a square transparent PNG or art on black.
 
 ## Deployment
 
@@ -69,6 +84,6 @@ Vercel builds every push to `main`. `vercel.json` regenerates the pages and publ
 ## Still open
 
 - How abilities, timing and player choices resolve battles, plus fighter minimum stakes, draws and ties.
-- A new Skip Zeitgeist card.
+- Final art and minimum Aura for the Skip Zeitgeist card. The current one is a draft.
 - Card text, numbers, stakes and First Thought dates are provisional.
 - Print trim, bleed and color profile need to be set with the printer.

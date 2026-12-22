@@ -1,5 +1,5 @@
 const natures={Y:'Daydream',L:'Lucid',H:'Hallucination',N:'Nightmare',F:'Fantasy',S:'Slumber',W:'Wonder',D:'Dread',U:'Unknown'}
-const colors={Y:'#25619b',L:'#007667',H:'#a42273',N:'#ae1837',F:'#67409e',S:'#72629c',W:'#946000',D:'#66700b',U:'#54555d'}
+const colors=Object.fromEntries(Object.entries(natures).map(([k,n])=>[k,palette.natures[n]||'#54555d']))
 const families={Flame:'Hearth Caldera Temper Salvo Jubilee',Tide:'Undertow Leviathan Oasis Afterwave',Earth:'Grudge Tremor Harvest',Sky:'Kite Tempest Zephyr Horizon',Celestial:'Orrery Corona Selene Singularity',Time:'Noon Again Elsewhen Still',Memory:'Pall Refrain Archive Dissolve',Identity:'Mirage Echo Proxy Familiar',Conflict:'Siege Salvo Canopy Armistice',Creation:'Ravel Script Cadence Temper',Ambition:'Regent Ovation Fortune Champion',Sleep:'Hush Dimple Vesper Sandman'}
 let group
 const origins=[]
@@ -49,7 +49,7 @@ const society=`<h2>Aura and the Crown</h2><p>Long before humans watch them fight
 <p><a href="#somni/ovation">Ovation</a> wants to feed a city through a broadcast. <a href="#somni/grudge">Grudge</a> fights to restore a forest one leaf at a time. <a href="#somni/dimple">Dimple</a> gave up the Crown when the pursuit of victory began to disturb the peace.</p>
 <h2>What should survive?</h2><p>Some Somni ask humanity to surrender part of the day to sleep again. Others would seize control of the waking world to secure a new source of power. Some chase publicity for a brief Zeitgeist. Others spend generations cultivating ideas they believe will help humans and sustain themselves.</p>
 <p>The human lead’s partner accepts the change and wants to adapt. That puts the pair at odds with both those who demand a return to the old order and those willing to take the human world by force.</p>`
-const world=`<div class="copy">${intro('INSOMNIA · Story bible','Lore','Every night, humanity lent part of its consciousness to another world. In the morning we kept the gifts and forgot who gave them.')}
+const world=`<div class="copy"><h2>Lore</h2><p>Every night, humanity lent part of its consciousness to another world. In the morning we kept the gifts and forgot who gave them.</p>
 <div class="chapters">${chapter('World mechanics','Dreams, birth, Aura, the crossing and death',mechanics,true)}
 ${chapter('Timeline','Story events and First Thought years',timeline)}
 ${chapter('Forms & status','Zeitgeist, Mythic, Novelty, Distorted and Forsaken',paths+formIndex())}

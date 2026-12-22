@@ -1,0 +1,188 @@
+/* INSOMNIA card engine. The only place card frames are drawn.
+   Used by cards.html and studio.html. Everything in TYPES and FRAME is locked:
+   change it here only when the design itself changes, and every card follows.
+   A card supplies words, numbers, a dream type and art. It never supplies layout. */
+const CardEngine=(()=>{
+const lock=o=>{Object.values(o).forEach(v=>v&&typeof v==='object'&&lock(v));return Object.freeze(o)}
+
+// Dream types: official color plus one white symbol on a 100 x 100 grid.
+const TYPES=lock({
+  Daydream: {color: '#217ECC', d: 'M48 42 Q50 28 62 24 Q86 19 97 7 Q94 27 65 31 Q82 30 94 24 Q89 37 64 40 Q84 39 87 36 Q80 46 64 48 Q72 50 78 49 L69 57 Q55 42 48 42Z M23 79 C2 90 -4 59 21 57 C31 30 72 49 54 65 C45 72 36 60 45 57 C35 54 33 69 46 71 C60 74 70 52 78 63 C69 61 67 71 79 72 C97 75 91 48 73 56 C99 37 111 94 75 84 C60 94 56 75 68 76 C60 71 56 81 54 84 Q35 93 23 79Z'},
+  Lucid: {color: '#008C94', d: 'M50 3 Q56 41 98 50 Q57 59 50 97 Q43 59 2 50 Q44 41 50 3Z M15 50 C32 48 42 30 50 37 C60 31 68 48 85 50 C65 52 58 67 50 63 C40 68 35 53 15 50Z', dot: 8},
+  Hallucination: {color: '#D33880', d: 'M50 50 C40 28 77 15 97 57 C94 1 21 2 43 44 Q46 49 50 50Z', spin: 4},
+  Nightmare: {color: '#C32725', d: 'M4 34 Q23 9 36 17 Q50 24 64 17 Q77 9 96 34 L90 41 Q88 58 77 76 Q81 54 74 32 L67 45 L61 33 Q50 35 39 33 L33 45 L26 32 Q19 54 23 76 Q12 58 10 41Z M37 56 Q32 77 36 91 L24 82 Q26 66 37 56Z M63 56 Q68 77 64 91 L76 82 Q74 66 63 56Z'},
+  Fantasy: {color: '#6527AD', d: 'M1 38 L14 46 C9 57 33 72 24 38 L28 27 L34 37 C29 62 54 48 41 28 Q48 19 50 8 Q52 19 59 28 C46 48 71 62 66 37 L72 27 L76 38 C67 72 91 57 86 46 L99 38 L86 72 Q51 59 14 72Z M14 74 Q50 61 86 74 L84 85 Q51 73 16 85Z', spark: [33, 50, 0.34], sparkOwn: true},
+  Slumber: {color: '#646CC7', d: 'M60 8 A42 42 0 1 0 91 58 A33 33 0 1 1 60 8Z', spark: [43, 10, 0.65]},
+  Wonder: {color: '#DE900D', d: 'M46 33 C52 23 40 20 50 2 C48 17 58 22 54 33Z', spin: 14, ring: 17},
+  Dread: {color: '#443C19', d: 'M23 5 H77 Q83 5 81 14 H77 C75 33 57 41 57 50 C57 59 75 67 77 86 H81 Q83 95 77 95 H23 Q17 95 19 86 H23 C25 67 43 59 43 50 C43 41 25 33 23 14 H19 Q17 5 23 5Z M29 14 C30 33 48 39 48 50 C48 61 30 67 29 86 H71 C70 67 52 61 52 50 C52 39 70 33 71 14Z M35 25 H65 Q50 45 50 47 Q48 43 35 25Z M34 81 Q36 70 50 62 Q64 70 66 81Z'}
+})
+const SPARK='M50 27 C52 45 53 47 69 50 C53 52 52 55 50 73 C48 55 47 52 31 50 C47 47 48 45 50 27Z'
+
+const kinds=['First Thought','Zeitgeist','Basic','Human','Century','Realm']
+const colors=['#754c73','#eeb967','#275689','#b43e29','#99531e','#14655b']
+
+// Bundled fonts only. Device fonts such as Arial would change the card from phone to phone.
+const FONT=lock({display:'Fraunces,Georgia,serif',body:'Lora,Georgia,serif'})
+
+// Locked geometry in pixels on the 1000 x 1400 card.
+const FRAME=lock({
+ width:1000,height:1400,
+ text:{x:70,width:858,size:39,min:33,leading:10,lines:2,maxGrow:196},
+ label:{y:1018,size:30},
+ basic:{rim:24,radius:46,art:[24,24,952,932],panel:956,rules:[1094,1211],footer:1296},
+ first:{border:18,radius:41,art:[0,0,1000,1400],panel:884,rules:[1087,1213],footer:1306},
+ dark:{art:[0,146,1000,864],panel:1002,rules:[1094,1211],footer:1310}
+})
+
+function icon(c,name,x,y,scale=.89){
+ const t=TYPES[name];if(!t)return
+ const spin=t.spin||1
+ c.save();c.translate(x,y);c.scale(scale,scale);c.translate(-50,-50);c.fillStyle='#fff'
+ for(let n=0;n<spin;n++){c.save();c.translate(50,50);c.rotate(2*Math.PI*n/spin);c.translate(-50,-50);c.fill(new Path2D(t.d),'evenodd');c.restore()}
+ if(t.dot){c.beginPath();c.arc(50,50,t.dot,0,7);c.fill()}
+ if(t.ring){c.beginPath();c.arc(50,50,t.ring,0,7);c.strokeStyle='#fff';c.lineWidth=6;c.stroke()}
+ if(t.spark){const [a,b,s]=t.spark;c.save();if(t.sparkOwn)c.fillStyle=t.color;c.translate(a,b);c.scale(s,s);c.fill(new Path2D(SPARK));c.restore()}
+ c.restore()
+}
+// Paper grain is identical on every card, so it is drawn once and reused.
+const grains={}
+function grain(dark){
+ if(grains[dark])return grains[dark]
+ const g=document.createElement('canvas'),W=g.width=FRAME.width,H=g.height=FRAME.height,c=g.getContext('2d')
+ c.fillStyle=dark?'#fff2cc18':'#50260f10'
+ for(let j=0,seed=191;j<17500;j++){seed=seed*16807%2147483647;const x=W*seed/2147483647;seed=seed*16807%2147483647;c.fillRect(x,H*seed/2147483647,1+j%3,1.4)}
+ return grains[dark]=g
+}
+const typeOf=nature=>{const n=(nature||'').split('/')[0].trim().toLowerCase();return Object.keys(TYPES).find(k=>k.toLowerCase()===n)}
+
+/* i: template index in kinds. d: {v:[name,type,meta,move,effect,more,second,aura,serial],mode,zoom,x,y}
+   art: decoded image or null. frame: true draws only the frame and type tab.
+   Returns false when the text cannot fit. */
+function draw(cv,i,d,art,frame=false){
+ const W=FRAME.width,H=FRAME.height,T=FRAME.text
+ cv.width=W;cv.height=H
+ const c=cv.getContext('2d'),p=Math.PI,z=i===1,basic=i===2,first=i===0
+ const F=first?FRAME.first:basic?FRAME.basic:FRAME.dark
+ const paper=z?'#0b0a0d':'#fff0d7'
+ const accent=first?'#ffda83':colors[i],ink=first?'#fff5dc':z?'#fff0d7':'#211d22'
+ const v=frame?['',d.v[1]||'']:d.v
+ const [name='',nature='',meta='',move='',effect='',more='',second='',stake='',serial='']=v
+ const type=i<3?typeOf(nature):undefined
+
+ function rect(x,y,w,h,f){c.fillStyle=f;c.fillRect(x,y,w,h)}
+ // Long words get a smaller size instead of being squeezed.
+ function txt(t,x,y,s,w,k=ink,align='left',font=s=>'bold '+s+'px '+FONT.display){
+  c.textAlign=align;c.fillStyle=k;c.font=font(s)
+  while(c.measureText(t).width>w&&s>14)c.font=font(--s)
+  c.fillText(t,x,y)
+ }
+ function caps(t,x,y,s,w,k=accent,align='left'){if(!(frame&&t===nature))txt(t.toUpperCase(),x,y,s,w,k,align)}
+ function circle(x,y,r,k,l=0){c.beginPath();c.arc(x,y,r,0,2*p);if(l){c.strokeStyle=k;c.lineWidth=l;c.stroke()}else{c.fillStyle=k;c.fill()}}
+ function stroke(a,k,l=3){c.beginPath();for(let j=0;j<a.length;j+=2)c.lineTo(a[j],a[j+1]);c.strokeStyle=k;c.lineWidth=l;c.stroke()}
+ function star(x,y,s,k){c.beginPath();for(let j=0;j<8;j++){const r=j%2?s*.27:s;c.lineTo(x+r*Math.sin(p*j/4),y+r*Math.cos(p*j/4))}c.fillStyle=k;c.fill()}
+ function fade(y,h,a,b){const g=c.createLinearGradient(0,y,0,y+h);g.addColorStop(0,paper+a);g.addColorStop(1,paper+b);rect(0,y,W,h,g)}
+
+ // Text block. The footer never moves. Extra lines push the panel up over the art.
+ function wrap(h,t,size){
+  const rows=[[]];let w=0
+  for(const [words,weight,col] of [[h+(h&&t?'  ·':''),'bold',accent],[t,'normal',ink]]){
+   if(!words)continue
+   for(const word of words.split(/\s+/)){
+    const f=weight+' '+size+'px '+FONT.body;c.font=f;const len=c.measureText(word).width
+    if(w+len>T.width&&w){rows.push([]);w=0}
+    rows.at(-1).push([word,len,f,col]);w+=len+size*.26
+   }
+  }
+  return rows
+ }
+ let size=T.size,one,two,grow,low,step
+ for(;;size--){
+  step=size+T.leading
+  one=move||effect?wrap(move,effect,size):[];two=second||more?wrap(second,more,size):[]
+  low=Math.max(0,two.length-T.lines)*step
+  grow=low+Math.max(0,one.length-(two.length?T.lines:T.lines*2))*step
+  if(grow<=T.maxGrow||size<=T.min)break
+ }
+ const ok=grow<=T.maxGrow;grow=Math.min(grow,T.maxGrow)
+ function paragraph(rows,y){rows.forEach((line,j)=>{let x=T.x;for(const [word,len,f,col] of line){c.font=f;c.fillStyle=col;c.textAlign='left';c.fillText(word,x,y+j*step);x+=len+size*.26}})}
+ function editionLabel(){
+  const tag=kinds[i].toUpperCase().split('').join(' '),y=FRAME.label.y-grow
+  c.font='bold '+FRAME.label.size+'px '+FONT.display
+  const gap=Math.min(445,c.measureText(tag).width)/2+54
+  caps(tag,500,y,FRAME.label.size,445,accent,'center')
+  for(const s of [-1,1]){star(500+s*(gap-21),y-11,12,accent);stroke([500+s*gap,y-11,500+s*433,y-11],accent,2.7)}
+ }
+
+ // Art goes down first and is never touched by the template.
+ function paint(){
+  const [ax,ay,aw,ah]=F.art,w=art.width,h=art.height,fit=d.mode==='contain'
+  const k=(fit?Math.min(aw/w,(F===FRAME.dark?815:ah)/h):Math.max(aw/w,ah/h))*(d.zoom||1),a=w*k,b=h*k
+  const cy=F===FRAME.dark?575:ay+ah/2
+  c.drawImage(art,(W-a)/2+(.5-(d.x??.5))*Math.max(800,first?a-aw:Math.abs(aw-a)),cy-b/2+(.5-(d.y??.5))*Math.max(800,first?b-ah:Math.abs(ah-b)),a,b)
+ }
+ const show=art&&!frame
+
+ if(first){
+  if(show){rect(0,0,W,H,'#321532');paint()}
+  const glow=(y,h,stops)=>{const g=c.createLinearGradient(0,y,0,y+h);for(const [pos,alpha] of stops)g.addColorStop(pos,'#220c32'+alpha);rect(0,y,W,h,g)}
+  glow(0,214,[[0,'ef'],[.49,'aa'],[1,'00']])
+  const span=516+grow
+  glow(F.panel-grow,span,[[0,'00'],[124/span,'d9'],[(273+grow)/span,'e9'],[1,'fc']])
+  c.strokeStyle=accent;c.lineWidth=3;c.beginPath();c.roundRect(F.border,F.border,964,1364,F.radius);c.stroke()
+  c.fillStyle=type?TYPES[type].color:'#651137';c.beginPath();c.moveTo(62,0);c.lineTo(174,0);c.lineTo(174,96);c.arc(118,96,56,0,p);c.fill()
+  icon(c,type,118,89)
+  c.save();c.shadowColor='#200725';c.shadowBlur=11
+  txt(name,205,94,85,stake?550:725);caps(nature,209,142,30,555)
+  if(stake){txt(stake,864,95,61,136,accent,'center');caps('Min Aura',864,135,24,141,ink,'center')}
+  c.restore()
+  c.save();c.shadowColor='#160623';c.shadowBlur=6;c.shadowOffsetY=2;editionLabel();c.restore()
+  paragraph(one,F.rules[0]-grow);paragraph(two,F.rules[1]-low)
+  stroke([68,F.footer,932,F.footer],accent,2);star(500,F.footer,13,accent)
+  caps('I N S O M N I A',67,1354,24,242,ink);txt(meta,500,1356,34,341,accent,'center');caps(serial,932,1354,24,219,ink,'right')
+  return ok
+ }
+
+ if(basic){
+  const [x,y,w,h]=F.art
+  rect(0,0,W,H,paper);c.save();c.beginPath();c.rect(x,y,w,h);c.clip()
+  c.clearRect(0,0,W,H);if(show){rect(0,0,W,H,paper);paint()}
+  const sky=c.createLinearGradient(0,24,0,246);sky.addColorStop(0,'#10101ace');sky.addColorStop(.55,'#10101aa0');sky.addColorStop(1,'#10101a00');rect(24,24,952,222,sky);c.restore()
+  if(grow)rect(0,F.panel-grow,W,grow+1,paper)
+ }else{
+  if(show){rect(0,0,W,H,paper);paint()}
+  rect(0,0,W,146,paper);fade(146,96,'ff','00');fade(903-grow,99,'00','ff');rect(0,F.panel-grow,W,398+grow,paper)
+ }
+ c.save();c.beginPath();c.rect(0,0,W,145);c.rect(0,1002-grow,W,H);c.clip();c.drawImage(grain(z),0,0);c.restore()
+ c.fillStyle=type?TYPES[type].color:accent;c.beginPath();c.moveTo(60,0);c.lineTo(182,0);c.lineTo(182,108);c.arc(121,108,61,0,p);c.fill()
+ if(type)icon(c,type,121,97);else{c.save();c.translate(121,97);c.lineCap='round';c.lineJoin='round'
+  if(i===3){circle(0,-16,13,paper);stroke([-30,26,-25,14,-12,7,0,17,12,7,25,14,30,26,-30,26],paper,5)}
+  if(i===4){for(const s of [-1,1]){stroke([-26,32*s,26,32*s],paper,5);stroke([-21,30*s,-18,16*s,0,0,18,16*s,21,30*s],paper,4)}star(0,20,8,paper)}
+  if(i===5){circle(14,-18,9,paper);stroke([-35,18,-12,-15,10,15,21,0,35,18,-35,18],paper,5);stroke([-19,29,19,29],paper,4)}
+  c.restore()}
+ const st=i<3&&stake!=='',limit=st?548:660,cool=basic?'#93d6e7':accent
+ txt(name,217,basic?111:106,basic?80:90,limit,basic?paper:ink)
+ caps(nature,221,157,31,limit,cool)
+ if(st){txt(stake,869,100,62,128,cool,'center');caps('Min Aura',869,142,24,151,basic?paper:ink,'center')}
+ else{star(906,89,23,accent);star(935,66,8,accent)}
+ editionLabel()
+ paragraph(one,F.rules[0]-grow);paragraph(two,F.rules[1]-low)
+ rect(0,F.footer,W,104,z?accent:'#201e24')
+ const f=z?paper:'#fff0d7',base=basic?1346:1365
+ caps('I N S O M N I A',63,base,24,225,f);caps(serial,937,base,24,178,f,'right')
+ txt(meta,516,base+1,29,415,f,'center',s=>'italic '+s+'px '+FONT.body)
+ if(basic){
+  c.save();c.beginPath();c.rect(0,0,W,H);c.roundRect(24,24,952,1352,F.radius);c.fillStyle='#92979b';c.fill('evenodd')
+  c.beginPath();c.roundRect(24,24,952,1352,F.radius);c.strokeStyle='#656b70';c.lineWidth=3;c.stroke()
+  c.beginPath();c.roundRect(0,0,W,H,70);c.rect(0,0,W,H);c.clip('evenodd');c.clearRect(0,0,W,H);c.restore()
+ }
+ return ok
+}
+
+const fonts=()=>Promise.all(['bold 40px Fraunces','bold 39px Lora','39px Lora','italic 29px Lora'].map(f=>document.fonts.load(f)))
+const picture=async src=>{const a=new Image();a.src=src;await a.decode();return a}
+// Card record from cards.js to the value list draw() expects.
+const values=o=>[o.name,o.type,o.title,o.ability,o.text,o.text2,o.ability2,o.aura,o.serial].map(x=>String(x??''))
+const index=t=>kinds.findIndex(k=>k.toLowerCase().replace(' ','-')===t)
+return {TYPES,FRAME,kinds,colors,draw,icon,fonts,picture,values,index}
+})()
+if(typeof module!=='undefined')module.exports=CardEngine

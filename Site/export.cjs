@@ -29,31 +29,48 @@ function render(){
  const notes=reserve.map(o=>`<details class="idea" data-group="Character sketches"><summary><b>${o.name}</b><span>${o.dream}</span></summary><div class="detail"><small>Character sketch · ${o.title}</small>${forms(o)}${facts(o)}${bio(o)}${cards(o)}</div></details>`).join('')
  const groups=[...new Set(origins.map(o=>o.group))]
  const sheet=groups.map(group=>`<section class="group"><h2>${group}</h2>${origins.filter(o=>o.group===group).map(o=>`<details class="idea" data-group="${group}"><summary><b>${o.name}</b><span>${o.dream}</span></summary><div class="detail">${types(o)}${originBody(o)}${mainIds.includes(o.id)?'<p><a href="#somni/'+o.id+'">Meet '+o.name+' →</a></p>':''}</div></details>`).join('')}</section>`).join('')
- const ideas=`<section id="ideas" class="page"><small>Inspiration sheet</small><h1>Somni Ideas</h1><p>100 dream tropes and human experiences, plus ${reserve.length} character sketches outside the main cast.</p><div class="filters enhanced"><input type="search" placeholder="Search dreams, names, triggers…" aria-label="Search ideas"><select aria-label="Idea group"><option value="">All ideas</option>${[...groups,'Character sketches'].map(k=>'<option>'+k+'</option>').join('')}</select></div><p id="empty" hidden>No matching ideas.</p>${sheet}<section class="group"><h2>Character sketches</h2>${notes}</section></section>`
- const lore=`<section id="lore" class="page">${world}</section><section id="game" class="page">${game}</section><section id="brand" class="page">${brandPage}</section>`
+ const ideas=`<section id="ideas" class="page"><div class="intro"><small>Story and inspiration</small><h1>Ideas</h1></div><nav class="chips" aria-label="Ideas sections"><a href="#lore">Lore</a><a href="#dreams">Dream ideas</a></nav><section id="lore">${world}</section><section id="dreams"><h2>Dream ideas</h2><p>100 dream tropes and human experiences, plus ${reserve.length} character sketches outside the main cast.</p><div class="filters enhanced"><input type="search" placeholder="Search dreams, names, triggers…" aria-label="Search ideas"><select aria-label="Idea group"><option value="">All ideas</option>${[...groups,'Character sketches'].map(k=>'<option>'+k+'</option>').join('')}</select></div><p id="empty" hidden>No matching ideas.</p>${sheet}<section class="group"><h2>Character sketches</h2>${notes}</section></section></section>`
  const home=`<section class="page" id="somni"><div class="bar"><h1>Somni</h1><small>Story cast &nbsp; / &nbsp; ${leads.length}</small></div><div class="roster">${roster}</div></section>`
- const parts={somni:home,ideas,...Object.fromEntries(leads.map((o,i)=>['somni/'+o.id,profiles[i]])),lore:'<section id="lore" class="page">'+world+'</section>',game:'<section id="game" class="page">'+game+'</section>',brand:'<section id="brand" class="page">'+brandPage+'</section>'}
- return {parts,content:profiles.join('')+ideas+lore+home,album:leads.map(o=>`<article><h2>${o.name}</h2>${forms(o).replaceAll('<button','<div').replaceAll('</button>','</div>')}${facts(o)}</article>`).join('')}
+ const page=(id,html)=>'<section id="'+id+'" class="page">'+html+'</section>'
+ return {somni:home,ideas,...Object.fromEntries(leads.map((o,i)=>['somni/'+o.id,profiles[i]])),game:page('game',game),brand:page('brand',brandPage),cards:page('cards',cardsPage)}
 }
-const {content,album,parts}=vm.runInNewContext(['cast','roster','chronology','atlas','forms','timeline','lore','game','brand'].map(k=>read(k+'.js')).join('\n')+'\n;('+render.toString()+')()',{palette:JSON.parse(read('brand/palette.json'))})
-const html=read('template.html').replace('<!--content-->',()=>content)
-function embed(s){
- const mime={webp:'image/webp',png:'image/png',svg:'image/svg+xml',json:'application/json'}
- return s.replace(/(src|href)="((?:assets|brand)\/[^"]+\.(webp|png|svg|json))"/g,(_,attr,file,ext)=>attr+'="data:'+mime[ext]+';base64,'+fs.readFileSync(file).toString('base64')+'"')
+const palette=JSON.parse(read('brand/palette.json'))
+const engine=require('./card-engine.js'),cardSet=require('./cards.js')
+
+// Guard the locked design. A bad card or a color mismatch stops the build before it goes live.
+const fail=m=>{throw Error('Card check: '+m)}
+for(const [name,color] of Object.entries(palette.natures))if(engine.TYPES[name]?.color!==color)fail(name+' color differs between palette.json and card-engine.js')
+if(Object.keys(engine.TYPES).length!==Object.keys(palette.natures).length)fail('dream type lists differ')
+const ids=new Set()
+for(const o of cardSet){
+ const at=o.id||o.name||'unnamed card'
+ if(!o.id||ids.has(o.id))fail(at+' needs a unique id')
+ ids.add(o.id)
+ if(!['basic','first-thought','zeitgeist'].includes(o.template))fail(at+' has unknown template '+o.template)
+ if(!['locked','draft'].includes(o.status))fail(at+' needs status locked or draft')
+ for(const n of String(o.type).split('/'))if(!engine.TYPES[n.trim()])fail(at+' has unknown dream type '+n.trim())
+ for(const k of ['name','serial','title','ability','text'])if(!o[k])fail(at+' is missing '+k)
+ if(!o.art||!fs.existsSync(o.art))fail(at+' art not found: '+o.art)
 }
+
+const parts=vm.runInNewContext(['cast','roster','chronology','atlas','forms','timeline','lore','game','brand','cards-page'].map(k=>read(k+'.js')).join('\n')+'\n;('+render.toString()+')()',{palette,cardSet})
 const pathFor=id=>id==='somni'?'index.html':id.replace('/','-')+'.html'
+const sections={lore:'ideas.html#lore'}
+const scripts={cards:'<script src="card-engine.js"></script>\n<script src="cards.js"></script>\n<script src="cards-view.js"></script>'}
 for(const [id,part] of Object.entries(parts)){
  const nav=id.split('/')[0]
  const page=read('template.html').replace('<!--content-->',()=>part)
-  .replace('</nav>', ['somni','brand'].includes(id)?'<a href="studio.html" target="_blank">STUDIO ↗</a></nav>':'</nav>')
-  .replace('<body>','<body class="individual">')
-  .replace('<title>INSOMNIA • Five-tab edition</title>','<title>'+part.match(/<h1>(.*?)<\/h1>/)[1]+' · INSOMNIA</title>')
+  .replace('<!--scripts-->',()=>scripts[id]||'')
+  .replace('<link rel="stylesheet" href="style.css">',m=>id==='cards'?m+'\n<link rel="stylesheet" href="fonts.css">':m)
+  .replace('<title>INSOMNIA</title>','<title>'+part.match(/<h1>(.*?)<\/h1>/)[1]+' · INSOMNIA</title>')
   .replace('<a href="#'+nav+'">','<a aria-current="page" href="#'+nav+'">')
-  .replace(/href="#([^"]+)"/g,(_,key)=>{
+  .replace(/href="#([^"]+)"/g,(m,key)=>{
+   if(part.includes('id="'+key+'"')&&key!==id)return m
+   if(sections[key])return 'href="'+sections[key]+'"'
    if(!parts[key])throw Error('Unknown page '+key)
    return 'href="'+pathFor(key)+'"'
   })
  fs.writeFileSync(pathFor(id),page)
 }
-fs.writeFileSync('Insomnia-Reader.html',embed(html.replace('<link rel="stylesheet" href="style.css">',()=>'<style>'+read('style.css')+'</style>').replace('<script src="app.js"></script>',()=>'<script>'+read('app.js')+'</script>')))
-fs.writeFileSync('Somni-Forms.html',embed(`<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Insomnia · Story cast</title><style>${read('style.css')}article{break-inside:avoid;margin:40px 0}.study{cursor:default}</style><main><small>Insomnia / Character studies</small><h1>Story cast</h1>${album}</main></html>`))
+// Old address of the Lore tab.
+fs.writeFileSync('lore.html','<!doctype html><meta charset="utf-8"><title>Lore · INSOMNIA</title><meta http-equiv="refresh" content="0;url=ideas.html#lore"><a href="ideas.html#lore">Lore is now in Ideas</a>\n')

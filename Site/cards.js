@@ -1,0 +1,25 @@
+/* Every card in the set. This is data only. The frame, border, fonts and icons come from card-engine.js.
+   To add a card: put its art in cards/ and add a record here. Art never includes text or borders.
+   template  basic | first-thought | zeitgeist
+   status    locked | draft
+   title     footer center: epithet, First Thought year or Zeitgeist name
+   crop      fit: cover | contain, plus optional zoom, x and y (0 to 1, center is .5) */
+const cardSet=[
+ {id:'skip-first-thought',template:'first-thought',status:'locked',name:'Skip',type:'Daydream',aura:10,serial:'FT  ·  016',title:'Prehistory',
+  ability:'Make Believe',text:'As long as Skip believes it, the air carries him like water.',
+  ability2:'Origin',text2:'A ripple scattered the clouds on the lake. One fish stayed in the sky.',
+  art:'cards/skip-first-thought.webp',crop:{fit:'cover',y:.444}},
+ {id:'skip-basic',template:'basic',status:'locked',name:'Skip',type:'Daydream',aura:10,serial:'BA  ·  016',title:'The Sky Swimmer',
+  ability:'Make Believe',text:'As long as Skip believes it, the air carries him like water.',
+  ability2:'Sky Dive',text2:'Skip dives beneath a wave and rises out of a cloud.',
+  art:'cards/skip-basic.webp',crop:{fit:'cover'}},
+ {id:'skip-zeitgeist',template:'zeitgeist',status:'draft',name:'Skip',type:'Daydream',aura:'',serial:'ZG  ·  016',title:'Sky Tide',
+  ability:'Sky Tide',text:'Skip raises the sea above the roofs, and boats sail into the clouds.',
+  ability2:'Trigger',text2:'A whole town wishes it could fly.',
+  art:'cards/skip-zeitgeist.webp',crop:{fit:'contain'}},
+ {id:'andor-zeitgeist',template:'zeitgeist',status:'draft',name:'Andor',type:'Hallucination  /  Wonder',aura:30,serial:'ZG  ·  001',title:'The Indivisible',
+  ability:'One Wingbeat',text:'Andor shields an ally and strikes across the arena in a single pass.',
+  ability2:'Trigger',text2:'Both sides of the crowd chant different names in the same rhythm.',
+  art:'cards/andor-zeitgeist.webp',crop:{fit:'contain'}}
+]
+if(typeof module!=='undefined')module.exports=cardSet
