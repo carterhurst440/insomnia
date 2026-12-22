@@ -406,9 +406,10 @@ cast.push({
  id:'pursuit', name:'Pursuit', title:'The Thing Behind You', nature:'N',
  dream:'Being chased by something you cannot see',
  fuel:'The urge to look back',
- power:'Keep Pace • The faster a rival runs, the faster Pursuit becomes. Against one who stands still, he can only walk.',
- bio:'One night, long before anyone wrote down a dream, a sleeper was chased and could not run. The nightmare split in two. The weight that held the sleeper’s legs became Mire. The chase became Pursuit. He has no eyes because he has never needed to look for anyone. They always run.',
- seed:'No one has ever asked Pursuit what he would do if he caught them. He has started to wonder.',
+ power:'Keep Pace • The faster a rival runs, the faster Pursuit becomes. When they stop, he stops.',
+ traits:['Pure instinct','Silent, and obedient to the nature of his existence','Incapable of malice','Surprisingly gentle when stationary','Falls into an almost existential confusion when someone refuses to run'],
+ bio:'Pursuit embodies the fear of being caught, without any understanding of what happens afterward. He has no teeth, no claws and no mouth. He has no way to harm anyone. He simply runs. When he catches you, he stops. Perhaps he does not even understand why you are afraid of him.\nHe was born from the same nightmare as his twin, Mire, the only one who truly understands him.\nA frightened child finally stops running. Pursuit approaches, lowers his enormous featureless head and simply stands there. Mire, watching from a distance, starts laughing.',
+ seed:'Humanity conceived the terror of the chase but never quite dreamed up what was supposed to happen when it ended.',
  cards:[]
 })
 
@@ -418,7 +419,8 @@ cast.push({
  dream:'Running as hard as you can without moving',
  fuel:'The moment your legs stop listening',
  power:'Stay Awhile • Mire takes hold of a rival at the moment they most need to move. The harder they struggle, the slower they get.',
- bio:'You are running for your life, and something has you by the ankles. That is Mire. He was born from the same nightmare as his twin, Pursuit. One chases. The other holds. Mire has never understood the panic. He settles in, gets comfortable and waits for you to stop kicking.',
- seed:'“What’s the rush?” Mire asked. Behind them, the footsteps were getting closer.',
+ traits:['Intelligent, expressive and mischievous','Understands the psychology of fear','Takes genuine pleasure in the absurdity of the chase','Knows perfectly well that Pursuit cannot hurt anyone','Sometimes starts a chase simply because he finds it entertaining'],
+ bio:'You are running for your life, and something has you by the ankles. That is Mire, and he is in no hurry. He was born from the same nightmare as his twin, Pursuit. One chases. The other holds. Mire is the only one who truly understands his brother, and he has never felt the need to explain him to anyone.\nA frightened child finally stops running. Pursuit approaches, lowers his enormous featureless head and simply stands there. Mire, watching from a distance, starts laughing.',
+ seed:'“What did you think he was going to do?”',
  cards:[]
 })

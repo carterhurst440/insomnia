@@ -21,7 +21,8 @@ function render(){
   const [a,b]=o.power.split(' • '),origin=origins.find(x=>x.id===o.id)
   return `<div class="bio"><h2>Abilities</h2><p>${b?'<strong>'+a+'</strong> · '+b:a}</p>
   ${records(o.id).map(([kind,title,description])=>`<p><small>${kind} · ${title}</small><br>${description}</p>`).join('')}
-  <h2>Story</h2><p>${o.bio}</p>${o.seed?'<blockquote>'+o.seed+'</blockquote>':''}
+  ${o.traits?'<h2>Personality</h2><ul>'+o.traits.map(t=>'<li>'+t+'</li>').join('')+'</ul>':''}
+  <h2>Story</h2>${o.bio.split('\n').map(t=>'<p>'+t+'</p>').join('')}${o.seed?'<blockquote>'+o.seed+'</blockquote>':''}
   <p><small>Origin</small> &nbsp; ${origin?.dream||o.dream}</p><p><small>Aura</small> &nbsp; ${o.fuel}</p></div>`
  }
  const roster=leads.map(o=>`<a class="member" href="#somni/${o.id}"><span class="sprite">${image(o.id,'')}</span><span><b>${o.name}</b><span>${o.title}</span></span><i>›</i></a>`).join('')
