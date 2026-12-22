@@ -31,7 +31,7 @@ const mechanics=`
 <blockquote>A child falls asleep beside a fire and dreams of safety. A smith dreams of shaping iron. A family fleeing a burning city dreams of the roof falling in.</blockquote>
 <p>Those experiences could give rise to Hearth, Temper and Cinderfall. Fire connects them. Each has a different reason to exist.</p>
 <h2>Three eras of Somni</h2>
-<p>A Somni’s era comes from the year of its First Thought. Each era has more sleeping minds than the last, so new Somni arrive faster. Ancients are the rarest of all.</p>
+<p>A Somni’s era comes from the year of its First Thought. Each era has more sleeping minds than the last, so new Somni arrive faster. Primitives are the rarest of all.</p>
 <table><thead><tr><th>Era</th><th>First Thought</th><th>New per century</th><th>Alive today</th></tr></thead><tbody>${eras.map(e=>`<tr><td><b>${e.name}</b></td><td>${e.span}</td><td>${e.pace}</td><td>${e.alive}</td></tr>`).join('')}</tbody></table>
 ${eras.map(e=>`<p><b>${e.name}.</b> ${e.why}</p>`).join('')}
 <p><small>Draft · Era names, dates and counts may change</small></p>

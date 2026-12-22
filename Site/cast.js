@@ -283,7 +283,7 @@ const cast = [
     "nature": "N",
     "dream": "The shadow underfoot",
     "fuel": "Fear",
-    "bio": "An ancient, remarkably gentle champion who spends his winnings on cooking lessons.",
+    "bio": "Long before anyone had a word for hell, people dreamed of a mouth beneath the ground. Painters gave it flames. Priests gave it rules. Gullet, a patient and gentle former champion who has only ever eaten shadows, finds the whole thing embarrassing. He is taking cooking lessons.",
     "power": "Devour • Gullet eats living shadows. Their owners grow lighter with every mouthful.",
     "cards": [
       {

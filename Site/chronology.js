@@ -2,10 +2,10 @@
 const referenceYear=2050
 const cardAges={plumb:1460,banner:612,dimple:3208,orrery:29,hitch:377}
 const proposedYears={
- andor:-18000,pursuit:-26000,murrow:1887,kite:-12000,noon:1370,vesper:-22000,ovation:2006,
- marrow:-3500,lull:-40000,ravel:-30000,pall:-18000,regent:-3100,
- tumble:-3400,knell:-1500,pip:1877,grudge:-6500,hush:-9000,
- mirage:1895,gullet:-16000,caldera:-74000,fable:-400,wake:2050
+ andor:-18000,pursuit:-26000,murrow:1887,kite:1903,noon:1370,vesper:-22000,ovation:2006,
+ marrow:1543,lull:-40000,ravel:1490,pall:1861,regent:1661,
+ tumble:1885,knell:1286,pip:1877,grudge:-6500,hush:1781,
+ mirage:1895,gullet:-16000,caldera:-74000,fable:1500,wake:2050
 }
 function dateOf(id){
  if(id==='skip')return {year:null,label:'Prehistory',source:'First Thought · exact date unknown'}
@@ -21,8 +21,8 @@ function dateOf(id){
 // Eras come from the First Thought year. Rename an era or move its start here and every page follows.
 // from: first year of the era. pace: new Somni per century. alive: how many remain today.
 const eras=[
- {name:'Ancient',from:-Infinity,span:'Before 1 CE',pace:'1 or 2',alive:'Fewer than 30',why:'The rarest Somni. Few people meant few shared dreams, and before about 3000 BCE a thousand years could pass without a new Somni. Most Ancients have since died, often because the people who dreamed them were gone. Each survivor embodies something humans have never stopped feeling.'},
- {name:'Storied',from:1,span:'1 to 1799 CE',pace:'3 to 5',alive:'50 to 90',why:'Cities, trade and written stories carry the same dream to more minds.'},
+ {name:'Primitive',from:-Infinity,span:'Before 1 CE',pace:'1 or 2',alive:'Fewer than 30',why:'The rarest Somni. Few people meant few shared dreams, and before about 3000 BCE a thousand years could pass without a new Somni. Most Primitives have since died, often because the people who dreamed them were gone. Each survivor embodies something humans have never stopped feeling.'},
+ {name:'Classic',from:1,span:'1 to 1799 CE',pace:'3 to 5',alive:'50 to 90',why:'Cities, trade and written stories carry the same dream to more minds.'},
  {name:'Modern',from:1800,span:'1800 CE to now',pace:'100 or more',alive:'250 or more',why:'Billions of dreamers and constant invention. New Somni arrive every year.'}]
 function eraOf(id){
  const {year}=dateOf(id)

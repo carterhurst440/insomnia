@@ -43,7 +43,7 @@ The pages are generated. Change the data files, not the HTML:
 | --- | --- |
 | Characters, abilities, card editions | `cast.js` |
 | Who is in the main cast | `roster.js` |
-| First Thought dates and eras (Ancient, Storied, Modern) | `chronology.js` |
+| First Thought dates and eras (Primitive, Classic, Modern) | `chronology.js` |
 | Dream prompts | `atlas.js` |
 | Natural and transformed forms | `forms.js` |
 | Lore and story events | `lore.js`, `timeline.js` |
