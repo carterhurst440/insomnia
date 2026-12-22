@@ -21,7 +21,7 @@ const cardSet=[
  {id:'andor-first-thought',template:'first-thought',fullArt:true,status:'draft',name:'Andor',type:'Hallucination  /  Wonder',aura:'',serial:'FT  ·  001',title:'18,000 BCE',
   ability:'Double Sight',text:'The moth tracks light while the owl follows movement in shadow.',
   ability2:'Origin',text2:'Two people saw the same wings. One saw a moth. The other saw an owl.',
-  art:'cards/andor-first-thought.webp',crop:{fit:'cover'}},
+  art:'cards/andor-first-thought.webp',crop:{fit:'cover',zoom:1.1,y:.4125}},
  {id:'andor-basic',template:'basic',status:'draft',name:'Andor',type:'Hallucination  /  Wonder',aura:'',serial:'BA  ·  001',title:'The Moth and the Owl',
   ability:'Double Sight',text:'The moth tracks light while the owl follows movement in shadow.',
   ability2:'Silent Strike',text2:'Andor flutters toward a flash and strikes silently at the hand that cast it.',
