@@ -15,7 +15,7 @@ Every night, sleeping humans lend part of their consciousness to **Somnia**, a w
 
 | Page | File | Contents |
 | --- | --- | --- |
-| Somni | `index.html`, `somni-*.html` | Cast directory and 12 character profiles with art and cards |
+| Somni | `index.html`, `somni-*.html` | Cast directory and 13 character profiles with art and cards |
 | Ideas | `ideas.html` | Lore and timeline, then 100 dream prompts and character sketches with search |
 | Game | `game.html` | Aura tournament rules in development, with a stakes calculator |
 | Brand | `brand.html` | Wordmark, eye mark, type symbols, palette, card back |

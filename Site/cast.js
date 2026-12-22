@@ -407,7 +407,18 @@ cast.push({
  dream:'Being chased by something you cannot see',
  fuel:'The urge to look back',
  power:'Keep Pace • The faster a rival runs, the faster Pursuit becomes. Against one who stands still, he can only walk.',
- bio:'One night, long before anyone wrote down a dream, a sleeper was chased and could not run. The nightmare split in two. The legs that would not move became Hobble. The chase became Pursuit. He has no eyes because he has never needed to look for anyone. They always run.',
+ bio:'One night, long before anyone wrote down a dream, a sleeper was chased and could not run. The nightmare split in two. The weight that held the sleeper’s legs became Mire. The chase became Pursuit. He has no eyes because he has never needed to look for anyone. They always run.',
  seed:'No one has ever asked Pursuit what he would do if he caught them. He has started to wonder.',
+ cards:[]
+})
+
+// Root Designs are approved. Title, story, abilities and date are drafts.
+cast.push({
+ id:'mire', name:'Mire', title:'The Hold', nature:'D',
+ dream:'Running as hard as you can without moving',
+ fuel:'The moment your legs stop listening',
+ power:'Stay Awhile • Mire takes hold of a rival at the moment they most need to move. The harder they struggle, the slower they get.',
+ bio:'You are running for your life, and something has you by the ankles. That is Mire. He was born from the same nightmare as his twin, Pursuit. One chases. The other holds. Mire has never understood the panic. He settles in, gets comfortable and waits for you to stop kicking.',
+ seed:'“What’s the rush?” Mire asked. Behind them, the footsteps were getting closer.',
  cards:[]
 })

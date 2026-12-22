@@ -45,7 +45,7 @@ Elsewhen|FL|Imagining a journey through time|A salamander whose tails are all di
 Infinity|WH|Trying to picture something with no end|A celestial serpent nesting inside itself across dimensions|A telescope reveals thousands more galaxies
 @Universal dreams
 Rattle|D|Teeth come loose and fill your hand|A porcelain pangolin that calls its fallen enamel scales back|A crowd dreams of crumbling smiles
-Hobble|D|Running as hard as you can without advancing|A muscular jackrabbit with liquid legs|An evacuation route clogs
+Mire|D|Running as hard as you can without moving|A creature of living tar with a relaxed grin|An evacuation route clogs
 Kite|YW|Discovering you can fly by leaning into the air|A red manta with a swallow’s tail|People share the same flying dream
 Plummet|DY|Falling without ever hitting the ground|A diving falcon whose feathers fall forever|A glass walkway opens over a canyon
 Noon|DL|Running late for something that matters|A frantic green frog with a sundial wrist|A city scrambles toward a deadline
