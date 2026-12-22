@@ -1,2 +1,74 @@
-# insomnia
-insomnia card game and anime
+# INSOMNIA
+
+Insomnia card game and anime. This repository holds the project website, the card studio and the card files.
+
+## The project
+
+Every night, sleeping humans lend part of their consciousness to **Somnia**, a world of dream beings called **Somni**. The energy they draw from it is **Aura**. When a product called WAKE makes sleep optional, Somnia starts to vanish and the Somni cross into the waking world, where their battles become a spectator sport.
+
+- **INSOMNIA** is the franchise. **Somni** names both the beings and the trading card game.
+- **Dream types:** Daydream, Lucid, Hallucination, Nightmare, Fantasy, Slumber, Wonder, Dread.
+- **Card editions with templates:** First Thought, Zeitgeist, Basic, Human, Century, Realm.
+- **Story cast:** Andor, Banner, Dimple, Grudge, Hitch, Mirage, Murrow, Ovation, Plumb, Skip, Vesper.
+
+## What is in the site
+
+| Page | File | Contents |
+| --- | --- | --- |
+| Somni | `index.html`, `somni-*.html` | Cast directory and 11 character profiles with art and cards |
+| Somni Ideas | `ideas.html` | 100 dream prompts plus character sketches, with search |
+| Lore | `lore.html` | World mechanics, timeline, open story questions |
+| Game | `game.html` | Aura tournament rules in development, with a stakes calculator |
+| Brand | `brand.html` | Wordmark, eye mark, type symbols, palette, card back |
+| Studio | `studio.html` | Browser card editor. Saves JSON, exports 1000 × 1400 PNG |
+
+## Repository layout
+
+| Folder | Purpose |
+| --- | --- |
+| `Site/` | The website, published as the web root |
+| `Source/` | Readable snapshots of the studio scripts. Reference only |
+| `Templates/` | Empty card templates, with type-specific frames in subfolders |
+| `Examples/` | Filled example cards to load in the studio |
+| `Skip/` | Approved Skip 016 artwork, white type symbols, font licenses |
+| `HANDOFF.md` | The original handoff notes, unchanged |
+
+Only `Site/` is served on the website. Everything here is visible in the GitHub repository while it is public.
+
+## Editing
+
+The pages are generated. Change the data files, not the HTML:
+
+| To change | Edit in `Site/` |
+| --- | --- |
+| Characters, abilities, card editions | `cast.js` |
+| Who is in the main cast | `roster.js` |
+| First Thought dates | `chronology.js` |
+| Dream prompts | `atlas.js` |
+| Natural and transformed forms | `forms.js` |
+| Lore and story events | `lore.js`, `timeline.js` |
+| Game rules | `game.js`, plus `calculate()` in `app.js` |
+| Brand page | `brand.js`, `brand/palette.json` |
+| Page shell and styles | `template.html`, `style.css` |
+
+`studio.html` is the exception. Edit it directly.
+
+Preview locally (Node is the only requirement):
+
+```sh
+cd Site
+node export.cjs
+```
+
+Then open `Site/index.html`. The script also writes two large offline editions, which are ignored by git. More detail is in `Site/README.md`.
+
+## Deployment
+
+Vercel builds every push to `main`. `vercel.json` regenerates the pages and publishes `Site/`. There are no packages to install and no environment variables.
+
+## Still open
+
+- How abilities, timing and player choices resolve battles, plus fighter minimum stakes, draws and ties.
+- A new Skip Zeitgeist card.
+- Card text, numbers, stakes and First Thought dates are provisional.
+- Print trim, bleed and color profile need to be set with the printer.

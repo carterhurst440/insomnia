@@ -1,0 +1,7 @@
+SKIP  /  Approved artwork
+BA 016   Basic   Moonlit rooftops
+FT 016   First Thought   Black-figure pottery, study 07
+
+Use the JSON files with Open saved card in the included editor. Card values remain drafts.
+
+White symbols on type-colored tabs. Daydream uses #217ECC. For slash-separated types the first type sets the tab.

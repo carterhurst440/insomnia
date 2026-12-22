@@ -1,0 +1,402 @@
+const cast = [
+  {
+    "id": "murrow",
+    "number": 1,
+    "name": "Murrow",
+    "title": "The Forgotten Friend",
+    "nature": "SN",
+    "dream": "Childhood companionship",
+    "fuel": "Affection",
+    "bio": "Murrow crosses over in search of the little boy he held each night. Thirty-seven years have passed. The boy now runs WAKE.",
+    "power": "With a touch of his ear, Murrow can bring back the feeling of a forgotten moment.",
+    "seed": "When the man takes his hand, he remembers feeling safe. He still has no idea who Murrow is.",
+    "cards": [
+      {
+        "file": "murrow-profile",
+        "type": "Profile"
+      }
+    ]
+  },
+  {
+    "id": "kite",
+    "number": 2,
+    "name": "Kite",
+    "title": "The Impossible Dream",
+    "nature": "YW",
+    "dream": "Flying",
+    "fuel": "Wonder",
+    "bio": "Kite loves gravity. After a lifetime in Somnia, falling is the most exhilarating thing she has ever tried.",
+    "power": "Kite suspends gravity nearby, giving anyone within reach a few seconds of flight.",
+    "seed": "Kite has learned to land but keeps pretending she needs someone to catch her.",
+    "cards": []
+  },
+  {
+    "id": "noon",
+    "number": 3,
+    "name": "Noon",
+    "title": "The Little Urgency",
+    "nature": "DL",
+    "dream": "Running late",
+    "fuel": "Anticipation and anxiety",
+    "bio": "Noon has never been better fed. In a city that runs around the clock, someone is always about to miss a deadline.",
+    "power": "Noon makes time feel as though it is racing ahead. A leisurely walk can turn into a stampede.",
+    "seed": "The shadow on his wrist counts down to the next thing somebody nearby is dreading.",
+    "cards": []
+  },
+  {
+    "id": "vesper",
+    "number": 4,
+    "name": "Vesper",
+    "title": "The Last Guardian",
+    "nature": "NS",
+    "dream": "Fear of the dark",
+    "fuel": "Trust",
+    "bio": "Vesper has stood watch over sleepers for millennia. As Somnia fades, the great disc around his neck darkens by degrees.",
+    "power": "Within Vesper’s circle of quiet, even people who have forgotten how to fall asleep can drift off naturally.",
+    "seed": "The first people to sleep under his protection wake with the same memory of a dog waiting outside a door.",
+    "cards": [
+      {
+        "file": "vesper-profile",
+        "type": "Profile"
+      }
+    ]
+  },
+  {
+    "id": "ovation",
+    "number": 5,
+    "name": "Ovation",
+    "title": "The Sovereign of Attention",
+    "nature": "FH",
+    "dream": "Public adoration",
+    "fuel": "Admiration",
+    "bio": "Ovation wants to feed an entire city of displaced Somni from the attention of a single human audience. The show must run forever.",
+    "power": "Every gaze fixed on Ovation adds to his strength. A broadcast can sustain him across continents.",
+    "seed": "He gives away the energy from every performance. He keeps everything the audience spends thinking about him afterward.",
+    "cards": [
+      {
+        "file": "ovation-profile",
+        "type": "Profile"
+      }
+    ]
+  },
+  {
+    "id": "marrow",
+    "number": 6,
+    "name": "Marrow",
+    "title": "The Anatomist",
+    "nature": "LW",
+    "dream": "The mysteries of the body",
+    "fuel": "Curiosity",
+    "bio": "Marrow studies human mortality. Every time a Somni dies, he asks the witnesses for the smallest detail they can remember.",
+    "power": "The stars in his hands map where two people’s memories of the same event agree.",
+    "seed": "He has found one constellation that appears only when several people remember the same lost friend.",
+    "cards": []
+  },
+  {
+    "id": "lull",
+    "number": 7,
+    "name": "Lull",
+    "title": "The Mother of Nobody",
+    "nature": "S",
+    "dream": "Being held",
+    "fuel": "Relief",
+    "bio": "Lull remembers the name of every child she ever comforted. Some of those children are now old enough to have forgotten their own names.",
+    "power": "Each pair of arms can cradle a different person in the same dream, even across great distances.",
+    "seed": "For the first time in centuries, one pair of hands is free. Lull has begun teaching herself to draw.",
+    "cards": []
+  },
+  {
+    "id": "ravel",
+    "number": 8,
+    "name": "Ravel",
+    "title": "The Unfinished Man",
+    "nature": "YH",
+    "dream": "The thrill of making things",
+    "fuel": "Experimentation",
+    "bio": "Ravel keeps redrawing himself. His left foot has been a wheel, a hoof and, briefly, a second right foot.",
+    "power": "He lets a person try out an unfinished idea in the waking world. It lasts until they decide it is finished.",
+    "seed": "He once drew a door and ran through it before anyone could add the handle.",
+    "cards": []
+  },
+  {
+    "id": "pall",
+    "number": 9,
+    "name": "Pall",
+    "title": "The Gentleman of Grief",
+    "nature": "SD",
+    "dream": "Seeing someone again",
+    "fuel": "Shared remembrance",
+    "bio": "Pall sits beside those who have lost someone. He never speaks. He stays until they feel ready to be alone.",
+    "power": "Beneath his umbrella, two mourners can briefly see the same memory from each other’s point of view.",
+    "seed": "He carries the umbrella closed in the rain. He opens it only when both people ask.",
+    "cards": []
+  },
+  {
+    "id": "regent",
+    "number": 10,
+    "name": "Regent",
+    "title": "The Imagined King",
+    "nature": "FL",
+    "dream": "Absolute authority",
+    "fuel": "Obedience",
+    "bio": "Regent has advised generations of rulers in their sleep. He considers their kingdoms a rehearsal for his own.",
+    "power": "Every order freely obeyed gives his armor another measure of strength.",
+    "seed": "A child once asked him to take off his crown. He is still trying to work out who would be in charge if he did.",
+    "cards": []
+  },
+  {
+    "id": "tumble",
+    "number": 11,
+    "name": "Tumble",
+    "title": "The Runaway",
+    "nature": "Y",
+    "dream": "The wheel",
+    "fuel": "Momentum",
+    "bio": "Every race is an excuse to find out what lies beyond the finish.",
+    "power": "Runaway • Tumble coils around his wheel of a tail and gains speed with every turn.",
+    "cards": []
+  },
+  {
+    "id": "knell",
+    "number": 12,
+    "name": "Knell",
+    "title": "The Seventh Toll",
+    "nature": "WS",
+    "dream": "Music heard underwater",
+    "fuel": "Harmony",
+    "bio": "A drifting bell jellyfish who measures distance in musical intervals.",
+    "power": "Seventh Toll • Six blows leave notes suspended in the air. The seventh makes them ring together.",
+    "cards": []
+  },
+  {
+    "id": "pip",
+    "number": 13,
+    "name": "Pip",
+    "title": "The Heckler",
+    "nature": "H",
+    "dream": "Hearing your own voice come back",
+    "fuel": "Surprise",
+    "bio": "A fan-winged parakeet who repeats whatever a rival most regrets saying.",
+    "power": "Return to Sender • Pip catches a projectile in the folds of a wing and flings it back.",
+    "cards": []
+  },
+  {
+    "id": "grudge",
+    "number": 14,
+    "name": "Grudge",
+    "title": "The Last of the Valley",
+    "nature": "NW",
+    "dream": "The loss of a forest",
+    "fuel": "Remembrance",
+    "bio": "Grudge carried the last trees of his valley through the Rifts. Each victory brings back a single leaf.",
+    "power": "Reclamation • Roots break through bare ground and weave a forest of shields and snares.",
+    "cards": [
+      {
+        "file": "grudge-profile",
+        "type": "Profile"
+      },
+      {
+        "file": "grudge-prototype",
+        "type": "Prototype"
+      },
+      {
+        "file": "grudge-prototype-2",
+        "type": "Prototype"
+      }
+    ]
+  },
+  {
+    "id": "hush",
+    "number": 15,
+    "name": "Hush",
+    "title": "Goodnight",
+    "nature": "SH",
+    "dream": "A presence at the bedside",
+    "fuel": "Stillness",
+    "bio": "Hush intends to return humanity to sleep, even if no one agrees.",
+    "power": "Goodnight • The eyes on those ivory wings close one at a time. Each takes a sense away.",
+    "cards": []
+  },
+  {
+    "id": "skip",
+    "number": 16,
+    "name": "Skip",
+    "title": "The Sky Swimmer",
+    "nature": "Y",
+    "dream": "Swimming through air",
+    "fuel": "Freedom",
+    "bio": "At a still lake, someone saw fish swimming in reflected clouds. A ripple scattered the clouds. One fish stayed in the sky. Skip has been swimming through air ever since.",
+    "power": "Make Believe • As long as he believes it, the air carries him like water.",
+    "cards": [
+      {
+        "file":"skip-basic","type":"Basic"},{"file":"skip-first-thought","type":"First Thought"},{"file":"skip-profile","type":"Archive · Profile"},{"file":"skip-zeitgeist","type":"Archive · Zeitgeist"
+      }
+    ]
+  },
+  {
+    "id": "plumb",
+    "number": 17,
+    "name": "Plumb",
+    "title": "The Absolute",
+    "nature": "L",
+    "dream": "Directing a lucid dream",
+    "fuel": "Certainty",
+    "bio": "A blunt former champion. Plumb once won the Crown without moving from the center of the arena.",
+    "power": "Fixed Point • Plumb pins a point in space. Anything that touches it can be held there.",
+    "cards": [
+      {
+        "file": "plumb-profile",
+        "type": "Profile"
+      },
+      {
+        "file": "plumb-full-art",
+        "type": "Full art"
+      }
+    ]
+  },
+  {
+    "id": "mirage",
+    "number": 18,
+    "name": "Mirage",
+    "title": "The Second Opinion",
+    "nature": "H",
+    "dream": "Two incompatible memories",
+    "fuel": "Doubt",
+    "bio": "Each head claims to be the original. Each has the scar to prove it.",
+    "power": "Double Vision • Two versions of a moment play out at once. Both can hurt.",
+    "cards": [
+      {
+        "file": "mirage-profile",
+        "type": "Profile"
+      },
+      {
+        "file": "mirage-zeitgeist",
+        "type": "Zeitgeist"
+      }
+    ]
+  },
+  {
+    "id": "gullet",
+    "number": 19,
+    "name": "Gullet",
+    "title": "The Thing Beneath",
+    "nature": "N",
+    "dream": "The shadow underfoot",
+    "fuel": "Fear",
+    "bio": "An ancient, remarkably gentle champion who spends his winnings on cooking lessons.",
+    "power": "Devour • Gullet eats living shadows. Their owners grow lighter with every mouthful.",
+    "cards": [
+      {
+        "file": "gullet-profile",
+        "type": "Profile"
+      },
+      {
+        "file": "gullet-full-art",
+        "type": "Full art"
+      }
+    ]
+  },
+  {
+    "id": "banner",
+    "number": 20,
+    "name": "Banner",
+    "title": "The Uncrowned",
+    "nature": "F",
+    "dream": "An imagined coronation",
+    "fuel": "Devotion",
+    "bio": "Banner has never held the Crown. Ask a portrait painter and you might hear otherwise.",
+    "power": "Grand Procession • A charge leaves a procession of riders galloping in its wake.",
+    "cards": [
+      {
+        "file": "banner-profile",
+        "type": "Profile"
+      },
+      {
+        "file": "banner-zeitgeist",
+        "type": "Zeitgeist"
+      }
+    ]
+  },
+  {
+    "id": "dimple",
+    "number": 21,
+    "name": "Dimple",
+    "title": "The Softer Place",
+    "nature": "S",
+    "dream": "Letting go",
+    "fuel": "Relief",
+    "bio": "A serene former champion who gave up the Crown when winning began to disturb the peace.",
+    "power": "Deep Rest • A spiral of lavender fur draws the impact out of a blow.",
+    "cards": [
+      {
+        "file": "dimple-profile",
+        "type": "Profile"
+      },
+      {
+        "file": "dimple-zeitgeist",
+        "type": "Zeitgeist"
+      }
+    ]
+  },
+  {
+    "id": "orrery",
+    "number": 22,
+    "name": "Orrery",
+    "title": "The Little Universe",
+    "nature": "W",
+    "dream": "Other worlds",
+    "fuel": "Awe",
+    "bio": "The planets around his neck have seasons. One winter, lights appeared on the night side of one.",
+    "power": "Celestial Arrangement • Orrery nudges the orbits of nearby objects until the whole arena revolves around him.",
+    "cards": [
+      {
+        "file": "orrery-profile",
+        "type": "Profile"
+      },
+      {
+        "file": "orrery-full-art",
+        "type": "Full art"
+      },
+      {
+        "file": "orrery-full-art-2",
+        "type": "Full art"
+      }
+    ]
+  },
+  {
+    "id": "hitch",
+    "number": 23,
+    "name": "Hitch",
+    "title": "The Inevitable",
+    "nature": "D",
+    "dream": "Waiting for the worst",
+    "fuel": "Anticipation",
+    "bio": "A meticulous mantis who considers every possible outcome. Even victory makes Hitch nervous.",
+    "power": "Any Moment Now • A motionless stance holds the threat of a strike long after Hitch has moved.",
+    "cards": [
+      {
+        "file": "hitch-profile",
+        "type": "Profile"
+      },
+      {
+        "file": "hitch-zeitgeist",
+        "type": "Zeitgeist"
+      }
+    ]
+  }
+]
+cast.push(
+ {id:'caldera',name:'Caldera',title:'The Sleeping Mountain',nature:'NW',dream:'A living mountain',fuel:'Awe and fear',bio:'An ancient gardener walks through Somnia carrying a small forest on his back. He measures time by which tree is flowering.',power:'Magmatic regeneration • Caldera lays down new earth where a landscape has been lost.',cards:[]},
+ {id:'fable',name:'Fable',title:'The Impossible Ideal',nature:'FW',dream:'The unicorn',fuel:'Belief',bio:'Fable once expected to fade when the children who imagined her grew up. Then those children began telling stories of their own.',power:'Proposed · Dawn Passage • Light from her horn reveals a path through an obstacle for as long as someone believes they can cross.',cards:[]},
+ {id:'wake',name:'Wake',title:'An Open Question',nature:'U',dream:'A world without sleep',fuel:'Unknown',bio:'The first accounts disagree on where Wake appeared. If the earliest sighting was on Earth, a First Thought may have been born on this side of the Rifts.',power:'Unknown. No one has seen Wake close its eyes.',cards:[]}
+)
+
+cast.push({
+ id:'andor', name:'Andor', title:'The Moth and the Owl', nature:'HW',
+ dream:'In a dream, one thing can be two things at once. Only on waking do we reach for the word “or.”',
+ fuel:'The instant two people see different things and each can see what the other means.',
+ power:'Double Sight • The moth tracks light while the owl follows movement in shadow. Andor flutters toward a flash and strikes silently at the hand that cast it.',
+ bio:'Andor circles the reading lamps above the arena seats before every match. Curious children lean close to study the little moth. Then the amber eyes on its wings blink. All four eyes belong to one mind. When Andor speaks, a high note and a low one carry the same words.',
+ seed:'“Which pair of eyes are you looking through?” the child asked. Andor tilted its wings. “Which of yours are you looking through?”',
+ cards:[]
+})

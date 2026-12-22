@@ -1,0 +1,17 @@
+{
+  "navy": "#0A1531",
+  "cream": "#FFF0D6",
+  "orange": "#FF590B",
+  "gold": "#DEA943",
+  "blue": "#1137AE",
+  "natures": {
+    "Daydream": "#217ECC",
+    "Lucid": "#008C94",
+    "Hallucination": "#D33880",
+    "Nightmare": "#C32725",
+    "Fantasy": "#6527AD",
+    "Slumber": "#646CC7",
+    "Wonder": "#DE900D",
+    "Dread": "#443C19"
+  }
+}

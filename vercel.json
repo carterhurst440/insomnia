@@ -1,0 +1,7 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "installCommand": "",
+  "buildCommand": "cd Site && node export.cjs && rm -f Insomnia-Reader.html Somni-Forms.html",
+  "outputDirectory": "Site"
+}

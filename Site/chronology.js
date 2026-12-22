@@ -1,0 +1,19 @@
+// Draft story calendar. Negative years are BCE. There is no year zero.
+const referenceYear=2050
+const cardAges={plumb:1460,banner:612,dimple:3208,orrery:29,hitch:377}
+const proposedYears={
+ andor:-18000,murrow:1887,kite:-12000,noon:1370,vesper:-22000,ovation:2006,
+ marrow:-3500,lull:-40000,ravel:-30000,pall:-18000,regent:-3100,
+ tumble:-3400,knell:-1500,pip:1877,grudge:-6500,hush:-9000,
+ mirage:1895,gullet:-16000,caldera:-74000,fable:-400,wake:2050
+}
+function dateOf(id){
+ if(id==='skip')return {year:null,label:'Prehistory',source:'First Thought · exact date unknown'}
+ const age=cardAges[id]
+ const offset=referenceYear-age
+ const year=age==null?proposedYears[id]:(offset<=0?offset-1:offset)
+ if(!Number.isInteger(year)||year===0)throw Error('First Thought year required for '+id)
+ const label=year<0?(-year).toLocaleString('en-US')+' BCE':year+' CE'
+ const source=age!=null?'Card age · '+age.toLocaleString('en-US')+' years in '+referenceYear:id==='mirage'?'Disputed · proposed date':'Proposed date'
+ return {year,label,source}
+}
