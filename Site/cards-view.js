@@ -15,9 +15,9 @@
  async function job(btn){
   if(btn.dataset.card){
    const o=cardSet.find(x=>x.id===btn.dataset.card),{fit,...crop}=o.crop||{}
-   return [E.index(o.template),{v:E.values(o),mode:fit,...crop},await E.picture(o.art),'Insomnia-'+o.id]}
-  const id=btn.dataset.template,[second,title,serial]=labels[id],[text,text2]=words[choice.length]
-  return [E.index(id),{v:['Name',choice.type,title,'Ability',text,text2,text2?second:'','10',serial],mode:'cover'},blank||=sampleArt(),'Insomnia-template-'+id]}
+   return [E.index(o.template),{v:E.values(o),mode:fit,framed:!o.fullArt,...crop},await E.picture(o.art),'Insomnia-'+o.id]}
+  const id=btn.dataset.template.replace('-full',''),framed=id===btn.dataset.template,[second,title,serial]=labels[id],[text,text2]=words[choice.length]
+  return [E.index(id),{v:['Name',choice.type,title,'Ability',text,text2,text2?second:'','10',serial],mode:'cover',framed},blank||=sampleArt(),'Insomnia-template-'+btn.dataset.template]}
  let queue=E.fonts()
  const waiting=new Set()
  function render(btn){

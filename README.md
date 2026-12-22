@@ -73,7 +73,15 @@ Then open `Site/index.html`. Use a local server to see the Cards tab, since brow
 Cards are never redrawn as whole images. Each one is three layers: the art, a locked template on top, and the words.
 
 - `Site/card-engine.js` draws every frame, for both the Cards tab and the Studio. Its `FRAME` values (borders, text positions, footer) and `TYPES` values (icons and colors) are locked. Change them only to change the design of every card.
-- First Thought cards show full art with no tint or gradient. Lettering and gold lines carry their own dark edge so they stay readable.
+- Each edition has its own border and bottom section:
+
+| Card | Border | Bottom section |
+| --- | --- | --- |
+| First Thought | White | White |
+| First Thought, full art (`fullArt: true`) | Thin gold line | None. No tint; lettering has a dark edge |
+| Basic | Silver | Color of the first dream type |
+| Zeitgeist | Gold | Black, with the art fading into it |
+
 - `Site/cards.js` lists the cards as data: template, name, dream type, Aura, text and art file.
 - `Site/fonts/` holds the card fonts, so a card looks the same on every device.
 - Longer text raises the text panel by up to 196 px. The header, border, footer and art do not move. Past that, the text shrinks slightly, then the Cards tab shows a warning.

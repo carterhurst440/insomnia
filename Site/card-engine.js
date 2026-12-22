@@ -29,8 +29,10 @@ const FRAME=lock({
  width:1000,height:1400,
  text:{x:70,width:858,size:39,min:33,leading:10,lines:2,maxGrow:196},
  label:{y:1018,size:30},
- basic:{rim:24,radius:46,art:[24,24,952,932],panel:956,rules:[1094,1211],footer:1296},
+ rim:{width:24,radius:46,corner:70},
+ basic:{art:[24,24,952,932],panel:956,rules:[1094,1211],footer:1296},
  first:{border:18,radius:41,art:[0,0,1000,1400],rules:[1087,1213],footer:1306},
+ zeit:{art:[24,146,952,864],panel:1002,rules:[1094,1211],footer:1296},
  dark:{art:[0,146,1000,864],panel:1002,rules:[1094,1211],footer:1310}
 })
 
@@ -54,21 +56,37 @@ function grain(dark){
  return grains[dark]=g
 }
 const EDGE='#0d0a10'
+
+// Borders name the edition: silver Basic, gold Zeitgeist, white First Thought.
+const RIM=lock({
+ silver:{stops:['#f3f5f6','#b3babf','#e8ebed','#9da5ab','#dde1e4'],line:'#737b81'},
+ gold:{stops:['#f9e4a6','#c8923a','#f6da90','#b57c28','#eec76f'],line:'#7c5316'},
+ white:{stops:['#ffffff','#ffffff'],line:'#cfc9bd'}
+})
+// Lettering on a colored panel: ivory, or near-black where ivory would be hard to read.
+function inkOn(hex){
+ const [r,g,b]=[1,3,5].map(n=>{const v=parseInt(hex.slice(n,n+2),16)/255;return v<=.04045?v/12.92:((v+.055)/1.055)**2.4})
+ return 1.05/(.2126*r+.7152*g+.0722*b+.05)<3.4?'#1b1620':'#fffaf0'
+}
 const typeOf=nature=>{const n=(nature||'').split('/')[0].trim().toLowerCase();return Object.keys(TYPES).find(k=>k.toLowerCase()===n)}
 
-/* i: template index in kinds. d: {v:[name,type,meta,move,effect,more,second,aura,serial],mode,zoom,x,y}
+/* i: template index in kinds. d: {v:[name,type,meta,move,effect,more,second,aura,serial],mode,zoom,x,y,framed}
+   framed: First Thought only. White border and white text panel instead of full art.
    art: decoded image or null. frame: true draws only the frame and type tab.
    Returns false when the text cannot fit. */
 function draw(cv,i,d,art,frame=false){
  const W=FRAME.width,H=FRAME.height,T=FRAME.text
  cv.width=W;cv.height=H
- const c=cv.getContext('2d'),p=Math.PI,z=i===1,basic=i===2,first=i===0
- const F=first?FRAME.first:basic?FRAME.basic:FRAME.dark
- const paper=z?'#0b0a0d':'#fff0d7'
- const accent=first?'#ffda83':colors[i],ink=first?'#fff5dc':z?'#fff0d7':'#211d22'
+ const c=cv.getContext('2d'),p=Math.PI,z=i===1,basic=i===2
+ const first=i===0&&!d.framed,white=i===0&&!first,boxed=basic||white // boxed: art window above a solid text panel
+ const F=first?FRAME.first:boxed?FRAME.basic:z?FRAME.zeit:FRAME.dark
  const v=frame?['',d.v[1]||'']:d.v
  const [name='',nature='',meta='',move='',effect='',more='',second='',stake='',serial='']=v
  const type=i<3?typeOf(nature):undefined
+ const paper=z?'#0b0a0d':white?'#ffffff':basic&&type?TYPES[type].color:'#fff0d7'
+ const ink=first?'#fff5dc':z?'#fff0d7':basic?inkOn(paper):'#211d22'
+ const accent=first?'#ffda83':basic?ink:colors[i]
+ const rim=basic?RIM.silver:z?RIM.gold:white?RIM.white:null
 
  function rect(x,y,w,h,f){c.fillStyle=f;c.fillRect(x,y,w,h)}
  // Long words get a smaller size instead of being squeezed.
@@ -123,8 +141,8 @@ function draw(cv,i,d,art,frame=false){
  // Art goes down first and is never touched by the template.
  function paint(){
   const [ax,ay,aw,ah]=F.art,w=art.width,h=art.height,fit=d.mode==='contain'
-  const k=(fit?Math.min(aw/w,(F===FRAME.dark?815:ah)/h):Math.max(aw/w,ah/h))*(d.zoom||1),a=w*k,b=h*k
-  const cy=F===FRAME.dark?575:ay+ah/2
+  const k=(fit?Math.min(aw/w,(first||boxed?ah:815)/h):Math.max(aw/w,ah/h))*(d.zoom||1),a=w*k,b=h*k
+  const cy=first||boxed?ay+ah/2:575
   c.drawImage(art,(W-a)/2+(.5-(d.x??.5))*Math.max(800,first?a-aw:Math.abs(aw-a)),cy-b/2+(.5-(d.y??.5))*Math.max(800,first?b-ah:Math.abs(ah-b)),a,b)
  }
  const show=art&&!frame
@@ -145,7 +163,7 @@ function draw(cv,i,d,art,frame=false){
   return ok
  }
 
- if(basic){
+ if(boxed){
   const [x,y,w,h]=F.art
   rect(0,0,W,H,paper);c.save();c.beginPath();c.rect(x,y,w,h);c.clip()
   c.clearRect(0,0,W,H);if(show){rect(0,0,W,H,paper);paint()}
@@ -162,21 +180,28 @@ function draw(cv,i,d,art,frame=false){
   if(i===4){for(const s of [-1,1]){stroke([-26,32*s,26,32*s],paper,5);stroke([-21,30*s,-18,16*s,0,0,18,16*s,21,30*s],paper,4)}star(0,20,8,paper)}
   if(i===5){circle(14,-18,9,paper);stroke([-35,18,-12,-15,10,15,21,0,35,18,-35,18],paper,5);stroke([-19,29,19,29],paper,4)}
   c.restore()}
- const st=i<3&&stake!=='',limit=st?548:660,cool=basic?'#93d6e7':accent
- txt(name,217,basic?111:106,basic?80:90,limit,basic?paper:ink)
+ const st=i<3&&stake!=='',limit=st?548:660,top=boxed?'#fff5dc':ink,cool=basic?'#dfe6ea':white?'#ffda83':accent
+ txt(name,217,boxed?111:106,boxed?80:90,limit,top)
  caps(nature,221,157,31,limit,cool)
- if(st){txt(stake,869,100,62,128,cool,'center');caps('Min Aura',869,142,24,151,basic?paper:ink,'center')}
- else{star(906,89,23,accent);star(935,66,8,accent)}
+ if(st){txt(stake,869,100,62,128,cool,'center');caps('Min Aura',869,142,24,151,top,'center')}
+ else{star(906,89,23,cool);star(935,66,8,cool)}
  editionLabel()
  paragraph(one,F.rules[0]-grow);paragraph(two,F.rules[1]-low)
- rect(0,F.footer,W,104,z?accent:'#201e24')
- const f=z?paper:'#fff0d7',base=basic?1346:1365
- caps('I N S O M N I A',63,base,24,225,f);caps(serial,937,base,24,178,f,'right')
- txt(meta,516,base+1,29,415,f,'center',s=>'italic '+s+'px '+FONT.body)
- if(basic){
-  c.save();c.beginPath();c.rect(0,0,W,H);c.roundRect(24,24,952,1352,F.radius);c.fillStyle='#92979b';c.fill('evenodd')
-  c.beginPath();c.roundRect(24,24,952,1352,F.radius);c.strokeStyle='#656b70';c.lineWidth=3;c.stroke()
-  c.beginPath();c.roundRect(0,0,W,H,70);c.rect(0,0,W,H);c.clip('evenodd');c.clearRect(0,0,W,H);c.restore()
+ if(rim){
+  const y=F.footer
+  stroke([68,y,932,y],accent,2);rect(478,y-6,44,12,paper);star(500,y,13,accent)
+  caps('I N S O M N I A',67,1346,24,225,ink);caps(serial,933,1346,24,190,ink,'right')
+  txt(meta,506,1347,31,400,accent,'center',s=>'italic '+s+'px '+FONT.body)
+  const {width:t,radius,corner}=FRAME.rim,g=c.createLinearGradient(0,0,W,H)
+  rim.stops.forEach((k,n)=>g.addColorStop(n/(rim.stops.length-1),k))
+  c.save();c.beginPath();c.rect(0,0,W,H);c.roundRect(t,t,W-2*t,H-2*t,radius);c.fillStyle=g;c.fill('evenodd')
+  c.strokeStyle=rim.line;c.lineWidth=3;c.beginPath();c.roundRect(t,t,W-2*t,H-2*t,radius);c.stroke()
+  c.lineWidth=4;c.beginPath();c.roundRect(1,1,W-2,H-2,corner);c.stroke()
+  c.beginPath();c.roundRect(0,0,W,H,corner);c.rect(0,0,W,H);c.clip('evenodd');c.clearRect(0,0,W,H);c.restore()
+ }else{
+  rect(0,F.footer,W,104,'#201e24')
+  caps('I N S O M N I A',63,1365,24,225,'#fff0d7');caps(serial,937,1365,24,178,'#fff0d7','right')
+  txt(meta,516,1366,29,415,'#fff0d7','center',s=>'italic '+s+'px '+FONT.body)
  }
  return ok
 }

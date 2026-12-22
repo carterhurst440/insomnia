@@ -47,6 +47,7 @@ for(const o of cardSet){
  if(!o.id||ids.has(o.id))fail(at+' needs a unique id')
  ids.add(o.id)
  if(!['basic','first-thought','zeitgeist'].includes(o.template))fail(at+' has unknown template '+o.template)
+ if(o.fullArt&&o.template!=='first-thought')fail(at+': only First Thought cards can be full art')
  if(!['locked','draft'].includes(o.status))fail(at+' needs status locked or draft')
  for(const n of String(o.type).split('/'))if(!engine.TYPES[n.trim()])fail(at+' has unknown dream type '+n.trim())
  for(const k of ['name','serial','title','ability','text'])if(!o[k])fail(at+' is missing '+k)

@@ -1,11 +1,12 @@
 /* Every card in the set. This is data only. The frame, border, fonts and icons come from card-engine.js.
    To add a card: put its art in cards/ and add a record here. Art never includes text or borders.
    template  basic | first-thought | zeitgeist
+   fullArt   true for a full-art First Thought. Leave it out for the white border version
    status    locked | draft
    title     footer center: epithet, First Thought year or Zeitgeist name
    crop      fit: cover | contain, plus optional zoom, x and y (0 to 1, center is .5) */
 const cardSet=[
- {id:'skip-first-thought',template:'first-thought',status:'locked',name:'Skip',type:'Daydream',aura:10,serial:'FT  ·  016',title:'Prehistory',
+ {id:'skip-first-thought',template:'first-thought',fullArt:true,status:'locked',name:'Skip',type:'Daydream',aura:10,serial:'FT  ·  016',title:'Prehistory',
   ability:'Make Believe',text:'As long as Skip believes it, the air carries him like water.',
   ability2:'Origin',text2:'A ripple scattered the clouds on the lake. One fish stayed in the sky.',
   art:'cards/skip-first-thought.webp',crop:{fit:'cover'}},
@@ -17,7 +18,7 @@ const cardSet=[
   ability:'Sky Tide',text:'Skip raises the sea above the roofs, and boats sail into the clouds.',
   ability2:'Trigger',text2:'A whole town wishes it could fly.',
   art:'cards/skip-zeitgeist.webp',crop:{fit:'contain'}},
- {id:'andor-first-thought',template:'first-thought',status:'draft',name:'Andor',type:'Hallucination  /  Wonder',aura:'',serial:'FT  ·  001',title:'18,000 BCE',
+ {id:'andor-first-thought',template:'first-thought',fullArt:true,status:'draft',name:'Andor',type:'Hallucination  /  Wonder',aura:'',serial:'FT  ·  001',title:'18,000 BCE',
   ability:'Double Sight',text:'The moth tracks light while the owl follows movement in shadow.',
   ability2:'Origin',text2:'Two people saw the same wings. One saw a moth. The other saw an owl.',
   art:'cards/andor-first-thought.webp',crop:{fit:'cover'}},
