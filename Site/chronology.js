@@ -2,7 +2,7 @@
 const referenceYear=2050
 const cardAges={plumb:1460,banner:612,dimple:3208,orrery:29,hitch:377}
 const proposedYears={
- andor:-18000,murrow:1887,kite:-12000,noon:1370,vesper:-22000,ovation:2006,
+ andor:-18000,pursuit:-26000,murrow:1887,kite:-12000,noon:1370,vesper:-22000,ovation:2006,
  marrow:-3500,lull:-40000,ravel:-30000,pall:-18000,regent:-3100,
  tumble:-3400,knell:-1500,pip:1877,grudge:-6500,hush:-9000,
  mirage:1895,gullet:-16000,caldera:-74000,fable:-400,wake:2050

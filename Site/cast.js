@@ -400,3 +400,14 @@ cast.push({
  seed:'“Which pair of eyes are you looking through?” the child asked. Andor tilted its wings. “Which of yours are you looking through?”',
  cards:[]
 })
+
+// Root Designs are approved. Title, story, abilities and date are drafts.
+cast.push({
+ id:'pursuit', name:'Pursuit', title:'The Thing Behind You', nature:'N',
+ dream:'Being chased by something you cannot see',
+ fuel:'The urge to look back',
+ power:'Keep Pace • The faster a rival runs, the faster Pursuit becomes. Against one who stands still, he can only walk.',
+ bio:'One night, long before anyone wrote down a dream, a sleeper was chased and could not run. The nightmare split in two. The legs that would not move became Hobble. The chase became Pursuit. He has no eyes because he has never needed to look for anyone. They always run.',
+ seed:'No one has ever asked Pursuit what he would do if he caught them. He has started to wonder.',
+ cards:[]
+})
