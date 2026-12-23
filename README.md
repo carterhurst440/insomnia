@@ -85,7 +85,7 @@ Cards are never redrawn as whole images. Each one is three layers: the art, a lo
 | Novelty (`special: 'novelty'`) | Iridescent, with star studs | Zeitgeist layout with pastel lettering and star dust |
 | Mythic (`special: 'mythic'`) | Midnight blue and gold, with star studs | Zeitgeist layout on a night sky |
 
-Every card also carries an era tag under its type tab. The tag comes from the First Thought year in `chronology.js`, so it never needs to be typed.
+Every card also carries an era pendant hung from its type tab: a stone with a flame for Primitive, a coin with a temple for Ancient, a square with a lightning bolt for Modern. The pendant comes from the First Thought year in `chronology.js`, so it never needs to be typed.
 
 - `Site/cards.js` lists the cards as data: template, name, dream type, Aura, text and art file.
 - `Site/fonts/` holds the card fonts, so a card looks the same on every device.

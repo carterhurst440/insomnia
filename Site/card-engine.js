@@ -71,11 +71,14 @@ const SPECIAL=lock({
  novelty:{label:'NOVELTY',paper:'#120f1d',accent:['#ffb3d9','#ffd9a0','#b9f2c0','#9fe3ff','#cdb8ff'],specks:['#ffb3d9','#ffd9a0','#b9f2c0','#9fe3ff','#cdb8ff']},
  mythic:{label:'MYTHIC',paper:'#090820',accent:['#fff0bd','#e2ab48','#fff0bd'],specks:['#fff6da','#f0c765']}
 })
-// Era tag under the type tab.
+// Era pendants, hung from the type tab. Each era has its own shape, symbol and letter. Symbols sit on a 100 x 100 grid.
 const ERA=lock({
- Primitive:{fill:'#e8d9b8',ink:'#4a2a16',line:'#8a5a35'},
- Ancient:{fill:'#b9772f',ink:'#fff6e0',line:'#5e3510'},
- Modern:{fill:'#16203a',ink:'#d9f1ff',line:'#7fc4e8'}
+ Primitive:{shape:'stone',fill:['#f3e6c8','#c9ae80'],ink:'#4a2a16',line:'#6b4226',
+  d:'M52 4 C58 28 84 40 84 66 C84 87 68 97 50 97 C32 97 16 87 16 66 C16 51 26 43 31 30 C35 40 39 45 44 45 C50 35 46 18 52 4Z M50 89 C40 89 33 81 36 70 C39 61 48 60 50 48 C58 60 67 64 65 75 C63 84 58 89 50 89Z'},
+ Ancient:{shape:'coin',fill:['#e9a95a','#8f5420'],ink:'#fff6e0',line:'#4f2c0c',
+  d:'M50 3 L95 30 H5Z M14 37 H30 V78 H14Z M42 37 H58 V78 H42Z M70 37 H86 V78 H70Z M6 84 H94 V97 H6Z'},
+ Modern:{shape:'square',fill:['#2b3c68','#0d1428'],ink:'#d9f1ff',line:'#7fc4e8',
+  d:'M60 2 L16 57 H45 L36 98 L84 40 H54Z'}
 })
 // Lettering on a colored panel: ivory, or near-black where ivory would be hard to read.
 function inkOn(hex){
@@ -156,11 +159,24 @@ function draw(cv,i,d,art,frame=false){
   for(const s of [-1,1]){star(500+s*(gap-21),y-11,12,accent);stroke([500+s*gap,y-11,500+s*433,y-11],accent,2.7)}
  }
 
- function eraTag(x,y){
+ function eraTag(x,y){ // y is the bottom of the type tab
   const e=ERA[d.era];if(!e||frame)return
-  c.save();c.shadowColor='#0009';c.shadowBlur=8;c.beginPath();c.roundRect(x-77,y,154,36,18);c.fillStyle=e.fill;c.fill();c.shadowBlur=0;c.strokeStyle=e.line;c.lineWidth=3;c.stroke()
-  c.fillStyle=e.ink;c.textAlign='center';c.font='bold 22px '+FONT.display;c.fillText(d.era.toUpperCase(),x,y+26);c.restore()
+  const r=46,cy=y+r+9
+  c.save();c.translate(x,cy)
+  c.lineWidth=9;c.strokeStyle=e.line;c.beginPath();c.arc(0,-r-3,9,0,2*p);c.stroke();c.lineWidth=4;c.strokeStyle=e.fill[0];c.stroke()
+  c.beginPath()
+  if(e.shape==='square')c.roundRect(-r+3,-r+3,2*r-6,2*r-6,15)
+  else if(e.shape==='coin')c.arc(0,0,r,0,2*p)
+  else{const cut=[1,.95,1.02,.94,1,.96,1.03,.95,1,.93,1.02,.96];cut.forEach((k,n)=>{const q=2*p*n/12-.2;c.lineTo(r*k*Math.cos(q),r*k*Math.sin(q))});c.closePath();c.lineJoin='round'}
+  const g=c.createLinearGradient(-r,-r,r,r);g.addColorStop(0,e.fill[0]);g.addColorStop(1,e.fill[1])
+  c.shadowColor='#000a';c.shadowBlur=12;c.shadowOffsetY=3;c.fillStyle=g;c.fill();c.shadowColor='transparent'
+  c.strokeStyle=e.line;c.lineWidth=5;c.stroke()
+  if(e.shape==='coin'){c.fillStyle=e.ink+'b0';for(let n=0;n<28;n++){c.beginPath();c.arc(38*Math.cos(2*p*n/28),38*Math.sin(2*p*n/28),1.7,0,7);c.fill()}}
+  if(e.shape==='square'){c.strokeStyle=e.line+'80';c.lineWidth=1.6;c.beginPath();c.roundRect(-r+10,-r+10,2*r-20,2*r-20,10);c.stroke()}
+  c.fillStyle=e.ink;c.save();c.translate(-15,-32);c.scale(.3,.3);c.fill(new Path2D(e.d),'evenodd');c.restore()
+  c.textAlign='center';c.font='bold 34px '+FONT.display;c.fillText(d.era[0],0,26);c.restore()
  }
+
  // Star dust for special cards. Kept behind the lettering and off the art.
  function dust(){
   for(let j=0,seed=77;j<64;j++){
@@ -184,7 +200,7 @@ function draw(cv,i,d,art,frame=false){
   if(show){rect(0,0,W,H,'#321532');paint()}
   c.beginPath();c.roundRect(F.border,F.border,964,1364,F.radius);c.strokeStyle=EDGE+'b0';c.lineWidth=8;c.stroke();c.strokeStyle=accent;c.lineWidth=3;c.stroke()
   c.fillStyle=type?TYPES[type].color:'#651137';c.beginPath();c.moveTo(62,0);c.lineTo(174,0);c.lineTo(174,96);c.arc(118,96,56,0,p);c.fill()
-  icon(c,type,118,89);eraTag(118,147)
+  icon(c,type,118,89);eraTag(118,152)
   c.save();c.shadowColor='#200725';c.shadowBlur=11
   txt(name,205,94,85,stake?550:725);caps(nature,209,142,30,555)
   if(stake){txt(stake,864,95,61,136,accent,'center');caps('Min Aura',864,135,24,141,ink,'center')}
@@ -214,7 +230,7 @@ function draw(cv,i,d,art,frame=false){
   if(i===4){for(const s of [-1,1]){stroke([-26,32*s,26,32*s],paper,5);stroke([-21,30*s,-18,16*s,0,0,18,16*s,21,30*s],paper,4)}star(0,20,8,paper)}
   if(i===5){circle(14,-18,9,paper);stroke([-35,18,-12,-15,10,15,21,0,35,18,-35,18],paper,5);stroke([-19,29,19,29],paper,4)}
   c.restore()}
- eraTag(121,164)
+ eraTag(121,169)
  const st=i<3&&stake!=='',limit=st?548:660,top=boxed?'#fff5dc':ink,cool=basic?'#dfe6ea':white?'#ffda83':accent
  txt(name,217,boxed?111:106,boxed?80:90,limit,top)
  caps(nature,221,157,31,limit,cool)
