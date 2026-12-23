@@ -403,7 +403,7 @@ cast.push({
 
 // Root Designs are approved. Title, story, abilities and date are drafts.
 cast.push({
- id:'pursuit',number:25, name:'Pursuit', title:'The Thing Behind You', nature:'N',
+ id:'pursuit',number:25, name:'Pursuit', title:'The Thing Behind You', nature:'D',
  dream:'Being chased by something you cannot see',
  fuel:'The urge to look back',
  power:'Keep Pace • The faster a rival runs, the faster Pursuit becomes. When they stop, he stops.',
@@ -415,7 +415,7 @@ cast.push({
 
 // Root Designs are approved. Title, story, abilities and date are drafts.
 cast.push({
- id:'mire', number:24, name:'Mire', title:'The Hold', nature:'N',
+ id:'mire', number:24, name:'Mire', title:'The Hold', nature:'D',
  dream:'Running as hard as you can without moving',
  fuel:'The moment your legs stop listening',
  power:'Stay Awhile • Mire takes hold of a rival at the moment they most need to move. The harder they struggle, the slower they get.',

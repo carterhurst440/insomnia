@@ -222,8 +222,8 @@ Card Adaptations	Associated collectible cards
 
 Apply the following changes to previously developed concepts:
 
-* Pursuit remains a Nightmare Somni.
-* Mire remains a Nightmare Somni.
+* Pursuit is a Dread Somni. (Amended December 22, 2026. Previously Nightmare.)
+* Mire is a Dread Somni. (Amended December 22, 2026. Previously Nightmare.)
 * Pursuit and Mire are established twins and teammates.
 * Daydream Pursuit is reclassified as a separate, currently unnamed Kindred Somni. Preserve all existing artwork.
 * Previously discussed alternate-type Projections are deprecated. Their concepts and artwork may be repurposed for independent Kindred Somni.

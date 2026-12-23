@@ -45,7 +45,7 @@ Elsewhen|F|Imagining a journey through time|A salamander whose tails are all dif
 Infinity|W|Trying to picture something with no end|A celestial serpent nesting inside itself across dimensions|A telescope reveals thousands more galaxies
 @Universal dreams
 Rattle|D|Teeth come loose and fill your hand|A porcelain pangolin that calls its fallen enamel scales back|A crowd dreams of crumbling smiles
-Mire|N|Running as hard as you can without moving|A creature of living tar with a relaxed grin|An evacuation route clogs
+Mire|D|Running as hard as you can without moving|A creature of living tar with a relaxed grin|An evacuation route clogs
 Kite|Y|Discovering you can fly by leaning into the air|A red manta with a swallow’s tail|People share the same flying dream
 Plummet|D|Falling without ever hitting the ground|A diving falcon whose feathers fall forever|A glass walkway opens over a canyon
 Noon|D|Running late for something that matters|A frantic green frog with a sundial wrist|A city scrambles toward a deadline
@@ -53,7 +53,7 @@ Again|H|Waking up inside another dream|A barn owl with nested faces|A morning se
 Elsewhere|W|Finding an extra room in your own house|A hermit crab carrying infinite architecture|A sealed door opens in a childhood home
 Mute|N|Trying to scream without making a sound|A hollow-throated songbird that absorbs noise|A whole audience falls silent
 Bare|D|Finding yourself exposed in public|A shy chameleon with short-lived disguises|A private moment goes public
-Pursuit|N|Being chased by something you cannot see|A featureless hound that accelerates when its quarry runs|Footsteps match yours after dark
+Pursuit|D|Being chased by something you cannot see|A featureless hound that accelerates when its quarry runs|Footsteps match yours after dark
 @Sleep & perception
 Hush|S|Sensing a bedside presence while unable to move|An upright ivory moth with closed eyes on its wings|Sleepers describe the same visitor
 Jolt|D|Falling just as you slip into sleep|A spring-loaded electric hare|A sudden drop wakes a sleeping train carriage
