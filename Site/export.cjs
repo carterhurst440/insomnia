@@ -15,7 +15,7 @@ function render(){
  }
  function facts(o){
   const date=dateOf(o.id)
-  return `<div class="facts"><div><small>Type</small>${types(o)}</div><div><small>First Thought</small><b>${date.label}</b><span class="era">${eraOf(o.id).name}</span><span class="note">Draft · ${date.source}</span></div></div>`
+  return `<div class="facts"><div><small>Type</small>${types(o)}</div><div><small>First Thought</small><b>${date.label}</b><span class="era">${eraOf(o.id).name}</span>${realms[o.id]?`<span class="era">${realms[o.id]==='Both'?'Somnia and Earth':realms[o.id]+' only'}</span>`:''}<span class="note">Draft · ${date.source}</span></div></div>`
  }
  function bio(o){
   const [a,b]=o.power.split(' • '),origin=origins.find(x=>x.id===o.id)

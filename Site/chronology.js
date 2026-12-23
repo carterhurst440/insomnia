@@ -28,3 +28,7 @@ function eraOf(id){
  const {year}=dateOf(id)
  return year==null?eras[0]:eras.findLast(e=>year>=e.from)
 }
+
+// Where a Somni can exist: 'Somnia', 'Earth' or 'Both'. Drafts. Anyone not listed has no realm badge yet.
+const realms={pursuit:'Both',mire:'Both',grudge:'Both',murrow:'Both'}
+for(const [id,realm] of Object.entries(realms))if(!['Somnia','Earth','Both'].includes(realm))throw Error('Unknown realm for '+id)

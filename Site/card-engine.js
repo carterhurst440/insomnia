@@ -71,6 +71,10 @@ const SPECIAL=lock({
  novelty:{label:'NOVELTY',paper:'#120f1d',accent:['#ffb3d9','#ffd9a0','#b9f2c0','#9fe3ff','#cdb8ff'],specks:['#ffb3d9','#ffd9a0','#b9f2c0','#9fe3ff','#cdb8ff']},
  mythic:{label:'MYTHIC',paper:'#090820',accent:['#fff0bd','#e2ab48','#fff0bd'],specks:['#fff6da','#f0c765']}
 })
+// Realm badges, below the era badge: where a Somni can exist. Both is one badge split in two.
+const REALM=lock({Somnia:['Somnia'],Earth:['Earth'],Both:['Somnia','Earth']})
+const LAND='M22 12 C38 5 54 14 50 27 C47 38 37 36 35 46 C46 50 52 61 43 75 C38 88 31 86 29 72 C27 58 12 50 9 36 C9 24 13 16 22 12Z M62 16 C80 10 96 26 98 44 C94 54 86 51 84 61 C82 77 72 83 67 69 C65 58 54 57 56 44 C58 35 55 23 62 16Z'
+
 // Era badges, just below the type tab. Each era has its own shape, symbol and letter. Symbols sit on a 100 x 100 grid.
 const ERA=lock({
  Ancient:{shape:'stone',fill:['#f3e6c8','#c9ae80'],ink:'#4a2a16',line:'#6b4226', // flame
@@ -89,7 +93,8 @@ const typeOf=nature=>{const n=(nature||'').split('/')[0].trim().toLowerCase();re
 
 /* i: template index in kinds. d: {v:[name,type,meta,move,effect,more,second,aura,serial],mode,zoom,x,y,framed}
    framed: false gives full art on a First Thought or Zeitgeist card. First Thought is full art unless framed is true.
-   era: Ancient, Primitive or Modern. special: novelty or mythic, Zeitgeist only.
+   era: Ancient, Primitive or Modern. realm: Somnia, Earth or Both.
+   special: novelty or mythic, Zeitgeist only.
    art: decoded image or null. frame: true draws only the frame and type tab.
    Returns false when the text cannot fit. */
 function draw(cv,i,d,art,frame=false){
@@ -176,6 +181,33 @@ function draw(cv,i,d,art,frame=false){
   c.textAlign='center';c.font='bold 34px '+FONT.display;c.fillText(d.era[0],0,26);c.restore()
  }
 
+ function realmTag(x,y){ // y is the bottom of the type tab
+  const list=REALM[d.realm];if(!list||frame)return
+  const r=42,cy=y+(ERA[d.era]?104:4)+r
+  c.save();c.translate(x,cy)
+  c.beginPath();c.arc(0,0,r,0,2*p);c.shadowColor='#000a';c.shadowBlur=12;c.shadowOffsetY=3;c.fillStyle='#140c33';c.fill();c.shadowColor='transparent'
+  c.save();c.beginPath();c.arc(0,0,r,0,2*p);c.clip()
+  list.forEach((side,n)=>{
+   c.save()
+   const half=list.length>1
+   if(half){c.beginPath();c.moveTo(r,-r);c.lineTo(n?r:-r,n?r:-r);c.lineTo(-r,r);c.closePath();c.clip()}
+   const g=c.createRadialGradient(-12,-14,4,0,0,r+6)
+   if(side==='Earth'){
+    g.addColorStop(0,'#6cc4f2');g.addColorStop(1,'#125a9e');c.fillStyle=g;c.fillRect(-r,-r,2*r,2*r)
+    c.fillStyle='#4fae5b';c.translate(-43,-41);c.scale(.86,.86);c.fill(new Path2D(LAND))
+   }else{
+    g.addColorStop(0,'#6a45c4');g.addColorStop(1,'#170d3d');c.fillStyle=g;c.fillRect(-r,-r,2*r,2*r)
+    const [mx,my,m]=half?[-13,-13,16]:[-3,0,25]
+    c.fillStyle='#ffe7a8';c.beginPath();c.arc(mx,my,m,.25*p,1.62*p);c.arc(mx+m*.42,my-m*.16,m*.8,1.5*p,.38*p,true);c.closePath();c.fill()
+    const [sx,sy,q]=half?[-3,-20,.3]:[13,-6,.5];c.translate(sx,sy);c.scale(q,q);c.translate(-50,-50);c.fill(new Path2D(SPARK))
+   }
+   c.restore()
+  })
+  if(list.length>1){c.strokeStyle='#ffe7a8';c.lineWidth=3;c.beginPath();c.moveTo(r,-r);c.lineTo(-r,r);c.stroke()}
+  c.restore()
+  c.strokeStyle='#ffe7a8';c.lineWidth=4.5;c.beginPath();c.arc(0,0,r,0,2*p);c.stroke();c.restore()
+ }
+
  // Star dust for special cards. Kept behind the lettering and off the art.
  function dust(){
   for(let j=0,seed=77;j<64;j++){
@@ -199,7 +231,7 @@ function draw(cv,i,d,art,frame=false){
   if(show){rect(0,0,W,H,'#321532');paint()}
   c.beginPath();c.roundRect(F.border,F.border,964,1364,F.radius);c.strokeStyle=EDGE+'b0';c.lineWidth=8;c.stroke();c.strokeStyle=accent;c.lineWidth=3;c.stroke()
   c.fillStyle=type?TYPES[type].color:'#651137';c.beginPath();c.moveTo(62,0);c.lineTo(174,0);c.lineTo(174,96);c.arc(118,96,56,0,p);c.fill()
-  icon(c,type,118,89);eraTag(118,152)
+  icon(c,type,118,89);eraTag(118,152);realmTag(118,152)
   c.save();c.shadowColor='#200725';c.shadowBlur=11
   txt(name,205,94,85,stake?550:725);caps(nature,209,142,30,555)
   if(stake){txt(stake,864,95,61,136,accent,'center');caps('Min Aura',864,135,24,141,ink,'center')}
@@ -229,7 +261,7 @@ function draw(cv,i,d,art,frame=false){
   if(i===4){for(const s of [-1,1]){stroke([-26,32*s,26,32*s],paper,5);stroke([-21,30*s,-18,16*s,0,0,18,16*s,21,30*s],paper,4)}star(0,20,8,paper)}
   if(i===5){circle(14,-18,9,paper);stroke([-35,18,-12,-15,10,15,21,0,35,18,-35,18],paper,5);stroke([-19,29,19,29],paper,4)}
   c.restore()}
- eraTag(121,169)
+ eraTag(121,169);realmTag(121,169)
  const st=i<3&&stake!=='',limit=st?548:660,top=boxed?'#fff5dc':ink,cool=basic?'#dfe6ea':white?'#ffda83':accent
  txt(name,217,boxed?111:106,boxed?80:90,limit,top)
  caps(nature,221,157,31,limit,cool)
@@ -268,6 +300,6 @@ const picture=async src=>{const a=new Image();a.src=src;await a.decode();return 
 // Card record from cards.js to the value list draw() expects.
 const values=o=>[o.name,o.type,o.title,o.ability,o.text,o.text2,o.ability2,o.aura,o.serial].map(x=>String(x??''))
 const index=t=>kinds.findIndex(k=>k.toLowerCase().replace(' ','-')===t)
-return {TYPES,FRAME,ERA,SPECIAL,kinds,colors,draw,icon,fonts,picture,values,index}
+return {TYPES,FRAME,ERA,REALM,SPECIAL,kinds,colors,draw,icon,fonts,picture,values,index}
 })()
 if(typeof module!=='undefined')module.exports=CardEngine

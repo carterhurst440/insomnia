@@ -87,6 +87,8 @@ Cards are never redrawn as whole images. Each one is three layers: the art, a lo
 
 Every card also carries an era badge just below its type tab: a stone with a flame for Ancient (before 1 CE), a coin with a castle tower for Primitive (1 to 1599), a square with a lightning bolt for Modern (1600 on). The badge comes from the First Thought year in `chronology.js`, so it never needs to be typed.
 
+Below it, a realm badge shows where the Somni can exist: Somnia (moon), Earth (globe) or both (split). Set it once per Somni in `realms` in `chronology.js`. Without an entry, no badge appears. The game rule behind it is still open.
+
 - `Site/cards.js` lists the cards as data: template, name, dream type, Aura, text and art file.
 - `Site/fonts/` holds the card fonts, so a card looks the same on every device.
 - Longer text raises the text panel by up to 196 px. The header, border, footer and art do not move. Past that, the text shrinks slightly, then the Cards tab shows a warning.
