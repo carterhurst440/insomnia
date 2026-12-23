@@ -4,7 +4,7 @@ const templateSet=[
  ['first-thought','First Thought','White border and white bottom section. The standard version.'],
  ['first-thought-full','First Thought · Full art','Art to every edge with no tint, and a thin gold line border.'],
  ['zeitgeist','Zeitgeist','Gold border. The art fades into a black bottom section.'],
- ['zeitgeist-full','Zeitgeist · Full art','Gold border. The art runs behind the text with no black section.'],
+ ['zeitgeist-full','Zeitgeist · Full art','Gold border. The art fills the whole card with no black sections.'],
  ['zeitgeist-novelty','Novelty','For a Somni born in Zeitgeist. Iridescent border with star studs.'],
  ['zeitgeist-mythic','Mythic','For a permanent Zeitgeist. Midnight and gold border over a night sky.']]
 const eraFor=o=>{const s=cast.find(x=>x.name===o.name);if(!s)throw Error('Card check: '+o.name+' is not in cast.js');return eraOf(s.id).name}

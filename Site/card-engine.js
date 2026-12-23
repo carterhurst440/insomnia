@@ -33,7 +33,7 @@ const FRAME=lock({
  basic:{art:[24,24,952,932],panel:956,rules:[1094,1211],footer:1296},
  first:{border:18,radius:41,art:[0,0,1000,1400],rules:[1087,1213],footer:1306},
  zeit:{art:[24,146,952,864],panel:1002,rules:[1094,1211],footer:1296},
- tall:{art:[24,128,952,1248],panel:1002,rules:[1094,1211],footer:1296},
+ tall:{art:[24,24,952,1352],panel:1002,rules:[1094,1211],footer:1296},
  dark:{art:[0,146,1000,864],panel:1002,rules:[1094,1211],footer:1310}
 })
 
@@ -108,7 +108,7 @@ function draw(cv,i,d,art,frame=false){
  function rect(x,y,w,h,f){c.fillStyle=f;c.fillRect(x,y,w,h)}
  // Long words get a smaller size instead of being squeezed.
  // Full art has no tint. Each letter carries its own dark edge instead, so the art keeps its color.
- let edged=first
+ let edged=first||tall // lettering sits straight on the art
  function edge(t,x,y,s){
   if(!edged)return
   c.save();c.lineJoin='round';c.strokeStyle=EDGE;c.lineWidth=Math.max(8,s*.24);c.shadowColor=EDGE;c.shadowBlur=14;c.shadowOffsetX=c.shadowOffsetY=0
@@ -164,7 +164,7 @@ function draw(cv,i,d,art,frame=false){
  // Star dust for special cards. Kept behind the lettering and off the art.
  function dust(){
   for(let j=0,seed=77;j<64;j++){
-   seed=seed*16807%2147483647;const x=40+920*seed/2147483647;seed=seed*16807%2147483647;if(tall&&j%4)continue;const y=(j%4?1000-grow+(370+grow)*seed/2147483647:30+110*seed/2147483647)
+   seed=seed*16807%2147483647;const x=40+920*seed/2147483647;seed=seed*16807%2147483647;const y=(j%4?1000-grow+(370+grow)*seed/2147483647:30+110*seed/2147483647)
    seed=seed*16807%2147483647;const s=3+7*seed/2147483647
    c.globalAlpha=.16+.3*(j%5)/5;star(x,y,s,extra.specks[j%extra.specks.length])
   }
@@ -204,10 +204,10 @@ function draw(cv,i,d,art,frame=false){
   if(grow)rect(0,F.panel-grow,W,grow+1,paper)
  }else{
   if(show){rect(0,0,W,H,paper);paint()}
-  rect(0,0,W,tall?128:146,paper);fade(tall?128:146,96,'ff','00');if(!tall){fade(903-grow,99,'00','ff');rect(0,F.panel-grow,W,398+grow,paper)}
+  if(!tall){rect(0,0,W,146,paper);fade(146,96,'ff','00');fade(903-grow,99,'00','ff');rect(0,F.panel-grow,W,398+grow,paper)}
  }
- c.save();c.beginPath();c.rect(0,0,W,145);if(!tall)c.rect(0,1002-grow,W,H);c.clip();c.drawImage(grain(z),0,0);c.restore()
- if(extra)dust()
+ if(!tall){c.save();c.beginPath();c.rect(0,0,W,145);c.rect(0,1002-grow,W,H);c.clip();c.drawImage(grain(z),0,0);c.restore()}
+ if(extra&&!tall)dust()
  c.fillStyle=type?TYPES[type].color:accent;c.beginPath();c.moveTo(60,0);c.lineTo(182,0);c.lineTo(182,108);c.arc(121,108,61,0,p);c.fill()
  if(type)icon(c,type,121,97);else{c.save();c.translate(121,97);c.lineCap='round';c.lineJoin='round'
   if(i===3){circle(0,-16,13,paper);stroke([-30,26,-25,14,-12,7,0,17,12,7,25,14,30,26,-30,26],paper,5)}
@@ -220,7 +220,6 @@ function draw(cv,i,d,art,frame=false){
  caps(nature,221,157,31,limit,cool)
  if(st){txt(stake,869,100,62,128,cool,'center');caps('Min Aura',869,142,24,151,top,'center')}
  else{star(906,89,23,cool);star(935,66,8,cool)}
- edged=tall
  editionLabel()
  paragraph(one,F.rules[0]-grow);paragraph(two,F.rules[1]-low)
  if(rim){

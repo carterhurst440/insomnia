@@ -42,7 +42,7 @@ const cardSet=[
  {id:'mire-zeitgeist-rocking-chair',template:'zeitgeist',fullArt:true,status:'draft',name:'Mire',type:'Dread',aura:'',serial:'ZG  ·  024',title:'Standstill',
   ability:'Standstill',text:'Mire rises to his full height. Nobody goes anywhere until he sits back down.',
   ability2:'Trigger',text2:'A whole city freezes at the moment it needs to run.',
-  art:'cards/mire-zeitgeist-rocking-chair.webp',crop:{fit:'cover',y:.446}},
+  art:'cards/mire-zeitgeist-rocking-chair.webp',crop:{fit:'cover'}},
  {id:'mire-zeitgeist-bedside',template:'zeitgeist',status:'draft',name:'Mire',type:'Dread',aura:'',serial:'ZG  ·  024',title:'Standstill',
   ability:'Standstill',text:'Mire rises to his full height. Nobody goes anywhere until he sits back down.',
   ability2:'Trigger',text2:'A whole city freezes at the moment it needs to run.',
