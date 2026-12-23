@@ -1,7 +1,8 @@
 /* Every card in the set. This is data only. The frame, border, fonts and icons come from card-engine.js.
    To add a card: put its art in cards/ and add a record here. Art never includes text or borders.
    template  basic | first-thought | zeitgeist
-   fullArt   true for a full-art First Thought. Leave it out for the white border version
+   fullArt   true for a full-art First Thought or Zeitgeist. Leave it out for the standard version
+   special   novelty | mythic, for zeitgeist cards only
    status    locked | draft
    title     footer center: epithet, First Thought year or Zeitgeist name
    crop      fit: cover | contain, plus optional zoom, x and y (0 to 1, center is .5) */
@@ -37,6 +38,14 @@ const cardSet=[
  {id:'mire-basic-terraces',template:'basic',status:'draft',name:'Mire',type:'Dread',aura:'',serial:'BA  ·  024',title:'The Hold',
   ability:'Stay Awhile',text:'Mire takes hold of a rival at the moment they most need to move.',
   ability2:'Instigate',text2:'Mire starts a chase simply because he finds it entertaining.',
-  art:'cards/mire-basic-terraces.webp',crop:{fit:'cover'}}
+  art:'cards/mire-basic-terraces.webp',crop:{fit:'cover'}},
+ {id:'mire-zeitgeist-rocking-chair',template:'zeitgeist',fullArt:true,status:'draft',name:'Mire',type:'Dread',aura:'',serial:'ZG  ·  024',title:'Standstill',
+  ability:'Standstill',text:'Mire rises to his full height. Nobody goes anywhere until he sits back down.',
+  ability2:'Trigger',text2:'A whole city freezes at the moment it needs to run.',
+  art:'cards/mire-zeitgeist-rocking-chair.webp',crop:{fit:'cover',y:.446}},
+ {id:'mire-zeitgeist-bedside',template:'zeitgeist',status:'draft',name:'Mire',type:'Dread',aura:'',serial:'ZG  ·  024',title:'Standstill',
+  ability:'Standstill',text:'Mire rises to his full height. Nobody goes anywhere until he sits back down.',
+  ability2:'Trigger',text2:'A whole city freezes at the moment it needs to run.',
+  art:'cards/mire-zeitgeist-bedside.webp',crop:{fit:'cover',y:.204}}
 ]
 if(typeof module!=='undefined')module.exports=cardSet

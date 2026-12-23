@@ -43,7 +43,7 @@ The pages are generated. Change the data files, not the HTML:
 | --- | --- |
 | Characters, abilities, card editions | `cast.js` |
 | Who is in the main cast | `roster.js` |
-| First Thought dates and eras (Primitive, Classic, Modern) | `chronology.js` |
+| First Thought dates and eras (Primitive, Ancient, Modern) | `chronology.js` |
 | Dream prompts | `atlas.js` |
 | Natural and transformed forms | `forms.js` |
 | Lore and story events | `lore.js`, `timeline.js` |
@@ -81,6 +81,11 @@ Cards are never redrawn as whole images. Each one is three layers: the art, a lo
 | First Thought, full art (`fullArt: true`) | Thin gold line | None. No tint; lettering has a dark edge |
 | Basic | Silver | Color of the first dream type |
 | Zeitgeist | Gold | Black, with the art fading into it |
+| Zeitgeist, full art (`fullArt: true`) | Gold | None. The art runs behind the text |
+| Novelty (`special: 'novelty'`) | Iridescent, with star studs | Zeitgeist layout with pastel lettering and star dust |
+| Mythic (`special: 'mythic'`) | Midnight blue and gold, with star studs | Zeitgeist layout on a night sky |
+
+Every card also carries an era tag under its type tab. The tag comes from the First Thought year in `chronology.js`, so it never needs to be typed.
 
 - `Site/cards.js` lists the cards as data: template, name, dream type, Aura, text and art file.
 - `Site/fonts/` holds the card fonts, so a card looks the same on every device.
