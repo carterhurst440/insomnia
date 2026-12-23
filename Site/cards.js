@@ -10,6 +10,10 @@
    title     footer center: epithet, First Thought year or Zeitgeist name
    crop      fit: cover | contain, plus optional zoom, x and y (0 to 1, center is .5) */
 const cardSet=[
+ {id:'skip-first-thought-waterspout',template:'first-thought',fullArt:true,status:'draft',name:'Skip',type:'Daydream',aura:10,serial:'FT  ·  016',title:'Prehistory',
+  ability:'Make Believe',text:'As long as Skip believes it, the air carries him like water.',
+  ability2:'Origin',text2:'A ripple scattered the clouds on the lake. One fish stayed in the sky.',
+  art:'cards/skip-first-thought-waterspout.webp',crop:{fit:'cover'}},
  {id:'skip-first-thought',template:'first-thought',fullArt:true,status:'locked',name:'Skip',type:'Daydream',aura:10,serial:'FT  ·  016',title:'Prehistory',
   ability:'Make Believe',text:'As long as Skip believes it, the air carries him like water.',
   ability2:'Origin',text2:'A ripple scattered the clouds on the lake. One fish stayed in the sky.',
