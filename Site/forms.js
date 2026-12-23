@@ -1,7 +1,7 @@
 // Shared by profile and Atlas slug. Preserve separate records for each attested form.
 const histories = {
   andor:[['Zeitgeist','The Indivisible','The stands are split between chants of “Moth” and “Owl.” When both sides take up the same rhythm, stars ignite in the great eyes. For one wingbeat, Andor can follow two paths at once. A single pass shields an ally and strikes across the arena.','Design']],
-  skip:[['Zeitgeist','Sky Tide','A whole town wishes it could fly. Skip raises the sea above the roofs, and boats sail into the clouds.','Card']],
+  skip:[['Zeitgeist','Sky Tide','A whole town wishes it could fly. Skip raises the sea above the roofs, and boats sail into the clouds. He grows with it, from a flying fish into a whale that fills the sky.','Design']],
   mire:[['Zeitgeist','Standstill','An entire city freezes at the moment it needs to run. Mire rises from the ground to his full height, his long fingers dripping into every street. Nobody goes anywhere until he sits back down.','Design']],
   pursuit:[['Zeitgeist','Nowhere to Run','A whole city looks over its shoulder at once. Pursuit’s front legs open into wings, and distance stops meaning anything. When the crowd finally stands still, he lands.','Design']],
   gullet:[['Zeitgeist','Hellmouth','The midday sun goes dark, and a whole people imagines the ground opening beneath them. Gullet lies flat, and the mouth in his belly becomes a pit in the earth, wide enough to swallow every shadow standing over it.','Design']],

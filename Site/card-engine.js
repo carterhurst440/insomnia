@@ -19,7 +19,7 @@ const TYPES=lock({
 const SPARK='M50 27 C52 45 53 47 69 50 C53 52 52 55 50 73 C48 55 47 52 31 50 C47 47 48 45 50 27Z'
 
 // One flat color per dream type, behind the character on a Basic card. No gradient, no scene.
-const FLAT=lock({Daydream:'#cfe8f8',Lucid:'#9fdcd9',Hallucination:'#f7b3cf',Nightmare:'#f6bfa6',Fantasy:'#cfb4ee',Slumber:'#c3c7f2',Wonder:'#fbd98b',Dread:'#d8cb93'})
+const FLAT=lock({Daydream:'#b7def6',Lucid:'#9fdcd9',Hallucination:'#f7b3cf',Nightmare:'#f6bfa6',Fantasy:'#cfb4ee',Slumber:'#c3c7f2',Wonder:'#fbd98b',Dread:'#d8cb93'})
 
 const kinds=['First Thought','Zeitgeist','Basic','Human','Century','Realm']
 const colors=['#754c73','#eeb967','#275689','#b43e29','#99531e','#14655b']
