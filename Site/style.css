@@ -184,3 +184,6 @@ section[id]{scroll-margin-top:16px}
 .detail th,.detail td{overflow-wrap:normal;word-break:normal}
 
 .bio ul{padding-left:20px;margin:8px 0}.bio li{margin:6px 0}
+
+.record{margin-top:18px}.record th{width:34%;font-weight:600;color:#576577}
+.facts>div:nth-child(n+3){border-left:0;margin-top:14px;padding-left:9px}

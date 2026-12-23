@@ -104,7 +104,8 @@ function draw(cv,i,d,art,frame=false){
  const first=i===0&&!d.framed,white=i===0&&!first,boxed=basic||white,tall=z&&d.framed===false // boxed: art window above a solid text panel
  const F=first?FRAME.first:boxed?FRAME.basic:tall?FRAME.tall:z?FRAME.zeit:FRAME.dark
  const v=frame?['',d.v[1]||'']:d.v
- const [name='',nature='',meta='',move='',effect='',more='',second='',stake='',serial='']=v
+ const [name='',typed='',meta='',move='',effect='',more='',second='',stake='',serial='']=v
+ const nature=i<3?typed.split('/')[0].trim():typed // canon: one type per Somni
  const type=i<3?typeOf(nature):undefined
  const extra=z?SPECIAL[d.special]:null
  const blend=list=>{const g=c.createLinearGradient(60,0,940,0);list.forEach((k,n)=>g.addColorStop(n/(list.length-1),k));return g}

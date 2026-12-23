@@ -3,6 +3,7 @@
    template  basic | first-thought | zeitgeist
    fullArt   true for a full-art First Thought or Zeitgeist. Leave it out for the standard version
    special   novelty | mythic, for zeitgeist cards only
+   type      exactly one, and it must match the character
    status    locked | draft
    title     footer center: epithet, First Thought year or Zeitgeist name
    crop      fit: cover | contain, plus optional zoom, x and y (0 to 1, center is .5) */
@@ -19,31 +20,31 @@ const cardSet=[
   ability:'Sky Tide',text:'Skip raises the sea above the roofs, and boats sail into the clouds.',
   ability2:'Trigger',text2:'A whole town wishes it could fly.',
   art:'cards/skip-zeitgeist.webp',crop:{fit:'contain'}},
- {id:'andor-first-thought',template:'first-thought',fullArt:true,status:'draft',name:'Andor',type:'Hallucination  /  Wonder',aura:'',serial:'FT  ·  001',title:'18,000 BCE',
+ {id:'andor-first-thought',template:'first-thought',fullArt:true,status:'draft',name:'Andor',type:'Hallucination',aura:'',serial:'FT  ·  026',title:'18,000 BCE',
   ability:'Double Sight',text:'The moth tracks light while the owl follows movement in shadow.',
   ability2:'Origin',text2:'Two people saw the same wings. One saw a moth. The other saw an owl.',
   art:'cards/andor-first-thought.webp',crop:{fit:'cover',zoom:1.1,y:.4125}},
- {id:'andor-basic',template:'basic',status:'draft',name:'Andor',type:'Hallucination  /  Wonder',aura:'',serial:'BA  ·  001',title:'The Moth and the Owl',
+ {id:'andor-basic',template:'basic',status:'draft',name:'Andor',type:'Hallucination',aura:'',serial:'BA  ·  026',title:'The Moth and the Owl',
   ability:'Double Sight',text:'The moth tracks light while the owl follows movement in shadow.',
   ability2:'Silent Strike',text2:'Andor flutters toward a flash and strikes silently at the hand that cast it.',
   art:'cards/andor-basic.webp',crop:{fit:'cover'}},
- {id:'andor-zeitgeist',template:'zeitgeist',status:'draft',name:'Andor',type:'Hallucination  /  Wonder',aura:30,serial:'ZG  ·  001',title:'The Indivisible',
+ {id:'andor-zeitgeist',template:'zeitgeist',status:'draft',name:'Andor',type:'Hallucination',aura:30,serial:'ZG  ·  026',title:'The Indivisible',
   ability:'One Wingbeat',text:'Andor shields an ally and strikes across the arena in a single pass.',
   ability2:'Trigger',text2:'Both sides of the crowd chant different names in the same rhythm.',
   art:'cards/andor-zeitgeist.webp',crop:{fit:'cover'}},
- {id:'mire-basic-moonlight',template:'basic',status:'draft',name:'Mire',type:'Dread',aura:'',serial:'BA  ·  024',title:'The Hold',
+ {id:'mire-basic-moonlight',template:'basic',status:'draft',name:'Mire',type:'Nightmare',aura:'',serial:'BA  ·  024',title:'The Hold',
   ability:'Stay Awhile',text:'Mire takes hold of a rival at the moment they most need to move.',
   ability2:'Instigate',text2:'Mire starts a chase simply because he finds it entertaining.',
   art:'cards/mire-basic-moonlight.webp',crop:{fit:'cover',zoom:1.035}},
- {id:'mire-basic-terraces',template:'basic',status:'draft',name:'Mire',type:'Dread',aura:'',serial:'BA  ·  024',title:'The Hold',
+ {id:'mire-basic-terraces',template:'basic',status:'draft',name:'Mire',type:'Nightmare',aura:'',serial:'BA  ·  024',title:'The Hold',
   ability:'Stay Awhile',text:'Mire takes hold of a rival at the moment they most need to move.',
   ability2:'Instigate',text2:'Mire starts a chase simply because he finds it entertaining.',
   art:'cards/mire-basic-terraces.webp',crop:{fit:'cover'}},
- {id:'mire-zeitgeist-rocking-chair',template:'zeitgeist',fullArt:true,status:'draft',name:'Mire',type:'Dread',aura:'',serial:'ZG  ·  024',title:'Standstill',
+ {id:'mire-zeitgeist-rocking-chair',template:'zeitgeist',fullArt:true,status:'draft',name:'Mire',type:'Nightmare',aura:'',serial:'ZG  ·  024',title:'Standstill',
   ability:'Standstill',text:'Mire rises to his full height. Nobody goes anywhere until he sits back down.',
   ability2:'Trigger',text2:'A whole city freezes at the moment it needs to run.',
   art:'cards/mire-zeitgeist-rocking-chair.webp',crop:{fit:'cover'}},
- {id:'mire-zeitgeist-bedside',template:'zeitgeist',status:'draft',name:'Mire',type:'Dread',aura:'',serial:'ZG  ·  024',title:'Standstill',
+ {id:'mire-zeitgeist-bedside',template:'zeitgeist',status:'draft',name:'Mire',type:'Nightmare',aura:'',serial:'ZG  ·  024',title:'Standstill',
   ability:'Standstill',text:'Mire rises to his full height. Nobody goes anywhere until he sits back down.',
   ability2:'Trigger',text2:'A whole city freezes at the moment it needs to run.',
   art:'cards/mire-zeitgeist-bedside.webp',crop:{fit:'cover',y:.204}}

@@ -8,6 +8,7 @@ const proposedYears={
  mirage:1895,gullet:-16000,caldera:-74000,fable:1500,wake:2050
 }
 function dateOf(id){
+ if(id==='pursuit-kindred')return {year:null,label:'Not set yet',source:'The idea needs moving vehicles'}
  if(id==='skip')return {year:null,label:'Prehistory',source:'First Thought · exact date unknown'}
  const age=cardAges[id]
  const offset=referenceYear-age
@@ -26,6 +27,7 @@ const eras=[
  {name:'Modern',from:1600,span:'1600 CE to now',pace:'100 or more',alive:'400 or more',why:'More dreamers than ever before, and constant invention. New Somni arrive every year.'}]
 function eraOf(id){
  const {year}=dateOf(id)
+ if(id==='pursuit-kindred')return {name:'Era not set'}
  return year==null?eras[0]:eras.findLast(e=>year>=e.from)
 }
 

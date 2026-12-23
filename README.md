@@ -66,7 +66,11 @@ Then open `Site/index.html`. Use a local server to see the Cards tab, since brow
 
 ## Root Designs and cards
 
-**Root Designs** are the core look of each Somni, without any card design: the natural form and its one transformation. They appear on the Somni profiles and live in `Site/assets/` (preview) and `Site/originals/` (full size). Card art is separate and lives in `Site/cards/`. Updating a Root Design does not change any card.
+**Root Designs** are the core look of each Somni, without any card design: the Basic form and its one Zeitgeist form. They appear on the Somni profiles and live in `Site/assets/` (preview) and `Site/originals/` (full size). Card art is separate and lives in `Site/cards/`. Updating a Root Design does not change any card.
+
+## Canon
+
+`CANON.md` is the official rulebook for Somni identity and lifecycle (revision 1.0). It replaces every earlier convention, including anything in `HANDOFF.md`. The build enforces the parts it can check: one type per Somni, two forms at most, unique Somni IDs, twins with a shared First Thought, and cards that match their character. Relationships (twins, Kindred, Distortions, Crown history) are recorded in `Site/canon.js`.
 
 ## Card system
 
@@ -79,7 +83,7 @@ Cards are never redrawn as whole images. Each one is three layers: the art, a lo
 | --- | --- | --- |
 | First Thought | White | White |
 | First Thought, full art (`fullArt: true`) | Thin gold line | None. No tint; lettering has a dark edge |
-| Basic | Silver | Color of the first dream type |
+| Basic | Silver | Color of the dream type |
 | Zeitgeist | Gold | Black, with the art fading into it |
 | Zeitgeist, full art (`fullArt: true`) | Gold | None. The art runs behind the text |
 | Novelty (`special: 'novelty'`) | Iridescent, with star studs | Zeitgeist layout with pastel lettering and star dust |

@@ -15,7 +15,7 @@ function render(){
  }
  function facts(o){
   const date=dateOf(o.id)
-  return `<div class="facts"><div><small>Type</small>${types(o)}</div><div><small>First Thought</small><b>${date.label}</b><span class="era">${eraOf(o.id).name}</span>${realms[o.id]?`<span class="era">${realms[o.id]==='Both'?'Somnia and Earth':realms[o.id]+' only'}</span>`:''}<span class="note">Draft · ${date.source}</span></div></div>`
+  return `<div class="facts"><div><small>Type</small>${types(o)}</div><div><small>First Thought</small><b>${date.label}</b><span class="era">${eraOf(o.id).name}</span>${realms[o.id]?`<span class="era">${realms[o.id]==='Both'?'Somnia and Earth':realms[o.id]+' only'}</span>`:''}<span class="note">Draft · ${date.source}</span></div>${relations(o)}</div>`
  }
  function bio(o){
   const [a,b]=o.power.split(' • '),origin=origins.find(x=>x.id===o.id)
@@ -23,7 +23,7 @@ function render(){
   ${records(o.id).map(([kind,title,description])=>`<p><small>${kind} · ${title}</small><br>${description}</p>`).join('')}
   ${o.traits?'<h2>Personality</h2><ul>'+o.traits.map(t=>'<li>'+t+'</li>').join('')+'</ul>':''}
   <h2>Story</h2>${o.bio.split('\n').map(t=>'<p>'+t+'</p>').join('')}${o.seed?'<blockquote>'+o.seed+'</blockquote>':''}
-  <p><small>Origin</small> &nbsp; ${origin?.dream||o.dream}</p><p><small>Aura</small> &nbsp; ${o.fuel}</p></div>`
+  <p><small>Origin</small> &nbsp; ${origin?.dream||o.dream}</p><p><small>Aura</small> &nbsp; ${o.fuel}</p></div>${fullRecord(o)}`
  }
  const roster=leads.map(o=>`<a class="member" href="#somni/${o.id}"><span class="sprite">${image(o.id,'')}</span><span><b>${o.name}</b><span>${o.title}</span></span><i>›</i></a>`).join('')
  const profiles=leads.map(o=>`<article class="page profile" id="somni/${o.id}"><a class="back" href="#somni">← Back to Somni</a><div class="heading"><h1>${o.name}</h1><em>${o.title}</em></div>${forms(o)}${facts(o)}${bio(o)}${cards(o)}</article>`)
@@ -51,12 +51,12 @@ for(const o of cardSet){
  if(o.fullArt&&o.template==='basic')fail(at+': only First Thought and Zeitgeist cards can be full art')
  if(o.special&&(o.template!=='zeitgeist'||!engine.SPECIAL[o.special]))fail(at+': special must be novelty or mythic on a zeitgeist card')
  if(!['locked','draft'].includes(o.status))fail(at+' needs status locked or draft')
- for(const n of String(o.type).split('/'))if(!engine.TYPES[n.trim()])fail(at+' has unknown dream type '+n.trim())
+ if(!engine.TYPES[o.type])fail(at+' needs exactly one dream type')
  for(const k of ['name','serial','title','ability','text'])if(!o[k])fail(at+' is missing '+k)
  if(!o.art||!fs.existsSync(o.art))fail(at+' art not found: '+o.art)
 }
 
-const parts=vm.runInNewContext(['cast','roster','chronology','atlas','forms','timeline','lore','game','brand','cards-page'].map(k=>read(k+'.js')).join('\n')+'\n;('+render.toString()+')()',{palette,cardSet})
+const parts=vm.runInNewContext(['cast','roster','chronology','atlas','forms','timeline','types','canon','lore','game','brand','cards-page'].map(k=>read(k+'.js')).join('\n')+'\n;('+render.toString()+')()',{palette,cardSet})
 const pathFor=id=>id==='somni'?'index.html':id.replace('/','-')+'.html'
 const sections={lore:'ideas.html#lore'}
 const scripts={cards:'<script src="card-engine.js"></script>\n<script src="cards.js"></script>\n<script src="cards-view.js"></script>'}

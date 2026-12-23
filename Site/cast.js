@@ -4,7 +4,7 @@ const cast = [
     "number": 1,
     "name": "Murrow",
     "title": "The Forgotten Friend",
-    "nature": "SN",
+    "nature": "S",
     "dream": "Childhood companionship",
     "fuel": "Affection",
     "bio": "Murrow crosses over in search of the little boy he held each night. Thirty-seven years have passed. The boy now runs WAKE.",
@@ -22,7 +22,7 @@ const cast = [
     "number": 2,
     "name": "Kite",
     "title": "The Impossible Dream",
-    "nature": "YW",
+    "nature": "Y",
     "dream": "Flying",
     "fuel": "Wonder",
     "bio": "Kite loves gravity. After a lifetime in Somnia, falling is the most exhilarating thing she has ever tried.",
@@ -35,7 +35,7 @@ const cast = [
     "number": 3,
     "name": "Noon",
     "title": "The Little Urgency",
-    "nature": "DL",
+    "nature": "D",
     "dream": "Running late",
     "fuel": "Anticipation and anxiety",
     "bio": "Noon has never been better fed. In a city that runs around the clock, someone is always about to miss a deadline.",
@@ -48,7 +48,7 @@ const cast = [
     "number": 4,
     "name": "Vesper",
     "title": "The Last Guardian",
-    "nature": "NS",
+    "nature": "N",
     "dream": "Fear of the dark",
     "fuel": "Trust",
     "bio": "Vesper has stood watch over sleepers for millennia. As Somnia fades, the great disc around his neck darkens by degrees.",
@@ -66,7 +66,7 @@ const cast = [
     "number": 5,
     "name": "Ovation",
     "title": "The Sovereign of Attention",
-    "nature": "FH",
+    "nature": "F",
     "dream": "Public adoration",
     "fuel": "Admiration",
     "bio": "Ovation wants to feed an entire city of displaced Somni from the attention of a single human audience. The show must run forever.",
@@ -84,7 +84,7 @@ const cast = [
     "number": 6,
     "name": "Marrow",
     "title": "The Anatomist",
-    "nature": "LW",
+    "nature": "L",
     "dream": "The mysteries of the body",
     "fuel": "Curiosity",
     "bio": "Marrow studies human mortality. Every time a Somni dies, he asks the witnesses for the smallest detail they can remember.",
@@ -110,7 +110,7 @@ const cast = [
     "number": 8,
     "name": "Ravel",
     "title": "The Unfinished Man",
-    "nature": "YH",
+    "nature": "Y",
     "dream": "The thrill of making things",
     "fuel": "Experimentation",
     "bio": "Ravel keeps redrawing himself. His left foot has been a wheel, a hoof and, briefly, a second right foot.",
@@ -123,7 +123,7 @@ const cast = [
     "number": 9,
     "name": "Pall",
     "title": "The Gentleman of Grief",
-    "nature": "SD",
+    "nature": "S",
     "dream": "Seeing someone again",
     "fuel": "Shared remembrance",
     "bio": "Pall sits beside those who have lost someone. He never speaks. He stays until they feel ready to be alone.",
@@ -136,7 +136,7 @@ const cast = [
     "number": 10,
     "name": "Regent",
     "title": "The Imagined King",
-    "nature": "FL",
+    "nature": "F",
     "dream": "Absolute authority",
     "fuel": "Obedience",
     "bio": "Regent has advised generations of rulers in their sleep. He considers their kingdoms a rehearsal for his own.",
@@ -161,7 +161,7 @@ const cast = [
     "number": 12,
     "name": "Knell",
     "title": "The Seventh Toll",
-    "nature": "WS",
+    "nature": "W",
     "dream": "Music heard underwater",
     "fuel": "Harmony",
     "bio": "A drifting bell jellyfish who measures distance in musical intervals.",
@@ -185,7 +185,7 @@ const cast = [
     "number": 14,
     "name": "Grudge",
     "title": "The Last of the Valley",
-    "nature": "NW",
+    "nature": "N",
     "dream": "The loss of a forest",
     "fuel": "Remembrance",
     "bio": "Grudge carried the last trees of his valley through the Rifts. Each victory brings back a single leaf.",
@@ -210,7 +210,7 @@ const cast = [
     "number": 15,
     "name": "Hush",
     "title": "Goodnight",
-    "nature": "SH",
+    "nature": "S",
     "dream": "A presence at the bedside",
     "fuel": "Stillness",
     "bio": "Hush intends to return humanity to sleep, even if no one agrees.",
@@ -386,13 +386,13 @@ const cast = [
   }
 ]
 cast.push(
- {id:'caldera',name:'Caldera',title:'The Sleeping Mountain',nature:'NW',dream:'A living mountain',fuel:'Awe and fear',bio:'An ancient gardener walks through Somnia carrying a small forest on his back. He measures time by which tree is flowering.',power:'Magmatic regeneration • Caldera lays down new earth where a landscape has been lost.',cards:[]},
- {id:'fable',name:'Fable',title:'The Impossible Ideal',nature:'FW',dream:'The unicorn',fuel:'Belief',bio:'Fable once expected to fade when the children who imagined her grew up. Then those children began telling stories of their own.',power:'Proposed · Dawn Passage • Light from her horn reveals a path through an obstacle for as long as someone believes they can cross.',cards:[]},
- {id:'wake',name:'Wake',title:'An Open Question',nature:'U',dream:'A world without sleep',fuel:'Unknown',bio:'The first accounts disagree on where Wake appeared. If the earliest sighting was on Earth, a First Thought may have been born on this side of the Rifts.',power:'Unknown. No one has seen Wake close its eyes.',cards:[]}
+ {id:'caldera',number:27,name:'Caldera',title:'The Sleeping Mountain',nature:'N',dream:'A living mountain',fuel:'Awe and fear',bio:'An ancient gardener walks through Somnia carrying a small forest on his back. He measures time by which tree is flowering.',power:'Magmatic regeneration • Caldera lays down new earth where a landscape has been lost.',cards:[]},
+ {id:'fable',number:28,name:'Fable',title:'The Impossible Ideal',nature:'F',dream:'The unicorn',fuel:'Belief',bio:'Fable once expected to fade when the children who imagined her grew up. Then those children began telling stories of their own.',power:'Proposed · Dawn Passage • Light from her horn reveals a path through an obstacle for as long as someone believes they can cross.',cards:[]},
+ {id:'wake',number:29,name:'Wake',title:'An Open Question',nature:'U',dream:'A world without sleep',fuel:'Unknown',bio:'The first accounts disagree on where Wake appeared. If the earliest sighting was on Earth, a First Thought may have been born on this side of the Rifts.',power:'Unknown. No one has seen Wake close its eyes.',cards:[]}
 )
 
 cast.push({
- id:'andor', name:'Andor', title:'The Moth and the Owl', nature:'HW',
+ id:'andor',number:26, name:'Andor', title:'The Moth and the Owl', nature:'H',
  dream:'In a dream, one thing can be two things at once. Only on waking do we reach for the word “or.”',
  fuel:'The instant two people see different things and each can see what the other means.',
  power:'Double Sight • The moth tracks light while the owl follows movement in shadow. Andor flutters toward a flash and strikes silently at the hand that cast it.',
@@ -403,7 +403,7 @@ cast.push({
 
 // Root Designs are approved. Title, story, abilities and date are drafts.
 cast.push({
- id:'pursuit', name:'Pursuit', title:'The Thing Behind You', nature:'N',
+ id:'pursuit',number:25, name:'Pursuit', title:'The Thing Behind You', nature:'N',
  dream:'Being chased by something you cannot see',
  fuel:'The urge to look back',
  power:'Keep Pace • The faster a rival runs, the faster Pursuit becomes. When they stop, he stops.',
@@ -415,12 +415,22 @@ cast.push({
 
 // Root Designs are approved. Title, story, abilities and date are drafts.
 cast.push({
- id:'mire', name:'Mire', title:'The Hold', nature:'D',
+ id:'mire', number:24, name:'Mire', title:'The Hold', nature:'N',
  dream:'Running as hard as you can without moving',
  fuel:'The moment your legs stop listening',
  power:'Stay Awhile • Mire takes hold of a rival at the moment they most need to move. The harder they struggle, the slower they get.',
  traits:['Intelligent, expressive and mischievous','Understands the psychology of fear','Takes genuine pleasure in the absurdity of the chase','Knows perfectly well that Pursuit cannot hurt anyone','Sometimes starts a chase simply because he finds it entertaining'],
  bio:'You are running for your life, and something has you by the ankles. That is Mire, and he is in no hurry. He was born from the same nightmare as his twin, Pursuit. One chases. The other holds. Mire is the only one who truly understands his brother, and he has never felt the need to explain him to anyone.\nA frightened child finally stops running. Pursuit approaches, lowers his enormous featureless head and simply stands there. Mire, watching from a distance, starts laughing.',
  seed:'“What did you think he was going to do?”',
+ cards:[]
+})
+
+// Reclassified under canon 1.0 from Daydream Pursuit. A separate Somni, waiting for a name. Add its art as assets/pursuit-kindred.webp and remove noArt.
+cast.push({
+ id:'pursuit-kindred',number:30,name:'Unnamed Kindred of Pursuit',title:'Name to come',nature:'Y',noArt:true,
+ dream:'A childhood daydream of a creature racing alongside the car',
+ fuel:'A child at the window',
+ power:'Not set yet.',
+ bio:'A child looks out of a moving car and imagines something running beside it, leaping every fence and never falling behind. It looks a little like Pursuit. It is someone else entirely, with its own mind and its own history.',
  cards:[]
 })
