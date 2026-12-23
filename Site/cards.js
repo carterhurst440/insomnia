@@ -48,9 +48,25 @@ const cardSet=[
   ability:'Standstill',text:'Mire rises to his full height. Nobody goes anywhere until he sits back down.',
   ability2:'Trigger',text2:'A whole city freezes at the moment it needs to run.',
   art:'cards/mire-zeitgeist-bedside.webp',crop:{fit:'cover',y:.204}},
+ {id:'pursuit-first-thought',template:'first-thought',fullArt:true,status:'draft',name:'Pursuit',type:'Nightmare',aura:'',serial:'FT  ·  025',title:'26,000 BCE',
+  ability:'Keep Pace',text:'The faster a rival runs, the faster Pursuit becomes. When they stop, he stops.',
+  ability2:'Origin',text2:'Someone fled a thing they never saw.',
+  art:'cards/pursuit-first-thought.webp',crop:{fit:'cover'}},
+ {id:'pursuit-basic-dive',template:'basic',status:'draft',name:'Pursuit',type:'Nightmare',aura:'',serial:'BA  ·  025',title:'The Thing Behind You',
+  ability:'Keep Pace',text:'The faster a rival runs, the faster Pursuit becomes. When they stop, he stops.',
+  ability2:'No Harm Done',text2:'When Pursuit catches a rival, he simply stops.',
+  art:'cards/pursuit-basic-dive.webp',crop:{fit:'cover'}},
  {id:'pursuit-zeitgeist-maze',template:'zeitgeist',fullArt:true,status:'draft',name:'Pursuit',type:'Nightmare',aura:'',serial:'ZG  ·  025',title:'Nowhere to Run',
   ability:'Nowhere to Run',text:'Pursuit’s front legs open into wings, and distance stops meaning anything.',
   ability2:'Trigger',text2:'A city looks over its shoulder at once.',
-  art:'cards/pursuit-zeitgeist-maze.webp',crop:{fit:'cover'}}
+  art:'cards/pursuit-zeitgeist-maze.webp',crop:{fit:'cover'}},
+ {id:'pursuit-zeitgeist-bridge',template:'zeitgeist',status:'draft',name:'Pursuit',type:'Nightmare',aura:'',serial:'ZG  ·  025',title:'Nowhere to Run',
+  ability:'Nowhere to Run',text:'Pursuit’s front legs open into wings, and distance stops meaning anything.',
+  ability2:'Trigger',text2:'A city looks over its shoulder at once.',
+  art:'cards/pursuit-zeitgeist-bridge.webp',crop:{fit:'cover',y:.275}},
+ {id:'pursuit-zeitgeist-ice',template:'zeitgeist',fullArt:true,status:'draft',name:'Pursuit',type:'Nightmare',aura:'',serial:'ZG  ·  025',title:'Nowhere to Run',
+  ability:'Nowhere to Run',text:'Pursuit’s front legs open into wings, and distance stops meaning anything.',
+  ability2:'Trigger',text2:'A city looks over its shoulder at once.',
+  art:'cards/pursuit-zeitgeist-ice.webp',crop:{fit:'cover'}}
 ]
 if(typeof module!=='undefined')module.exports=cardSet
