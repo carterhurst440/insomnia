@@ -97,6 +97,8 @@ Below it, a realm badge shows where the Somni can exist: Somnia (moon), Earth (g
 - `Site/fonts/` holds the card fonts, so a card looks the same on every device.
 - Longer text raises the text panel by up to 196 px. The header, border, footer and art do not move. Past that, the text shrinks slightly, then the Cards tab shows a warning.
 
+**Editions:** the Cards tab groups cards as Basic, Zeitgeist and First Thought. A Basic shows only the character, as a transparent cut-out on the flat color of its type (`character: true`). There is no gradient and no scene. Full art belongs to Zeitgeist and First Thought. Earlier Basics with painted scenes are kept as alternate art (`alternate: true`).
+
 **To add a card:** save the art, without text or borders, in `Site/cards/`, then add a record to `cards.js`. Use `status: 'draft'` until it is approved. The build stops if a dream type, template or art file is wrong.
 
 Art sizes: First Thought 1000 × 1400 or larger. Basic 1000 × 1000 or larger, quiet at the top. Zeitgeist a square transparent PNG or art on black.

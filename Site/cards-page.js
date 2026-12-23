@@ -1,6 +1,6 @@
 // Cards tab. Runs at build time through export.cjs.
 const templateSet=[
- ['basic','Basic','Silver border. The bottom section takes the color of the dream type.'],
+ ['basic','Basic','Silver border. The character alone on one flat color, set by the dream type.'],
  ['first-thought','First Thought','White border and white bottom section. The standard version.'],
  ['first-thought-full','First Thought · Full art','Art to every edge with no tint, and a thin gold line border.'],
  ['zeitgeist','Zeitgeist','Gold border. The art fades into a black bottom section.'],
@@ -13,10 +13,17 @@ const awaiting=[] // templates not approved yet
 const kindOf=o=>templateSet.find(t=>t[0]===o.template+(o.special?'-'+o.special:o.fullArt?'-full':''))[1]
 const shot=(attrs,label)=>`<button class="shot" ${attrs} aria-label="Enlarge ${label}"><img alt="${label}" width="500" height="700"></button>`
 const typeCard=name=>`<figure class="typecard"><div class="tab" style="background:${palette.natures[name]}"><img src="brand/${name}-White.svg" alt=""></div><figcaption><b>${name}</b><code>${palette.natures[name]}</code><span class="files"><a download href="brand/${name}-White.svg">White</a><a download href="brand/${name}.svg">Color</a></span></figcaption></figure>`
+const cardShot=o=>`<figure>${shot(`data-card="${o.id}" data-tag="${eraFor(o)}" data-place="${realmFor(o)}"`,o.name+' · '+kindOf(o)+(o.alternate?' · Alternate art':''))}<figcaption><b>${o.name}</b>${o.fullArt?'<span>Full art</span>':''}<em class="status ${o.status}">${o.status}</em><span class="warn" hidden>Text is too long for this template</span></figcaption></figure>`
+// One tab per edition. Cards run A to Z by character, full art first.
+const editions=[['basic','Basic'],['zeitgeist','Zeitgeist'],['first-thought','First Thought']].map(([id,label])=>{
+ const all=cardSet.filter(o=>o.template===id).sort((a,b)=>a.name.localeCompare(b.name)||!!b.fullArt-!!a.fullArt)
+ return {id,label,main:all.filter(o=>!o.alternate),other:all.filter(o=>o.alternate)}})
+const editionTabs=`<div class="tabs" role="tablist" aria-label="Card edition">${editions.map((e,i)=>`<button role="tab" id="tab-${e.id}" aria-controls="set-${e.id}" aria-selected="${!i}" tabindex="${i?-1:0}">${e.label} <small>${e.main.length}</small></button>`).join('')}</div>
+${editions.map((e,i)=>`<div role="tabpanel" id="set-${e.id}" aria-labelledby="tab-${e.id}"${i?' hidden':''}><div class="cardgrid">${e.main.map(cardShot).join('')}</div>${e.other.length?`<details class="chapter"><summary><b>Alternate art</b><span>${e.other.length} Basics with painted scenes</span></summary><div class="cardgrid">${e.other.map(cardShot).join('')}</div></details>`:''}</div>`).join('')}`
 const cardsPage=`<div class="intro"><small>Card set</small><h1>Cards</h1><p>Each card is a locked template with its own art, words and numbers.</p></div>
 <nav class="chips" aria-label="Cards sections"><a href="#library">Cards</a><a href="#templates">Templates</a><a href="#back">Card back</a><a href="#logos">Logos</a><a href="#types">Dream types</a><a href="studio.html">Studio ↗</a></nav>
 <noscript><p class="panel">Cards are drawn in the browser. Turn on JavaScript to see them.</p></noscript>
-<section id="library"><h2>Cards <small>· ${cardSet.length}</small></h2><div class="cardgrid">${cardSet.map(o=>`<figure>${shot(`data-card="${o.id}" data-tag="${eraFor(o)}" data-place="${realmFor(o)}"`,o.name+' · '+kindOf(o))}<figcaption><b>${o.name}</b><span>${kindOf(o)}</span><em class="status ${o.status}">${o.status}</em><span class="warn" hidden>Text is too long for this template</span></figcaption></figure>`).join('')}</div></section>
+<section id="library"><h2>Cards</h2>${editionTabs}</section>
 <section id="templates"><h2>Templates</h2><p>Pick a dream type, era, realm or text length. Borders, icon tab and footer hold their position. Longer text only raises the panel, and the art stays put behind it.</p>
 <div class="chips" role="group" aria-label="Dream type">${Object.keys(palette.natures).map((n,i)=>`<button data-type="${n}" aria-pressed="${!i}" style="--t:${palette.natures[n]}">${n}</button>`).join('')}</div>
 <div class="chips" role="group" aria-label="Era">${eras.map((e,i)=>`<button data-era="${e.name}" aria-pressed="${!i}">${e.name}</button>`).join('')}</div>

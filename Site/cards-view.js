@@ -11,13 +11,17 @@
   g.addColorStop(0,'#26365c');g.addColorStop(.7,'#5c7199');g.addColorStop(1,'#8393b0');c.fillStyle=g;c.fillRect(0,0,1000,1400)
   c.strokeStyle='#ffffff3a';c.lineWidth=3;for(let r=90;r<1000;r+=90){c.beginPath();c.arc(500,560,r,0,7);c.stroke()}
   c.fillStyle='#ffffffcc';c.font='bold 44px Lora';c.textAlign='center';c.fillText('Card art',500,575);return a}
- let blank
+ function sampleFigure(){ // stand-in character on a clear background
+  const a=document.createElement('canvas');a.width=952;a.height=932;const c=a.getContext('2d')
+  c.fillStyle='#1b1620';c.beginPath();c.arc(476,400,130,0,7);c.fill();c.beginPath();c.ellipse(476,790,250,250,0,Math.PI,0);c.fill()
+  c.fillStyle='#ffffffd0';c.font='bold 40px Lora';c.textAlign='center';c.fillText('Character',476,700);return a}
+ let blank,figure
  async function job(btn){
   if(btn.dataset.card){
    const o=cardSet.find(x=>x.id===btn.dataset.card),{fit,...crop}=o.crop||{}
-   return [E.index(o.template),{v:E.values(o),mode:fit,framed:!o.fullArt,era:btn.dataset.tag,realm:btn.dataset.place,special:o.special,...crop},await E.picture(o.art),'Insomnia-'+o.id]}
+   return [E.index(o.template),{v:E.values(o),mode:fit,framed:!o.fullArt,flat:o.character,era:btn.dataset.tag,realm:btn.dataset.place,special:o.special,...crop},await E.picture(o.art),'Insomnia-'+o.id]}
   const [,id,variant]=btn.dataset.template.match(/^(.*?)(?:-(full|novelty|mythic))?$/),framed=variant!=='full',[second,title,serial]=labels[id],[text,text2]=words[choice.length]
-  return [E.index(id),{v:['Name',choice.type,title,'Ability',text,text2,text2?second:'','10',serial],mode:'cover',framed,era:choice.era,realm:choice.realm,special:variant},blank||=sampleArt(),'Insomnia-template-'+btn.dataset.template]}
+  return [E.index(id),{v:['Name',choice.type,title,'Ability',text,text2,text2?second:'','10',serial],mode:'cover',framed,flat:id==='basic',era:choice.era,realm:choice.realm,special:variant},id==='basic'?figure||=sampleFigure():blank||=sampleArt(),'Insomnia-template-'+btn.dataset.template]}
  let queue=E.fonts()
  const waiting=new Set()
  function render(btn){
@@ -38,6 +42,10 @@
   const large=viewer.querySelector('img'),link=viewer.querySelector('a'),label=b.querySelector('img').alt
   large.src=link.href=b.dataset.url;large.alt=label;large.className='';large.style.background='';link.download=b.dataset.name
   viewer.querySelector('strong').textContent=label;viewer.showModal()}})
+ const tabs=[...all('[role=tab]')],panel=t=>document.getElementById(t.getAttribute('aria-controls'))
+ const pick=(t,focus)=>{tabs.forEach(x=>{const on=x===t;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;panel(x).hidden=!on});if(focus)t.focus();try{sessionStorage.setItem('edition',t.id)}catch{}}
+ tabs.forEach((t,n)=>{t.onclick=()=>pick(t);t.onkeydown=e=>{const step={ArrowRight:1,ArrowLeft:-1}[e.key];if(step)pick(tabs[(n+step+tabs.length)%tabs.length],true)}})
+ try{const last=document.getElementById(sessionStorage.getItem('edition'));if(last)pick(last)}catch{}
  for(const key of ['type','era','realm','length'])all('[data-'+key+']').forEach(b=>b.onclick=()=>{
   choice[key]=b.dataset[key]
   all('[data-'+key+']').forEach(x=>x.setAttribute('aria-pressed',x===b))

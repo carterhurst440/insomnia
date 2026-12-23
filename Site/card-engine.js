@@ -18,6 +18,9 @@ const TYPES=lock({
 })
 const SPARK='M50 27 C52 45 53 47 69 50 C53 52 52 55 50 73 C48 55 47 52 31 50 C47 47 48 45 50 27Z'
 
+// One flat color per dream type, behind the character on a Basic card. No gradient, no scene.
+const FLAT=lock({Daydream:'#cfe8f8',Lucid:'#9fdcd9',Hallucination:'#f7b3cf',Nightmare:'#f6bfa6',Fantasy:'#cfb4ee',Slumber:'#c3c7f2',Wonder:'#fbd98b',Dread:'#d8cb93'})
+
 const kinds=['First Thought','Zeitgeist','Basic','Human','Century','Realm']
 const colors=['#754c73','#eeb967','#275689','#b43e29','#99531e','#14655b']
 
@@ -93,6 +96,7 @@ const typeOf=nature=>{const n=(nature||'').split('/')[0].trim().toLowerCase();re
 
 /* i: template index in kinds. d: {v:[name,type,meta,move,effect,more,second,aura,serial],mode,zoom,x,y,framed}
    framed: false gives full art on a First Thought or Zeitgeist card. First Thought is full art unless framed is true.
+   flat: true puts a cut-out character on the flat color of its type. Basic only.
    era: Ancient, Primitive or Modern. realm: Somnia, Earth or Both.
    special: novelty or mythic, Zeitgeist only.
    art: decoded image or null. frame: true draws only the frame and type tab.
@@ -107,6 +111,7 @@ function draw(cv,i,d,art,frame=false){
  const [name='',typed='',meta='',move='',effect='',more='',second='',stake='',serial='']=v
  const nature=i<3?typed.split('/')[0].trim():typed // canon: one type per Somni
  const type=i<3?typeOf(nature):undefined
+ const flat=basic&&d.flat&&type?FLAT[type]:null
  const extra=z?SPECIAL[d.special]:null
  const blend=list=>{const g=c.createLinearGradient(60,0,940,0);list.forEach((k,n)=>g.addColorStop(n/(list.length-1),k));return g}
  const paper=extra?extra.paper:z?'#0b0a0d':white?'#ffffff':basic&&type?TYPES[type].color:'#fff0d7'
@@ -247,14 +252,14 @@ function draw(cv,i,d,art,frame=false){
  if(boxed){
   const [x,y,w,h]=F.art
   rect(0,0,W,H,paper);c.save();c.beginPath();c.rect(x,y,w,h);c.clip()
-  c.clearRect(0,0,W,H);if(show){rect(0,0,W,H,paper);paint()}
-  const sky=c.createLinearGradient(0,24,0,246);sky.addColorStop(0,'#10101ace');sky.addColorStop(.55,'#10101aa0');sky.addColorStop(1,'#10101a00');rect(24,24,952,222,sky);c.restore()
+  c.clearRect(0,0,W,H);if(flat)rect(0,0,W,H,flat);else if(show)rect(0,0,W,H,paper);if(show)paint()
+  if(!flat){const sky=c.createLinearGradient(0,24,0,246);sky.addColorStop(0,'#10101ace');sky.addColorStop(.55,'#10101aa0');sky.addColorStop(1,'#10101a00');rect(24,24,952,222,sky)}c.restore()
   if(grow)rect(0,F.panel-grow,W,grow+1,paper)
  }else{
   if(show){rect(0,0,W,H,paper);paint()}
   if(!tall){rect(0,0,W,146,paper);fade(146,96,'ff','00');fade(903-grow,99,'00','ff');rect(0,F.panel-grow,W,398+grow,paper)}
  }
- if(!tall){c.save();c.beginPath();c.rect(0,0,W,145);c.rect(0,1002-grow,W,H);c.clip();c.drawImage(grain(z),0,0);c.restore()}
+ if(!tall){c.save();c.beginPath();if(!flat)c.rect(0,0,W,145);c.rect(0,1002-grow,W,H);c.clip();c.drawImage(grain(z),0,0);c.restore()}
  if(extra&&!tall)dust()
  c.fillStyle=type?TYPES[type].color:accent;c.beginPath();c.moveTo(60,0);c.lineTo(182,0);c.lineTo(182,108);c.arc(121,108,61,0,p);c.fill()
  if(type)icon(c,type,121,97);else{c.save();c.translate(121,97);c.lineCap='round';c.lineJoin='round'
@@ -263,7 +268,7 @@ function draw(cv,i,d,art,frame=false){
   if(i===5){circle(14,-18,9,paper);stroke([-35,18,-12,-15,10,15,21,0,35,18,-35,18],paper,5);stroke([-19,29,19,29],paper,4)}
   c.restore()}
  eraTag(121,169);realmTag(121,169)
- const st=i<3&&stake!=='',limit=st?548:660,top=boxed?'#fff5dc':ink,cool=basic?'#dfe6ea':white?'#ffda83':accent
+ const st=i<3&&stake!=='',limit=st?548:660,top=flat?inkOn(flat):boxed?'#fff5dc':ink,cool=flat?top:basic?'#dfe6ea':white?'#ffda83':accent
  txt(name,217,boxed?111:106,boxed?80:90,limit,top)
  caps(nature,221,157,31,limit,cool)
  if(st){txt(stake,869,100,62,128,cool,'center');caps('Min Aura',869,142,24,151,top,'center')}
@@ -301,6 +306,6 @@ const picture=async src=>{const a=new Image();a.src=src;await a.decode();return 
 // Card record from cards.js to the value list draw() expects.
 const values=o=>[o.name,o.type,o.title,o.ability,o.text,o.text2,o.ability2,o.aura,o.serial].map(x=>String(x??''))
 const index=t=>kinds.findIndex(k=>k.toLowerCase().replace(' ','-')===t)
-return {TYPES,FRAME,ERA,REALM,SPECIAL,kinds,colors,draw,icon,fonts,picture,values,index}
+return {TYPES,FRAME,FLAT,ERA,REALM,SPECIAL,kinds,colors,draw,icon,fonts,picture,values,index}
 })()
 if(typeof module!=='undefined')module.exports=CardEngine
