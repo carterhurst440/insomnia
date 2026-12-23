@@ -47,6 +47,10 @@ const cardSet=[
  {id:'mire-zeitgeist-bedside',template:'zeitgeist',status:'draft',name:'Mire',type:'Nightmare',aura:'',serial:'ZG  ·  024',title:'Standstill',
   ability:'Standstill',text:'Mire rises to his full height. Nobody goes anywhere until he sits back down.',
   ability2:'Trigger',text2:'A whole city freezes at the moment it needs to run.',
-  art:'cards/mire-zeitgeist-bedside.webp',crop:{fit:'cover',y:.204}}
+  art:'cards/mire-zeitgeist-bedside.webp',crop:{fit:'cover',y:.204}},
+ {id:'pursuit-zeitgeist-maze',template:'zeitgeist',fullArt:true,status:'draft',name:'Pursuit',type:'Nightmare',aura:'',serial:'ZG  ·  025',title:'Nowhere to Run',
+  ability:'Nowhere to Run',text:'Pursuit’s front legs open into wings, and distance stops meaning anything.',
+  ability2:'Trigger',text2:'A city looks over its shoulder at once.',
+  art:'cards/pursuit-zeitgeist-maze.webp',crop:{fit:'cover'}}
 ]
 if(typeof module!=='undefined')module.exports=cardSet
