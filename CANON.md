@@ -13,6 +13,7 @@ A First Thought is the moment a Somni comes into existence through human conscio
 * First Thought is recorded as a year or historical period.
 * First Thought is not a separate evolutionary form.
 * Every Somni is a unique individual.
+* Every Somni is a living being, able to communicate in some way. It may be made of anything, including stone, but it is never only an object. (Added December 23, 2026.)
 * Somni do not biologically reproduce.
 
 First Thought cards commemorate a Somni’s original introduction and carry special collectible significance.
