@@ -29,6 +29,14 @@ const cardSet=[
  {id:'andor-zeitgeist',template:'zeitgeist',status:'draft',name:'Andor',type:'Hallucination  /  Wonder',aura:30,serial:'ZG  ·  001',title:'The Indivisible',
   ability:'One Wingbeat',text:'Andor shields an ally and strikes across the arena in a single pass.',
   ability2:'Trigger',text2:'Both sides of the crowd chant different names in the same rhythm.',
-  art:'cards/andor-zeitgeist.webp',crop:{fit:'cover'}}
+  art:'cards/andor-zeitgeist.webp',crop:{fit:'cover'}},
+ {id:'mire-basic-moonlight',template:'basic',status:'draft',name:'Mire',type:'Dread',aura:'',serial:'BA  ·  024',title:'The Hold',
+  ability:'Stay Awhile',text:'Mire takes hold of a rival at the moment they most need to move.',
+  ability2:'Instigate',text2:'Mire starts a chase simply because he finds it entertaining.',
+  art:'cards/mire-basic-moonlight.webp',crop:{fit:'cover',zoom:1.035}},
+ {id:'mire-basic-terraces',template:'basic',status:'draft',name:'Mire',type:'Dread',aura:'',serial:'BA  ·  024',title:'The Hold',
+  ability:'Stay Awhile',text:'Mire takes hold of a rival at the moment they most need to move.',
+  ability2:'Instigate',text2:'Mire starts a chase simply because he finds it entertaining.',
+  art:'cards/mire-basic-terraces.webp',crop:{fit:'cover'}}
 ]
 if(typeof module!=='undefined')module.exports=cardSet
