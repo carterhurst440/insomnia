@@ -11,7 +11,7 @@ document.addEventListener('click',e=>{
  const pic=btn.querySelector('img'),large=viewer.querySelector('img'),link=viewer.querySelector('a')
  large.src=pic.src;large.alt=pic.alt;large.className=''
  viewer.querySelector('strong').textContent=pic.alt
- const solo=btn.dataset.preview||pic.src.startsWith('data:')||btn.classList.contains('study')&&!['andor','mire','pursuit'].includes(btn.dataset.file)&&!btn.dataset.file.startsWith('form-')
+ const solo=btn.dataset.preview||pic.src.startsWith('data:')||btn.classList.contains('study')&&!['andor','gullet','mire','pursuit'].includes(btn.dataset.file)&&!btn.dataset.file.startsWith('form-')
  link.download=btn.dataset.preview||btn.dataset.file+(solo?'.webp':'.png')
  link.href=solo?pic.src:'originals/'+link.download
  if(btn.dataset.preview?.endsWith('.webp')){

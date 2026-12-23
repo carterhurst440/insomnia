@@ -4,6 +4,7 @@ const histories = {
   skip:[['Zeitgeist','Sky Tide','A whole town wishes it could fly. Skip raises the sea above the roofs, and boats sail into the clouds.','Card']],
   mire:[['Zeitgeist','Standstill','An entire city freezes at the moment it needs to run. Mire rises from the ground to his full height, his long fingers dripping into every street. Nobody goes anywhere until he sits back down.','Design']],
   pursuit:[['Zeitgeist','Nowhere to Run','A whole city looks over its shoulder at once. Pursuit’s front legs open into wings, and distance stops meaning anything. When the crowd finally stands still, he lands.','Design']],
+  gullet:[['Zeitgeist','Hellmouth','A whole people imagines the ground opening beneath them. Gullet lies flat, and the mouth in his belly becomes a pit in the earth, wide enough to swallow every shadow standing over it.','Design']],
   mirage:[['Zeitgeist','Unanimous','The crowd finally agrees on which head is real. Every reflection steps out of the glass to argue.','Card']],
   banner:[['Zeitgeist','The People’s King','The crowd names him king. A crown of light rests above his brow until the last voice falls silent.','Card']],
   dimple:[['Zeitgeist','Stillwater','Everyone longs for rest at once. A waterfall hangs motionless until the final sleeper wakes.','Card']],
