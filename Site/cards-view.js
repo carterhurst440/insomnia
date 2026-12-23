@@ -1,6 +1,6 @@
 // Draws the Cards tab with the shared engine. One canvas is reused, so long card lists stay light on phones.
 (()=>{
- const E=CardEngine,cv=document.createElement('canvas'),choice={type:'Daydream',era:'Primitive',length:'Standard'}
+ const E=CardEngine,cv=document.createElement('canvas'),choice={type:'Daydream',era:'Ancient',length:'Standard'}
  const words={
   Short:['Moves like water.',''],
   Standard:['One or two lines explain what this ability does in a battle.','A second line covers the origin, trigger or extra attack.'],

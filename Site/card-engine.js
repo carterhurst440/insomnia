@@ -73,11 +73,11 @@ const SPECIAL=lock({
 })
 // Era pendants, hung from the type tab. Each era has its own shape, symbol and letter. Symbols sit on a 100 x 100 grid.
 const ERA=lock({
- Primitive:{shape:'stone',fill:['#f3e6c8','#c9ae80'],ink:'#4a2a16',line:'#6b4226',
+ Ancient:{shape:'stone',fill:['#f3e6c8','#c9ae80'],ink:'#4a2a16',line:'#6b4226', // flame
   d:'M52 4 C58 28 84 40 84 66 C84 87 68 97 50 97 C32 97 16 87 16 66 C16 51 26 43 31 30 C35 40 39 45 44 45 C50 35 46 18 52 4Z M50 89 C40 89 33 81 36 70 C39 61 48 60 50 48 C58 60 67 64 65 75 C63 84 58 89 50 89Z'},
- Ancient:{shape:'coin',fill:['#e9a95a','#8f5420'],ink:'#fff6e0',line:'#4f2c0c',
-  d:'M50 3 L95 30 H5Z M14 37 H30 V78 H14Z M42 37 H58 V78 H42Z M70 37 H86 V78 H70Z M6 84 H94 V97 H6Z'},
- Modern:{shape:'square',fill:['#2b3c68','#0d1428'],ink:'#d9f1ff',line:'#7fc4e8',
+ Primitive:{shape:'coin',fill:['#e9a95a','#8f5420'],ink:'#fff6e0',line:'#4f2c0c', // castle tower
+  d:'M12 6 H28 V18 H42 V6 H58 V18 H72 V6 H88 V36 H80 V97 H60 V74 C60 60 40 60 40 74 V97 H20 V36 H12Z'},
+ Modern:{shape:'square',fill:['#2b3c68','#0d1428'],ink:'#d9f1ff',line:'#7fc4e8', // lightning
   d:'M60 2 L16 57 H45 L36 98 L84 40 H54Z'}
 })
 // Lettering on a colored panel: ivory, or near-black where ivory would be hard to read.
@@ -89,7 +89,7 @@ const typeOf=nature=>{const n=(nature||'').split('/')[0].trim().toLowerCase();re
 
 /* i: template index in kinds. d: {v:[name,type,meta,move,effect,more,second,aura,serial],mode,zoom,x,y,framed}
    framed: false gives full art on a First Thought or Zeitgeist card. First Thought is full art unless framed is true.
-   era: Primitive, Ancient or Modern. special: novelty or mythic, Zeitgeist only.
+   era: Ancient, Primitive or Modern. special: novelty or mythic, Zeitgeist only.
    art: decoded image or null. frame: true draws only the frame and type tab.
    Returns false when the text cannot fit. */
 function draw(cv,i,d,art,frame=false){
