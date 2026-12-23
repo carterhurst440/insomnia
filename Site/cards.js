@@ -71,6 +71,14 @@ const cardSet=[
  {id:'pursuit-zeitgeist-ice',template:'zeitgeist',fullArt:true,status:'draft',name:'Pursuit',type:'Dread',aura:'',serial:'ZG  ·  025',title:'Nowhere to Run',
   ability:'Nowhere to Run',text:'Pursuit’s front legs open into wings, and distance stops meaning anything.',
   ability2:'Trigger',text2:'A city looks over its shoulder at once.',
-  art:'cards/pursuit-zeitgeist-ice.webp',crop:{fit:'cover'}}
+  art:'cards/pursuit-zeitgeist-ice.webp',crop:{fit:'cover'}},
+ {id:'gullet-basic-dancer',template:'basic',status:'draft',name:'Gullet',type:'Nightmare',aura:'',serial:'BA  ·  019',title:'The Thing Beneath',
+  ability:'Devour',text:'Gullet eats living shadows. Their owners grow lighter with every mouthful.',
+  ability2:'Gentle Appetite',text2:'Gullet never harms the one who cast the shadow.',
+  art:'cards/gullet-basic-dancer.webp',crop:{fit:'cover',y:.25}},
+ {id:'gullet-zeitgeist-eclipse',template:'zeitgeist',fullArt:true,status:'draft',name:'Gullet',type:'Nightmare',aura:'',serial:'ZG  ·  019',title:'Hellmouth',
+  ability:'Hellmouth',text:'The ground opens, and every shadow standing over Gullet falls in.',
+  ability2:'Trigger',text2:'The midday sun goes dark.',
+  art:'cards/gullet-zeitgeist-eclipse.webp',crop:{fit:'cover'}}
 ]
 if(typeof module!=='undefined')module.exports=cardSet
