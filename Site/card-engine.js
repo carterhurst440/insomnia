@@ -71,7 +71,7 @@ const SPECIAL=lock({
  novelty:{label:'NOVELTY',paper:'#120f1d',accent:['#ffb3d9','#ffd9a0','#b9f2c0','#9fe3ff','#cdb8ff'],specks:['#ffb3d9','#ffd9a0','#b9f2c0','#9fe3ff','#cdb8ff']},
  mythic:{label:'MYTHIC',paper:'#090820',accent:['#fff0bd','#e2ab48','#fff0bd'],specks:['#fff6da','#f0c765']}
 })
-// Era pendants, hung from the type tab. Each era has its own shape, symbol and letter. Symbols sit on a 100 x 100 grid.
+// Era badges, just below the type tab. Each era has its own shape, symbol and letter. Symbols sit on a 100 x 100 grid.
 const ERA=lock({
  Ancient:{shape:'stone',fill:['#f3e6c8','#c9ae80'],ink:'#4a2a16',line:'#6b4226', // flame
   d:'M52 4 C58 28 84 40 84 66 C84 87 68 97 50 97 C32 97 16 87 16 66 C16 51 26 43 31 30 C35 40 39 45 44 45 C50 35 46 18 52 4Z M50 89 C40 89 33 81 36 70 C39 61 48 60 50 48 C58 60 67 64 65 75 C63 84 58 89 50 89Z'},
@@ -161,9 +161,8 @@ function draw(cv,i,d,art,frame=false){
 
  function eraTag(x,y){ // y is the bottom of the type tab
   const e=ERA[d.era];if(!e||frame)return
-  const r=46,cy=y+r+9
+  const r=46,cy=y+r+4
   c.save();c.translate(x,cy)
-  c.lineWidth=9;c.strokeStyle=e.line;c.beginPath();c.arc(0,-r-3,9,0,2*p);c.stroke();c.lineWidth=4;c.strokeStyle=e.fill[0];c.stroke()
   c.beginPath()
   if(e.shape==='square')c.roundRect(-r+3,-r+3,2*r-6,2*r-6,15)
   else if(e.shape==='coin')c.arc(0,0,r,0,2*p)
