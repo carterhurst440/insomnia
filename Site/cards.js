@@ -117,6 +117,18 @@ const cardSet=[
  {id:'plummet-zeitgeist-pond',template:'zeitgeist',fullArt:true,status:'draft',name:'Plummet',type:'Dread',aura:'',serial:'ZG  ·  031',title:'Bottomless',
   ability:'Bottomless',text:'Plummet’s coat opens into a pit. Whatever he lets go of never lands.',
   ability2:'Trigger',text2:'Everyone looks down at once.',
-  art:'cards/plummet-zeitgeist-pond.webp',crop:{fit:'cover'}}
+  art:'cards/plummet-zeitgeist-pond.webp',crop:{fit:'cover'}},
+ {id:'tuck-basic-character',template:'basic',status:'draft',name:'Tuck',type:'Slumber',aura:'',serial:'BA  ·  032',title:'The One Who Stays Awake',
+  ability:'Tuck In',text:'Tuck wraps his ears around an ally. No sound, fear or disturbance gets through.',
+  ability2:'One Ear Up',text2:'One ear always stays up, listening.',
+  character:true,art:'cards/tuck-basic-character.webp',crop:{fit:'cover'}},
+ {id:'tuck-first-thought',template:'first-thought',fullArt:true,status:'draft',name:'Tuck',type:'Slumber',aura:'',serial:'FT  ·  032',title:'Circa 80,000 BCE',
+  ability:'Tuck In',text:'Tuck wraps his ears around an ally. No sound, fear or disturbance gets through.',
+  ability2:'Origin',text2:'A child woke beneath strange stars, felt perfectly safe, and fell asleep again.',
+  art:'cards/tuck-first-thought.webp',crop:{fit:'cover'}},
+ {id:'tuck-zeitgeist-homeward',template:'zeitgeist',fullArt:true,status:'draft',name:'Tuck',type:'Slumber',aura:'',serial:'ZG  ·  032',title:'Homeward',
+  ability:'Homeward',text:'His ears become a canopy of stars, and he carries home all who sleep beneath it.',
+  ability2:'Trigger',text2:'Thousands sleep under strange skies.',
+  art:'cards/tuck-zeitgeist-homeward.webp',crop:{fit:'cover'}}
 ]
 if(typeof module!=='undefined')module.exports=cardSet

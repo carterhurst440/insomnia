@@ -2,6 +2,7 @@
 // Relationships and conditions for Somni records. Use ids from cast.js.
 const twins=[['pursuit','mire']] // born from the same dream at the same moment. Always Kindred too.
 const kindred=[['pursuit','pursuit-kindred']] // different readings of one idea, at any time apart
+const opposites=[['tuck','plummet']] // two answers to the same human feeling
 // {from:'id',to:'id',year:1914,event:'What changed'}. from ends when to begins. The only way a type can change.
 const distortions=[]
 const crownHistory={
@@ -29,7 +30,7 @@ const personLink=id=>mainIds.includes(id)?`<a href="#somni/${id}">${person(id).n
   const c=cast.find(x=>x.id===o.id)
   if(c&&c.nature!==o.nature)fail(o.name+' has different types in cast.js and atlas.js')
  }
- for(const [a,b] of [...twins,...kindred]){person(a);person(b)}
+ for(const [a,b] of [...twins,...kindred,...opposites]){person(a);person(b)}
  for(const [a,b] of twins)if(dateOf(a).year!==dateOf(b).year)fail(person(a).name+' and '+person(b).name+' are twins and must share a First Thought')
  for(const d of distortions){
   person(d.from);person(d.to)
@@ -46,8 +47,8 @@ const personLink=id=>mainIds.includes(id)?`<a href="#somni/${id}">${person(id).n
 
 const somniId=o=>'SOM-'+String(o.number).padStart(3,'0')
 function relations(o){
- const t=related(twins,o.id),k=related(kindred,o.id)
- return (t.length?`<div><small>Twin</small><b>${t.map(personLink).join(', ')}</b></div>`:'')+(k.length?`<div><small>Kindred</small><b>${k.map(personLink).join(', ')}</b></div>`:'')
+ const t=related(twins,o.id),k=related(kindred,o.id),x=related(opposites,o.id)
+ return (t.length?`<div><small>Twin</small><b>${t.map(personLink).join(', ')}</b></div>`:'')+(k.length?`<div><small>Kindred</small><b>${k.map(personLink).join(', ')}</b></div>`:'')+(x.length?`<div><small>Opposite</small><b>${x.map(personLink).join(', ')}</b></div>`:'')
 }
 function fullRecord(o){
  const c=classifications[o.id]||{},forms=records(o.id),draft=c.proposal?' (proposed)':'',none='None recorded'

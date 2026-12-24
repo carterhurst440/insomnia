@@ -5,6 +5,7 @@ const histories = {
   mire:[['Zeitgeist','Standstill','An entire city freezes at the moment it needs to run. Mire rises from the ground to his full height, his long fingers dripping into every street. Nobody goes anywhere until he sits back down.','Design']],
   pursuit:[['Zeitgeist','Nowhere to Run','A whole city looks over its shoulder at once. Pursuit’s front legs open into wings, and distance stops meaning anything. When the crowd finally stands still, he lands.','Design']],
   gullet:[['Zeitgeist','Hellmouth','The midday sun goes dark, and a whole people imagines the ground opening beneath them. Gullet lies flat, and the mouth in his belly becomes a pit in the earth, wide enough to swallow every shadow standing over it.','Design']],
+  tuck:[['Zeitgeist','Homeward','During a great migration, thousands of people sleep beneath unfamiliar skies, trusting others to guide them home. Tuck’s body becomes a living sanctuary. His ears form a celestial canopy beneath which entire groups can sleep undisturbed while he carries them to safety.','Design']],
   plummet:[['Zeitgeist','Bottomless','Everyone looks down at once. Plummet’s coat opens into a pit with no floor, wide enough to hang houses and trees inside. Far below, two points of gold look up.','Design']],
   mirage:[['Zeitgeist','Unanimous','The crowd finally agrees on which head is real. Every reflection steps out of the glass to argue.','Card']],
   banner:[['Zeitgeist','The People’s King','The crowd names him king. A crown of light rests above his brow until the last voice falls silent.','Card']],

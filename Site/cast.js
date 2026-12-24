@@ -445,3 +445,12 @@ cast.push({
  seed:'“You.” “Were.” “Getting.” “Heavy.”',
  cards:[]
 })
+
+cast.push({
+ id:'tuck',number:32,name:'Tuck',title:'The One Who Stays Awake',nature:'S',
+ dream:'Resting because someone else is watching over you',
+ fuel:'The trust it takes to fall asleep',
+ power:'Tuck In • Tuck wraps his enormous ears around those he protects, dampening sound, fear and disturbances. One ear always remains raised, listening.',
+ bio:'Long before beds, blankets or permanent homes, a small child fell asleep while being carried across an unfamiliar landscape. The child briefly awoke beneath a sky full of stars. There were strange sounds in the darkness, distant animals and unfamiliar terrain. Yet the child felt perfectly safe. And fell asleep again.\nIn that surrender of vigilance, Tuck was born. He represents the ability to rest because someone else is watching over you.\nBoth he and Plummet were born from humanity’s vulnerability during sleep. Plummet embodies the fear that something might let go. Tuck embodies the certainty that something won’t.',
+ cards:[]
+})
