@@ -25,7 +25,7 @@ function render(){
   <h2>Story</h2>${o.bio.split('\n').map(t=>'<p>'+t+'</p>').join('')}${o.seed?'<blockquote>'+o.seed+'</blockquote>':''}
   <p><small>Origin</small> &nbsp; ${origin?.dream||o.dream}</p><p><small>Aura</small> &nbsp; ${o.fuel}</p></div>${fullRecord(o)}`
  }
- const roster=leads.map(o=>`<a class="member" href="#somni/${o.id}"><span class="sprite">${image(o.id,'')}</span><span><b>${o.name}</b><span>${o.title}</span></span><i>›</i></a>`).join('')
+ const roster=leads.map(o=>`<a class="member" href="#somni/${o.id}"><span class="sprite">${o.noArt?`<img class="typemark" src="brand/${natures[o.nature]}.svg" alt="">`:image(o.id,'')}</span><span><b>${o.name}</b><span>${o.title}</span></span><i>›</i></a>`).join('')
  const profiles=leads.map(o=>`<article class="page profile" id="somni/${o.id}"><a class="back" href="#somni">← Back to Somni</a><div class="heading"><h1>${o.name}</h1><em>${o.title}</em></div>${forms(o)}${facts(o)}${bio(o)}${cards(o)}</article>`)
  const notes=reserve.map(o=>`<details class="idea" data-group="Character sketches"><summary><b>${o.name}</b><span>${o.dream}</span></summary><div class="detail"><small>Character sketch · ${o.title}</small>${forms(o)}${facts(o)}${bio(o)}${cards(o)}</div></details>`).join('')
  const groups=[...new Set(origins.map(o=>o.group))]

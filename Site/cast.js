@@ -434,3 +434,15 @@ cast.push({
  bio:'A child looks out of a moving car and imagines something running beside it, leaping every fence and never falling behind. It looks a little like Pursuit. It is someone else entirely, with its own mind and its own history.',
  cards:[]
 })
+
+// Core art still to come. Add assets/plummet.webp and originals/plummet.png, then remove noArt.
+cast.push({
+ id:'plummet',number:31,name:'Plummet',title:'The Man Above',nature:'D',noArt:true,
+ dream:'Falling without ever hitting the ground',
+ fuel:'The moment whatever was holding you lets go',
+ power:'Let Go • Plummet hooks a string to a rival, lifts them gently, then opens his fingers.',
+ traits:['Silent, patient and never angry','Never in a hurry','Speaks only through his marionettes, one word each','Always has one string already cut'],
+ bio:'You think you are falling. You were being held, and he let go. Plummet stands above the dream in a long coat that turns to fog, with a row of wooden marionettes hanging from his fingers. Nobody has seen his face. There is only shadow under the brim, and two faint points of gold.\nHe never speaks for himself. His marionettes do it for him, one word each. One of them always looks a little like whoever is watching.',
+ seed:'“You.” “Were.” “Getting.” “Heavy.”',
+ cards:[]
+})

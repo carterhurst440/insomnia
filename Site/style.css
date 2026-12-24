@@ -194,3 +194,5 @@ section[id]{scroll-margin-top:16px}
 .tabs button[aria-selected=true]{color:var(--ink);border-color:#eda743}
 .tabs small{font-weight:600;color:#576577}
 #library details{margin-top:28px}#library details .cardgrid{padding:16px}
+
+.sprite .typemark{padding:16%;object-fit:contain}
