@@ -60,6 +60,7 @@ function grain(dark){
  return grains[dark]=g
 }
 const EDGE='#0d0a10'
+const GOLD='#ffd676',GOLD_ON_WHITE='#80590f' // First Thought lettering is all gold. The deeper gold is for the white section
 
 // Borders name the edition: silver Basic, gold Zeitgeist, white First Thought.
 const RIM=lock({
@@ -115,8 +116,8 @@ function draw(cv,i,d,art,frame=false){
  const extra=z?SPECIAL[d.special]:null
  const blend=list=>{const g=c.createLinearGradient(60,0,940,0);list.forEach((k,n)=>g.addColorStop(n/(list.length-1),k));return g}
  const paper=extra?extra.paper:z?'#0b0a0d':white?'#ffffff':basic&&type?TYPES[type].color:'#fff0d7'
- const ink=first?'#fff5dc':z?'#fff0d7':basic?inkOn(paper):'#211d22'
- const accent=first?'#ffda83':extra?blend(extra.accent):basic?ink:colors[i]
+ const ink=first?GOLD:white?GOLD_ON_WHITE:z?'#fff0d7':basic?inkOn(paper):'#211d22'
+ const accent=first?GOLD:white?GOLD_ON_WHITE:extra?blend(extra.accent):basic?ink:colors[i]
  const rim=basic?RIM.silver:z?RIM[extra?d.special:'gold']:white?RIM.white:null
 
  function rect(x,y,w,h,f){c.fillStyle=f;c.fillRect(x,y,w,h)}
@@ -125,8 +126,8 @@ function draw(cv,i,d,art,frame=false){
  let edged=first||tall // lettering sits straight on the art
  function edge(t,x,y,s){
   if(!edged)return
-  c.save();c.lineJoin='round';c.strokeStyle=EDGE;c.lineWidth=Math.max(8,s*.24);c.shadowColor=EDGE;c.shadowBlur=14;c.shadowOffsetX=c.shadowOffsetY=0
-  c.strokeText(t,x,y);c.strokeText(t,x,y);c.restore()
+  c.save();c.lineJoin='round';c.strokeStyle=EDGE;c.lineWidth=Math.max(5,s*.085);c.shadowColor=EDGE;c.shadowBlur=10;c.shadowOffsetX=0;c.shadowOffsetY=2
+  c.strokeText(t,x,y);c.restore()
  }
  function txt(t,x,y,s,w,k=ink,align='left',font=s=>'bold '+s+'px '+FONT.display){
   c.textAlign=align;c.fillStyle=k;c.font=font(s)
@@ -135,8 +136,8 @@ function draw(cv,i,d,art,frame=false){
  }
  function caps(t,x,y,s,w,k=accent,align='left'){if(!(frame&&t===nature))txt(t.toUpperCase(),x,y,s,w,k,align)}
  function circle(x,y,r,k,l=0){c.beginPath();c.arc(x,y,r,0,2*p);if(l){c.strokeStyle=k;c.lineWidth=l;c.stroke()}else{c.fillStyle=k;c.fill()}}
- function stroke(a,k,l=3){c.beginPath();for(let j=0;j<a.length;j+=2)c.lineTo(a[j],a[j+1]);if(edged){c.strokeStyle=EDGE;c.lineWidth=l+6;c.stroke()}c.strokeStyle=k;c.lineWidth=l;c.stroke()}
- function star(x,y,s,k){c.beginPath();for(let j=0;j<8;j++){const r=j%2?s*.27:s;c.lineTo(x+r*Math.sin(p*j/4),y+r*Math.cos(p*j/4))}c.closePath();if(edged){c.strokeStyle=EDGE;c.lineWidth=8;c.lineJoin='round';c.stroke()}c.fillStyle=k;c.fill()}
+ function stroke(a,k,l=3){c.beginPath();for(let j=0;j<a.length;j+=2)c.lineTo(a[j],a[j+1]);if(edged){c.strokeStyle=EDGE;c.lineWidth=l+3;c.stroke()}c.strokeStyle=k;c.lineWidth=l;c.stroke()}
+ function star(x,y,s,k){c.beginPath();for(let j=0;j<8;j++){const r=j%2?s*.27:s;c.lineTo(x+r*Math.sin(p*j/4),y+r*Math.cos(p*j/4))}c.closePath();if(edged){c.strokeStyle=EDGE;c.lineWidth=4;c.lineJoin='round';c.stroke()}c.fillStyle=k;c.fill()}
  function fade(y,h,a,b){const g=c.createLinearGradient(0,y,0,y+h);g.addColorStop(0,paper+a);g.addColorStop(1,paper+b);rect(0,y,W,h,g)}
 
  // Text block. The footer never moves. Extra lines push the panel up over the art.
@@ -268,7 +269,7 @@ function draw(cv,i,d,art,frame=false){
   if(i===5){circle(14,-18,9,paper);stroke([-35,18,-12,-15,10,15,21,0,35,18,-35,18],paper,5);stroke([-19,29,19,29],paper,4)}
   c.restore()}
  eraTag(121,169);realmTag(121,169)
- const st=i<3&&stake!=='',limit=st?548:660,top=flat?inkOn(flat):boxed?'#fff5dc':ink,cool=flat?top:basic?'#dfe6ea':white?'#ffda83':accent
+ const st=i<3&&stake!=='',limit=st?548:660,top=flat?inkOn(flat):white?GOLD:boxed?'#fff5dc':ink,cool=flat?top:basic?'#dfe6ea':white?GOLD:accent
  txt(name,217,boxed?111:106,boxed?80:90,limit,top)
  caps(nature,221,157,31,limit,cool)
  if(st){txt(stake,869,100,62,128,cool,'center');caps('Min Aura',869,142,24,151,top,'center')}

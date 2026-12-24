@@ -82,7 +82,7 @@ Cards are never redrawn as whole images. Each one is three layers: the art, a lo
 | Card | Border | Bottom section |
 | --- | --- | --- |
 | First Thought | White | White |
-| First Thought, full art (`fullArt: true`) | Thin gold line | None. No tint; lettering has a dark edge |
+| First Thought, full art (`fullArt: true`) | Thin gold line | None. No tint. All lettering is gold with a thin dark edge |
 | Basic | Silver | Color of the dream type |
 | Zeitgeist | Gold | Black, with the art fading into it |
 | Zeitgeist, full art (`fullArt: true`) | Gold | None. The art runs behind the text |
