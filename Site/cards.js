@@ -113,6 +113,10 @@ const cardSet=[
  {id:'gullet-zeitgeist-eclipse',template:'zeitgeist',fullArt:true,status:'draft',name:'Gullet',type:'Nightmare',aura:'',serial:'ZG  ·  019',title:'Hellmouth',
   ability:'Hellmouth',text:'The ground opens, and every shadow standing over Gullet falls in.',
   ability2:'Trigger',text2:'The midday sun goes dark.',
-  art:'cards/gullet-zeitgeist-eclipse.webp',crop:{fit:'cover'}}
+  art:'cards/gullet-zeitgeist-eclipse.webp',crop:{fit:'cover'}},
+ {id:'plummet-zeitgeist-pond',template:'zeitgeist',fullArt:true,status:'draft',name:'Plummet',type:'Dread',aura:'',serial:'ZG  ·  031',title:'Bottomless',
+  ability:'Bottomless',text:'Plummet’s coat opens into a pit. Whatever he lets go of never lands.',
+  ability2:'Trigger',text2:'Everyone looks down at once.',
+  art:'cards/plummet-zeitgeist-pond.webp',crop:{fit:'cover'}}
 ]
 if(typeof module!=='undefined')module.exports=cardSet
