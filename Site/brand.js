@@ -4,7 +4,7 @@ function brandTile(file,label,dark=false,vector=true){
  return `<figure class="asset"><button data-preview="${file}.${preview}" class="${dark?'night':''}" aria-label="Enlarge ${label}"><img src="brand/${file}.${preview}" alt="${label}"></button><figcaption><b>${label}</b><span>${links}</span></figcaption></figure>`
 }
 const brandPage=`${intro('Visual identity · Direction 01','Brand','The town sleeps below. Somnia hangs above it. A single orange thread carries Aura between the two.')}
-<div class="assetgrid prints">${brandTile('Insomnia-Brand','Brand sheet',false,false)}${brandTile('Insomnia-Back','Card back · 5∶7',false,false)}</div>
+<div class="assetgrid prints">${brandTile('Insomnia-Brand','Brand sheet',false,false)}${brandTile('Insomnia-Back','Card back · 5∶7',false,false)}${brandTile('Insomnia-Back-Alt','Alternate card back · 5∶7',false,false)}</div>
 <p class="note">The card back is a 1060 × 1484 px concept. The gold is illustrated. Fit the artwork to the printer’s bleed and safe area before production.</p>
 <h2>Wordmarks</h2><p>INSOMNIA names the franchise. Somni is the name of the beings who inhabit it.</p>
 <div class="assetgrid words">${brandTile('Insomnia','Midnight')}${brandTile('Insomnia-Reverse','Ivory',true)}</div>

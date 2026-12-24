@@ -12,6 +12,8 @@ The upper city hangs upside down. Below, windows in the sleeping town are still 
 - Keep the type symbol paired with its name. The icon silhouettes carry the meaning even when printed in one color. The eye with a star is the franchise mark. Lucid uses a diamond with a round pupil.
 - For the front of a card, use the existing character painting as the focal point. Put a small nature glyph at upper right and a quiet ivory band for lore below. On Zeitgeist cards, let the scene reach the edge and carry the shared orange thread across the image.
 
-### Card back
+### Card backs
+
+Insomnia-Back.png is the main back. Insomnia-Back-Alt.png is an alternate in flat navy, ivory and orange, the same size. It looks nearly the same upside down. Never mix the two in one deck.
 
 Insomnia-Back.png is a 1060 × 1484 px, 5:7 concept. Use the same back on every edition so hidden cards stay indistinguishable. The design has a top and bottom. The gold lines simulate foil. Before a print run, fit the art to the printer’s bleed and safe-area template, proof the dark tones, and prepare a separate foil mask if desired.
