@@ -14,6 +14,6 @@ The upper city hangs upside down. Below, windows in the sleeping town are still 
 
 ### Card backs
 
-Insomnia-Back.png is the main back. Insomnia-Back-Alt.png is an alternate in flat navy, ivory and orange, the same size. It looks nearly the same upside down. Never mix the two in one deck.
+Insomnia-Back.png is the main back. Insomnia-Back-Alt.png is an alternate in flat navy, ivory and orange, the same size. The wordmark runs across the middle, so it has a top and bottom. Never mix the two in one deck.
 
 Insomnia-Back.png is a 1060 × 1484 px, 5:7 concept. Use the same back on every edition so hidden cards stay indistinguishable. The design has a top and bottom. The gold lines simulate foil. Before a print run, fit the art to the printer’s bleed and safe-area template, proof the dark tones, and prepare a separate foil mask if desired.

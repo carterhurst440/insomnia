@@ -435,9 +435,8 @@ cast.push({
  cards:[]
 })
 
-// Core art still to come. Add assets/plummet.webp and originals/plummet.png, then remove noArt.
 cast.push({
- id:'plummet',number:31,name:'Plummet',title:'The Man Above',nature:'D',noArt:true,
+ id:'plummet',number:31,name:'Plummet',title:'The Man Above',nature:'D',
  dream:'Falling without ever hitting the ground',
  fuel:'The moment whatever was holding you lets go',
  power:'Let Go • Plummet hooks a string to a rival, lifts them gently, then opens his fingers.',
