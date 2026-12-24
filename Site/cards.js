@@ -120,7 +120,7 @@ const cardSet=[
   art:'cards/plummet-zeitgeist-pond.webp',crop:{fit:'cover'}},
  {id:'tuck-basic-character',template:'basic',status:'draft',name:'Tuck',type:'Slumber',aura:'',serial:'BA  ·  032',title:'The One Who Stays Awake',
   ability:'Tuck In',text:'Tuck wraps his ears around an ally. No sound, fear or disturbance gets through.',
-  ability2:'One Ear Up',text2:'One ear always stays up, listening.',
+  ability2:'One Ear Up',text2:'One ear is always listening.',
   character:true,art:'cards/tuck-basic-character.webp',crop:{fit:'cover'}},
  {id:'tuck-first-thought',template:'first-thought',fullArt:true,status:'draft',name:'Tuck',type:'Slumber',aura:'',serial:'FT  ·  032',title:'Circa 80,000 BCE',
   ability:'Tuck In',text:'Tuck wraps his ears around an ally. No sound, fear or disturbance gets through.',
