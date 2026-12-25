@@ -37,8 +37,8 @@
   }).catch(e=>console.error('Card failed to draw',btn.dataset,e))
   return queue}
  const seen=new IntersectionObserver(list=>list.forEach(x=>{if(x.isIntersecting){seen.unobserve(x.target);render(x.target)}}),{rootMargin:'600px'})
- all('.shot').forEach(b=>{seen.observe(b);b.onclick=()=>{
-  if(!b.dataset.url)return
+ all('.shot').forEach(b=>{seen.observe(b);b.onclick=async()=>{
+  if(!b.dataset.url){seen.unobserve(b);await render(b);if(!b.dataset.url)return} // tapped before it was drawn
   const large=viewer.querySelector('img'),link=viewer.querySelector('a'),label=b.querySelector('img').alt
   large.src=link.href=b.dataset.url;large.alt=label;large.className='';large.style.background='';link.download=b.dataset.name
   viewer.querySelector('strong').textContent=label;viewer.showModal()}})

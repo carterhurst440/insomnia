@@ -34,7 +34,7 @@ const FRAME=lock({
  label:{y:1018,size:30},
  rim:{width:24,radius:46,corner:70},
  basic:{art:[24,24,952,932],panel:956,rules:[1094,1211],footer:1296},
- first:{border:18,radius:41,art:[0,0,1000,1400],rules:[1087,1213],footer:1306},
+ first:{art:[0,0,1000,1400],name:954,date:1026,rules:[1092,1206],footer:1306},
  zeit:{art:[24,146,952,864],panel:1002,rules:[1094,1211],footer:1296},
  tall:{art:[24,24,952,1352],panel:1002,rules:[1094,1211],footer:1296},
  dark:{art:[0,146,1000,864],panel:1002,rules:[1094,1211],footer:1310}
@@ -109,7 +109,9 @@ function draw(cv,i,d,art,frame=false){
  const first=i===0&&!d.framed,white=i===0&&!first,boxed=basic||white,tall=z&&d.framed===false // boxed: art window above a solid text panel
  const F=first?FRAME.first:boxed?FRAME.basic:tall?FRAME.tall:z?FRAME.zeit:FRAME.dark
  const v=frame?['',d.v[1]||'']:d.v
- const [name='',typed='',meta='',move='',effect='',more='',second='',stake='',serial='']=v
+ let [name='',typed='',meta='',move='',effect='',more='',second='',stake='',serial='']=v
+ const origin=first&&/^origin$/i.test(second)
+ if(origin)[move,effect,second,more]=['',more,move,effect]
  const nature=i<3?typed.split('/')[0].trim():typed // canon: one type per Somni
  const type=i<3?typeOf(nature):undefined
  const flat=basic&&d.flat&&type?FLAT[type]:null
@@ -117,7 +119,7 @@ function draw(cv,i,d,art,frame=false){
  const blend=list=>{const g=c.createLinearGradient(60,0,940,0);list.forEach((k,n)=>g.addColorStop(n/(list.length-1),k));return g}
  const paper=extra?extra.paper:z?'#0b0a0d':white?'#ffffff':basic&&type?TYPES[type].color:'#fff0d7'
  const ink=first?GOLD:white?GOLD_ON_WHITE:z?'#fff0d7':basic?inkOn(paper):'#211d22'
- const accent=first?GOLD:white?GOLD_ON_WHITE:extra?blend(extra.accent):basic?ink:colors[i]
+ const accent=first?GOLD:white?GOLD_ON_WHITE:extra?blend(extra.accent):basic||tall?ink:colors[i] // full-art Zeitgeist is ivory, so gold lettering means First Thought
  const rim=basic?RIM.silver:z?RIM[extra?d.special:'gold']:white?RIM.white:null
 
  function rect(x,y,w,h,f){c.fillStyle=f;c.fillRect(x,y,w,h)}
@@ -141,28 +143,35 @@ function draw(cv,i,d,art,frame=false){
  function fade(y,h,a,b){const g=c.createLinearGradient(0,y,0,y+h);g.addColorStop(0,paper+a);g.addColorStop(1,paper+b);rect(0,y,W,h,g)}
 
  // Text block. The footer never moves. Extra lines push the panel up over the art.
- function wrap(h,t,size){
+ function wrap(h,t,size,style='normal',room=T.width){
   const rows=[[]];let w=0
-  for(const [words,weight,col] of [[h+(h&&t?'  ·':''),'bold',accent],[t,'normal',ink]]){
+  for(const [words,weight,col] of [[h+(h&&t?'  ·':''),'bold',accent],[t,style,ink]]){
    if(!words)continue
    for(const word of words.split(/\s+/)){
     const f=weight+' '+size+'px '+FONT.body;c.font=f;const len=c.measureText(word).width
-    if(w+len>T.width&&w){rows.push([]);w=0}
+    if(w+len>room&&w){rows.push([]);w=0}
     rows.at(-1).push([word,len,f,col]);w+=len+size*.26
    }
   }
   return rows
  }
+ // Centered text gets lines of similar length, so no word is left alone.
+ function lines(h,t,style){
+  let rows=wrap(h,t,size,style)
+  if(first)for(let room=T.width-20;room>420;room-=20){const next=wrap(h,t,size,style,room);if(next.length>rows.length)break;rows=next}
+  return rows
+ }
  let size=T.size,one,two,grow,low,step
  for(;;size--){
   step=size+T.leading
-  one=move||effect?wrap(move,effect,size):[];two=second||more?wrap(second,more,size):[]
+  one=move||effect?lines(move,effect,origin?'italic':'normal'):[];two=second||more?lines(second,more,'normal'):[]
   low=Math.max(0,two.length-T.lines)*step
   grow=low+Math.max(0,one.length-(two.length?T.lines:T.lines*2))*step
   if(grow<=T.maxGrow||size<=T.min)break
  }
  const ok=grow<=T.maxGrow;grow=Math.min(grow,T.maxGrow)
  function paragraph(rows,y){rows.forEach((line,j)=>{let x=T.x;for(const [word,len,f,col] of line){c.font=f;c.fillStyle=col;c.textAlign='left';edge(word,x,y+j*step,size);c.fillText(word,x,y+j*step);x+=len+size*.26}})}
+ function centered(rows,y){rows.forEach((line,j)=>{let x=500-(line.reduce((a,b)=>a+b[1],0)+(line.length-1)*size*.26)/2;for(const [word,len,f,col] of line){c.font=f;c.fillStyle=col;c.textAlign='left';edge(word,x,y+j*step,size);c.fillText(word,x,y+j*step);x+=len+size*.26}})}
  function editionLabel(){
   const tag=(extra?extra.label:kinds[i].toUpperCase()).split('').join(' '),y=FRAME.label.y-grow
   c.font='bold '+FRAME.label.size+'px '+FONT.display
@@ -236,17 +245,21 @@ function draw(cv,i,d,art,frame=false){
 
  if(first){
   if(show){rect(0,0,W,H,'#321532');paint()}
-  c.beginPath();c.roundRect(F.border,F.border,964,1364,F.radius);c.strokeStyle=EDGE+'b0';c.lineWidth=8;c.stroke();c.strokeStyle=accent;c.lineWidth=3;c.stroke()
+  // A title page for a birth: art to every edge, then the name, the date and the origin, centered.
   c.fillStyle=type?TYPES[type].color:'#651137';c.beginPath();c.moveTo(62,0);c.lineTo(174,0);c.lineTo(174,96);c.arc(118,96,56,0,p);c.fill()
   icon(c,type,118,89);eraTag(118,152);realmTag(118,152)
-  c.save();c.shadowColor='#200725';c.shadowBlur=11
-  txt(name,205,94,85,stake?550:725);caps(nature,209,142,30,555)
+  caps(nature,205,78,30,420)
   if(stake){txt(stake,864,95,61,136,accent,'center');caps('Min Aura',864,135,24,141,ink,'center')}
-  c.restore()
-  c.save();c.shadowColor='#160623';c.shadowBlur=6;c.shadowOffsetY=2;editionLabel();c.restore()
-  paragraph(one,F.rules[0]-grow);paragraph(two,F.rules[1]-low)
+  const up=grow,day=F.date-up
+  txt(name,500,F.name-up,112,840,accent,'center')
+  const when=meta.toUpperCase();c.font='bold 33px '+FONT.display
+  const half=Math.min(520,c.measureText(when).width)/2
+  if(when){txt(when,500,day,33,520,accent,'center')
+   for(const s of [-1,1]){star(500+s*(half+34),day-12,12,accent);stroke([500+s*(half+58),day-12,500+s*433,day-12],accent,2.7)}}
+  centered(one,F.rules[0]-grow);centered(two,F.rules[1]-low)
   stroke([68,F.footer,932,F.footer],accent,2);star(500,F.footer,13,accent)
-  caps('I N S O M N I A',67,1354,24,242,ink);txt(meta,500,1356,34,341,accent,'center');caps(serial,932,1354,24,219,ink,'right')
+  caps('I N S O M N I A',67,1354,24,242,ink);caps('F I R S T   T H O U G H T',500,1354,24,380,accent,'center');caps(serial,932,1354,24,219,ink,'right')
+  edged=false;c.save();c.beginPath();c.roundRect(0,0,W,H,FRAME.rim.corner);c.rect(0,0,W,H);c.clip('evenodd');c.clearRect(0,0,W,H);c.restore()
   return ok
  }
 
@@ -302,7 +315,7 @@ function draw(cv,i,d,art,frame=false){
  return ok
 }
 
-const fonts=()=>Promise.all(['bold 40px Fraunces','bold 39px Lora','39px Lora','italic 29px Lora'].map(f=>document.fonts.load(f)))
+const fonts=()=>Promise.all(['bold 40px Fraunces','bold 39px Lora','39px Lora','italic 39px Lora'].map(f=>document.fonts.load(f)))
 const picture=async src=>{const a=new Image();a.src=src;await a.decode();return a}
 // Card record from cards.js to the value list draw() expects.
 const values=o=>[o.name,o.type,o.title,o.ability,o.text,o.text2,o.ability2,o.aura,o.serial].map(x=>String(x??''))

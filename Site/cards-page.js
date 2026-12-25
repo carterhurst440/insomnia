@@ -2,9 +2,9 @@
 const templateSet=[
  ['basic','Basic','Silver border. The character alone on one flat color, set by the dream type.'],
  ['first-thought','First Thought','White border and white bottom section. The standard version.'],
- ['first-thought-full','First Thought · Full art','Art to every edge with no tint, and a thin gold line border.'],
+ ['first-thought-full','First Thought · Full art','No border. The name, date and origin sit in the center in gold, like a title page.'],
  ['zeitgeist','Zeitgeist','Gold border. The art fades into a black bottom section.'],
- ['zeitgeist-full','Zeitgeist · Full art','Gold border. The art fills the whole card with no black sections.'],
+ ['zeitgeist-full','Zeitgeist · Full art','Heavy gold border with ivory text. The art fills the whole card with no black sections.'],
  ['zeitgeist-novelty','Novelty','For a Somni born in Zeitgeist. Iridescent border with star studs.'],
  ['zeitgeist-mythic','Mythic','For a permanent Zeitgeist. Midnight and gold border over a night sky.']]
 const eraFor=o=>{const s=cast.find(x=>x.name===o.name);if(!s)throw Error('Card check: '+o.name+' is not in cast.js');return eraOf(s.id).name}
