@@ -454,3 +454,13 @@ cast.push({
  bio:'Long before beds, blankets or permanent homes, a small child fell asleep while being carried across an unfamiliar landscape. The child briefly awoke beneath a sky full of stars. There were strange sounds in the darkness, distant animals and unfamiliar terrain. Yet the child felt perfectly safe. And fell asleep again.\nIn that surrender of vigilance, Tuck was born. He represents the ability to rest because someone else is watching over you.\nBoth he and Lurch were born from humanity’s vulnerability during sleep. Lurch embodies the fear that something might let go. Tuck embodies the certainty that something won’t.',
  cards:[]
 })
+
+// Core form in design. Add its art as assets/aster.webp and remove noArt.
+cast.push({
+ id:'aster',number:33,name:'Aster',title:'The Faraway Guide',nature:'W',noArt:true,
+ dream:'Trusting the stars to lead you somewhere you have never been',
+ fuel:'Every traveler who looks up',
+ power:'Fixed Star • Aster’s star never moves. Allies who follow it cannot be lost or led astray.',
+ bio:'Aster is not the stars. Aster is the moment humanity began trusting them.\nA great black crescent rises from its back, part moon and part sail. It has no eyes. The four-pointed star hanging inside the crescent is how it sees, and how it always knows the way.',
+ cards:[]
+})

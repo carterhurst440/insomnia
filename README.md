@@ -84,7 +84,7 @@ Cards are never redrawn as whole images. Each one is three layers: the art, a lo
 | Card | Border | Bottom section |
 | --- | --- | --- |
 | Genesis | Textured silver holo | White |
-| Genesis, full art (`fullArt: true`) | Textured silver holo | None. No tint. The year is the headline, in large gold numbers. The origin follows in italics, then the ability. All gold |
+| Genesis, full art (`fullArt: true`) | Textured silver holo | None. No tint. The year is the headline, in large gold numbers. The origin follows in italics, then the ability. A special Genesis (`bigYear: true`) has the year in giant letters behind the character, as part of the art, and leaves the gold line out. All gold |
 | Basic (`character: true`) | White | None. The whole card is one flat color for the dream type, printed with that type's pattern |
 | Basic, alternate art (`alternate: true`) | White | Color of the dream type |
 | Zeitgeist | Gold | Black, with the art fading into it |

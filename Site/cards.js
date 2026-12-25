@@ -4,6 +4,7 @@
    fullArt   true for a full-art Genesis or Zeitgeist. Leave it out for the standard version
    character true for a standard Basic: a transparent cut-out of the character on the flat color of its type
    alternate true for a Basic with a painted scene. Kept as alternate art
+   bigYear   true for a special Genesis whose art has the year in giant letters behind the character. The gold year line is left out
    special   novelty | mythic, for zeitgeist cards only
    type      exactly one, and it must match the character
    status    locked | draft
@@ -129,6 +130,10 @@ const cardSet=[
  {id:'tuck-zeitgeist-homeward',template:'zeitgeist',fullArt:true,status:'draft',name:'Tuck',type:'Slumber',aura:'',serial:'ZG  ·  032',
   ability:'Homeward',text:'His ears become a canopy of stars, and he carries home all who sleep beneath it.',
   ability2:'Trigger',text2:'Thousands sleep under strange skies.',
-  art:'cards/tuck-zeitgeist-homeward.webp',crop:{fit:'cover'}}
+  art:'cards/tuck-zeitgeist-homeward.webp',crop:{fit:'cover'}},
+ {id:'aster-genesis',template:'genesis',fullArt:true,bigYear:true,status:'draft',name:'Aster',type:'Wonder',aura:'',serial:'GN  ·  033',title:'1,500 BCE',
+  ability:'Fixed Star',text:'Aster’s star never moves. Allies who follow it cannot be lost or led astray.',
+  ability2:'Origin',text2:'“The heavens know the way.”',
+  art:'cards/aster-genesis.webp',crop:{fit:'cover'}}
 ]
 if(typeof module!=='undefined')module.exports=cardSet

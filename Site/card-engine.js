@@ -403,7 +403,7 @@ function draw(cv,i,d,art,frame=false){
   c.save();if(name||frame){c.shadowColor='#0008';c.shadowBlur=12}c.fillStyle=strong;c.beginPath();c.moveTo(60,0);c.lineTo(182,0);c.lineTo(182,108);c.arc(121,108,61,0,p);c.fill();c.restore()
   icon(c,type,121,97);eraTag(121,169);realmTag(121,169)
   if(titled)txt(meta,500,B.title-lift,33,800,flat||boxed?body:head,'center',s=>'italic '+s+'px '+FONT.body)
-  if(first&&meta)yearLine(start-lift-B.year)
+  if(first&&meta&&!d.bigYear)yearLine(start-lift-B.year)
   let y=start-lift
   for(const g of rows){for(const line of g){
    let x=500-(line.reduce((n,k)=>n+k[1],0)+(line.length-1)*s*.26)/2
