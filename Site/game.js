@@ -11,7 +11,7 @@ const game=`<div class="copy">${intro('Game · Rules in development','The Aura t
 <output aria-live="polite"><b>A wins · Stakes of 80 vs 20</b><br>A 200 · B 80 · Pool 920<br><br><b>B wins · Stakes of 80 vs 20</b><br>A 20 · B 200 · Pool 980</output>
 <p>At 80 against 20, either winner gains 100. A risks four times as much and can draw four times as much from the pool. B risks less and can still win the full 100.</p></section>
 <h2>Somni cards</h2><p>Every Somni card has exactly one type, and different artwork never changes it. You may start with any Somni identity that exists in the current era of play.</p>
-<ul><li><b>First Thought</b> shows the original identity at the moment it was born.</li><li><b>Basic</b> shows the ordinary form.</li><li><b>Zeitgeist</b> shows the elevated form.</li></ul>
+<ul><li><b>Genesis</b> shows the original identity at the moment it was born.</li><li><b>Basic</b> shows the ordinary form.</li><li><b>Zeitgeist</b> shows the elevated form.</li></ul>
 <p>A Zeitgeist card names a condition for a temporary transformation. Banner’s crowd crowns him by acclaim. Hitch draws power when spectators brace for a single blow. How those conditions translate to tabletop play remains open.</p>
 <p>The printed statistics on early Grudge prototypes are retired.</p>
 <h2>Distortion cards</h2><p>A Distortion card replaces an active Somni with the successor its history records.</p>

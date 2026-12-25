@@ -1,5 +1,5 @@
 
-const kinds=['First Thought','Zeitgeist','Basic','Human','Century','Realm']
+const kinds=['Genesis','Zeitgeist','Basic','Human','Century','Realm']
 const colors=['#754c73','#eeb967','#275689','#b43e29','#99531e','#14655b']
 function draw(cv,i,d,art,frame=false){
 function editionLabel(){
@@ -108,7 +108,7 @@ c.beginPath();c.roundRect(0,0,1000,1400,70);c.rect(0,0,1000,1400);c.clip('evenod
 return ok}
 function guide(cv,i){let c=cv.getContext('2d');c.save();c.globalCompositeOperation='destination-over';c.fillStyle=i===1?'#15141d':'#fff0d7';c.fillRect(0,0,1000,1400);c.restore();c.fillStyle=colors[i];c.font='bold 32px Arial';c.textAlign='center';c.fillText('DROP ARTWORK',500,577)}
 const fields=[
-['Somni name','Dream type','First Thought year','Ability or attack','Effect','Origin or second effect','Origin or ability title'],
+['Somni name','Dream type','Genesis year','Ability or attack','Effect','Origin or second effect','Origin or ability title'],
 ['Somni name','Dream type','Zeitgeist title','Ability or attack','Effect','Trigger or second effect','Condition or ability title'],
 ['Somni name','Dream type','Epithet or minimum stake','Attack or power','Effect','Second effect or lore','Second attack or label'],
 ['Character name','Affiliation','Role','Skill','Effect','Play condition or second effect','Condition or skill title'],
@@ -118,7 +118,7 @@ const defaults=[['','','','Ability','','','Origin'],['','','','Ability','','','T
 fields[2][2]='Epithet'
 for(let v of defaults)v.push('','');for(let f of fields)f.push('Minimum Aura (optional)','Collector number')
 const examples=[
-['Skip','Daydream','Prehistory','Make Believe','As long as Skip believes it, the air carries him like water.','A ripple scattered the clouds on the lake. One fish stayed in the sky.','Origin','10','FT  ·  016'],
+['Skip','Daydream','Prehistory','Make Believe','As long as Skip believes it, the air carries him like water.','A ripple scattered the clouds on the lake. One fish stayed in the sky.','Origin','10','GN  ·  016'],
 ['Andor','Hallucination  /  Wonder','The Indivisible','One Wingbeat','Andor shields an ally and strikes across the arena in a single pass.','Both sides of the crowd chant different names in the same rhythm.','Trigger','30','ZG  ·  001'],
 ['Skip','Daydream','The Sky Swimmer','Make Believe','As long as Skip believes it, the air carries him like water.','Skip dives beneath a wave and rises out of a cloud.','Sky Dive','10','BA  ·  016'],
 ['Iris Vale','Tournament coach','North Pier Club','Read the Room','Iris hears a shift in the crowd before a Somni transforms.','“I stopped timing the fighters. Now I time the silence.”','','','HU  ·  001'],

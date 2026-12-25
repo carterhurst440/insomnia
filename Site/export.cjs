@@ -15,7 +15,7 @@ function render(){
  }
  function facts(o){
   const date=dateOf(o.id)
-  return `<div class="facts"><div><small>Type</small>${types(o)}</div><div><small>First Thought</small><b>${date.label}</b><span class="era">${eraOf(o.id).name}</span>${realms[o.id]?`<span class="era">${realms[o.id]==='Both'?'Somnia and Earth':realms[o.id]+' only'}</span>`:''}<span class="note">Draft · ${date.source}</span></div>${relations(o)}</div>`
+  return `<div class="facts"><div><small>Type</small>${types(o)}</div><div><small>Genesis</small><b>${date.label}</b><span class="era">${eraOf(o.id).name}</span>${realms[o.id]?`<span class="era">${realms[o.id]==='Both'?'Somnia and Earth':realms[o.id]+' only'}</span>`:''}<span class="note">Draft · ${date.source}</span></div>${relations(o)}</div>`
  }
  function bio(o){
   const [a,b]=o.power.split(' • '),origin=origins.find(x=>x.id===o.id)
@@ -47,8 +47,8 @@ for(const o of cardSet){
  const at=o.id||o.name||'unnamed card'
  if(!o.id||ids.has(o.id))fail(at+' needs a unique id')
  ids.add(o.id)
- if(!['basic','first-thought','zeitgeist'].includes(o.template))fail(at+' has unknown template '+o.template)
- if(o.fullArt&&o.template==='basic')fail(at+': only First Thought and Zeitgeist cards can be full art')
+ if(!['basic','genesis','zeitgeist'].includes(o.template))fail(at+' has unknown template '+o.template)
+ if(o.fullArt&&o.template==='basic')fail(at+': only Genesis and Zeitgeist cards can be full art')
  if(o.template==='basic'&&!o.character===!o.alternate)fail(at+': a Basic is either character:true (flat color) or alternate:true (painted scene)')
  if(o.template!=='basic'&&(o.character||o.alternate))fail(at+': character and alternate are for Basic cards only')
  if(o.special&&(o.template!=='zeitgeist'||!engine.SPECIAL[o.special]))fail(at+': special must be novelty or mythic on a zeitgeist card')

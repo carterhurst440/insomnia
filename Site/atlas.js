@@ -108,4 +108,4 @@ Archive|L|Digital records make forgetting feel impossible|A mechanical elephant 
 Tomorrow|D|Imagining incompatible futures under a changing climate|A migrating giant carrying thriving and dying ecosystems|A generation sees its coastline change
 Echo|H|Artificial intelligence unsettles ideas of creativity and identity|An unfinished porcelain creature assembled from fragments of others|An audience debates who made a work
 Forever|F|The promise of extending life indefinitely|A jellyfish that keeps growing young again|A breakthrough fuels dreams of immortality
-Wake|U|WAKE makes sleep optional. What happens to dreams now?|A colorless First Thought with enormous eyes that never close|The first generation grows up without sleep`
+Wake|U|WAKE makes sleep optional. What happens to dreams now?|A colorless newborn Somni with enormous eyes that never close|The first generation grows up without sleep`

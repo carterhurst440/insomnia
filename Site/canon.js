@@ -31,7 +31,7 @@ const personLink=id=>mainIds.includes(id)?`<a href="#somni/${id}">${person(id).n
   if(c&&c.nature!==o.nature)fail(o.name+' has different types in cast.js and atlas.js')
  }
  for(const [a,b] of [...twins,...kindred,...opposites]){person(a);person(b)}
- for(const [a,b] of twins)if(dateOf(a).year!==dateOf(b).year)fail(person(a).name+' and '+person(b).name+' are twins and must share a First Thought')
+ for(const [a,b] of twins)if(dateOf(a).year!==dateOf(b).year)fail(person(a).name+' and '+person(b).name+' are twins and must share a Genesis')
  for(const d of distortions){
   person(d.from);person(d.to)
   if(!d.event||!Number.isInteger(d.year))fail('a Distortion needs a year and an event')
@@ -56,7 +56,7 @@ function fullRecord(o){
  const adapted=cardSet.filter(x=>x.name===o.name).length+o.cards.length
  const rows=[
   ['Somni ID',somniId(o)],['Name',o.name],['Epithet',o.title],['Type',natures[o.nature]],
-  ['First Thought',dateOf(o.id).label],['Origin',origins.find(x=>x.id===o.id)?.dream||o.dream],
+  ['Genesis',dateOf(o.id).label],['Origin',origins.find(x=>x.id===o.id)?.dream||o.dream],
   ['Temperament',o.traits?o.traits.join('. ')+'.':'Not written yet'],['Abilities',o.power.replace(' • ',': ')],
   ['Basic form',illustrations(o).some(x=>x.label==='Basic form')?'Illustrated':'No art yet'],
   ['Zeitgeist form',forms.length?forms[0][1]+draft:none],['Zeitgeist history',forms.length?'Dates not set':none],
@@ -72,8 +72,8 @@ function fullRecord(o){
 const canonRules=`<small>Canon revision 1.0</small>
 <blockquote>A Somni is born from an idea, defined by its meaning, sustained by consciousness and empowered by its influence.</blockquote>
 <p>A new meaning may create a new Somni.<br>An extraordinary influence may create a Zeitgeist.<br>An enduring influence may create a Mythic.<br>A replaced meaning may cause a Distortion.<br>An abandoned meaning may leave a Somni Forsaken.<br>A consciousness lost may never return.</p>
-<h2>First Thought</h2>
-<p>The moment a Somni comes into existence through human consciousness. It arrives fully formed, with its identity, appearance and type already set. Somni say First Thought. Humans may say Epiphany. It is recorded as a year or a historical period, and it is never a separate form.</p>
+<h2>Genesis</h2>
+<p>The moment a Somni comes into existence through human consciousness. It arrives fully formed, with its identity, appearance and type already set. Somni say Genesis. Humans may say Epiphany. It is recorded as a year or a historical period, and it is never a separate form.</p>
 <p>Every Somni is a living being that can communicate in some way, with a voice, a gesture or something stranger. And every Somni can fight. It can be made of anything, even stone, but it is never only an object.</p>
 <h2>One Somni, one type</h2>
 <p>Every Somni has exactly one type. It reflects the experience that brought the Somni into being. A Somni cannot hold two types, trade types or change type with the situation. Only Distortion can change it.</p>
@@ -84,7 +84,7 @@ const canonRules=`<small>Canon revision 1.0</small>
 <h2>Two forms at most</h2>
 <table><thead><tr><th>Form</th><th>What it is</th></tr></thead><tbody><tr><td><b>Basic</b></td><td>The ordinary physical form</td></tr><tr><td><b>Zeitgeist</b></td><td>The elevated physical form</td></tr></tbody></table>
 <p>Everything else describes an origin, a condition or a change in history. None of it adds a body.</p>
-<table><thead><tr><th>Term</th><th>What it describes</th><th>New form?</th></tr></thead><tbody>${[['First Thought','Origin','No'],['Novelty','How it was born','No'],['Mythic','Permanent elevation','No'],['Distortion','A successor identity','New lifecycle'],['Forsaken','Danger of dying','No'],['Kindred','A shared idea','No'],['Twin','A shared origin','No']].map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('')}</tbody></table>
+<table><thead><tr><th>Term</th><th>What it describes</th><th>New form?</th></tr></thead><tbody>${[['Genesis','Origin','No'],['Novelty','How it was born','No'],['Mythic','Permanent elevation','No'],['Distortion','A successor identity','New lifecycle'],['Forsaken','Danger of dying','No'],['Kindred','A shared idea','No'],['Twin','A shared origin','No']].map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('')}</tbody></table>
 <h2>Zeitgeist</h2>
 <p>A temporary transformation, set off when an extraordinary share of human attention gathers around the idea behind a Somni. Its abilities and body are amplified, sometimes beyond recognition. Its identity and type stay the same. It can happen many times, and it ends when the attention fades.</p>
 <h2>Mythic</h2>

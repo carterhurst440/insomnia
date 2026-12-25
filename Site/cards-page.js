@@ -1,8 +1,8 @@
 // Cards tab. Runs at build time through export.cjs.
 const templateSet=[
  ['basic','Basic','One flat color and one pattern, set by the dream type. Clean white border and no scene, just the character.'],
- ['first-thought','First Thought','Textured silver holo border and white bottom section. The standard version.'],
- ['first-thought-full','First Thought · Full art','Textured silver holo border. Gold text, the origin in italics, and the year beside the era badge.'],
+ ['genesis','Genesis','Textured silver holo border and white bottom section. The standard version.'],
+ ['genesis-full','Genesis · Full art','Textured silver holo border. Gold text, the origin in italics, and the year beside the era badge.'],
  ['zeitgeist','Zeitgeist','Gold border. The art fades into a black bottom section.'],
  ['zeitgeist-full','Zeitgeist · Full art','Heavy gold border with ivory text. The art fills the whole card with no black sections.'],
  ['zeitgeist-novelty','Novelty','For a Somni born in Zeitgeist. Iridescent border with star studs.'],
@@ -15,7 +15,7 @@ const shot=(attrs,label)=>`<button class="shot" ${attrs} aria-label="Enlarge ${l
 const typeCard=name=>`<figure class="typecard"><div class="tab" style="background:${palette.natures[name]}"><img src="brand/${name}-White.svg" alt=""></div><figcaption><b>${name}</b><code>${palette.natures[name]}</code><span class="files"><a download href="brand/${name}-White.svg">White</a><a download href="brand/${name}.svg">Color</a></span></figcaption></figure>`
 const cardShot=o=>`<figure>${shot(`data-card="${o.id}" data-tag="${eraFor(o)}" data-place="${realmFor(o)}"`,o.name+' · '+kindOf(o)+(o.alternate?' · Alternate art':''))}<figcaption><b>${o.name}</b>${o.fullArt?'<span>Full art</span>':''}<em class="status ${o.status}">${o.status}</em><span class="warn" hidden>Text is too long for this template</span></figcaption></figure>`
 // One tab per edition. Cards run A to Z by character, full art first.
-const editions=[['basic','Basic'],['zeitgeist','Zeitgeist'],['first-thought','First Thought']].map(([id,label])=>{
+const editions=[['basic','Basic'],['zeitgeist','Zeitgeist'],['genesis','Genesis']].map(([id,label])=>{
  const all=cardSet.filter(o=>o.template===id).sort((a,b)=>a.name.localeCompare(b.name)||!!b.fullArt-!!a.fullArt)
  return {id,label,main:all.filter(o=>!o.alternate),other:all.filter(o=>o.alternate)}})
 const editionTabs=`<div class="tabs" role="tablist" aria-label="Card edition">${editions.map((e,i)=>`<button role="tab" id="tab-${e.id}" aria-controls="set-${e.id}" aria-selected="${!i}" tabindex="${i?-1:0}">${e.label} <small>${e.main.length}</small></button>`).join('')}</div>

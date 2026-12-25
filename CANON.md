@@ -2,21 +2,23 @@ INSOMNIA — Official Somni Identity & Lifecycle Rules
 
 Canon revision 1.0
 
+Amended December 24, 2026: First Thought is renamed Genesis. The meaning is unchanged.
+
 The following rules supersede all previous conventions concerning Somni origins, types, transformations, alternate identities and lifecycle mechanics. Apply these consistently across the lore, character directory, card database and game mechanics.
 
-1. First Thought
+1. Genesis
 
-A First Thought is the moment a Somni comes into existence through human consciousness.
+Genesis is the moment a Somni comes into existence through human consciousness.
 
 * Somni emerge fully formed with an established identity, appearance and type.
-* First Thought and Epiphany describe the same event. Somni use the former, humans may use the latter.
-* First Thought is recorded as a year or historical period.
-* First Thought is not a separate evolutionary form.
+* Genesis and Epiphany describe the same event. Somni use the former, humans may use the latter.
+* Genesis is recorded as a year or historical period.
+* Genesis is not a separate evolutionary form.
 * Every Somni is a unique individual.
 * Every Somni is a living being, able to communicate in some way and able to fight. It may be made of anything, including stone, but it is never only an object. (Added December 23, 2026.)
 * Somni do not biologically reproduce.
 
-First Thought cards commemorate a Somni’s original introduction and carry special collectible significance.
+Genesis cards commemorate a Somni’s original introduction and carry special collectible significance.
 
 2. Identity and Type
 
@@ -149,7 +151,7 @@ Zeitgeist	The elevated physical manifestation
 All other classifications describe origins, conditions, permanence or historical changes.
 
 Classification	Function	Additional form?
-First Thought	Origin event	No
+Genesis	Origin event	No
 Novelty	Birth circumstance	No
 Mythic	Permanent elevation	No
 Distortion	Successor identity	New lifecycle
@@ -166,7 +168,7 @@ Somni cards
 * Every Somni card possesses exactly one type.
 * Players may initially play any historically eligible Somni identity.
 * Artwork variations cannot independently change a Somni’s type.
-* First Thought cards depict the original identity at conception.
+* Genesis cards depict the original identity at conception.
 * Basic cards depict the ordinary manifestation.
 * Zeitgeist cards depict the elevated manifestation.
 
@@ -201,7 +203,7 @@ Somni ID	Unique individual identifier
 Name	Established identity
 Epithet	Descriptive title
 Type	Single fixed type
-First Thought	Year or historical period
+Genesis	Year or historical period
 Origin	Foundational human experience
 Temperament	Personality and behavioral traits
 Abilities	Established powers

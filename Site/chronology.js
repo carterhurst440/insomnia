@@ -9,17 +9,17 @@ const proposedYears={
 }
 function dateOf(id){
  if(id==='pursuit-kindred')return {year:null,label:'Not set yet',source:'The idea needs moving vehicles'}
- if(id==='skip')return {year:null,label:'Prehistory',source:'First Thought · exact date unknown'}
+ if(id==='skip')return {year:null,label:'Prehistory',source:'Genesis · exact date unknown'}
  const age=cardAges[id]
  const offset=referenceYear-age
  const year=age==null?proposedYears[id]:(offset<=0?offset-1:offset)
- if(!Number.isInteger(year)||year===0)throw Error('First Thought year required for '+id)
+ if(!Number.isInteger(year)||year===0)throw Error('Genesis year required for '+id)
  const label=(id==='tuck'?'Circa ':'')+(year<0?(-year).toLocaleString('en-US')+' BCE':year+' CE')
  const source=age!=null?'Card age · '+age.toLocaleString('en-US')+' years in '+referenceYear:id==='mirage'?'Disputed · proposed date':'Proposed date'
  return {year,label,source}
 }
 
-// Eras come from the First Thought year. Rename an era or move its start here and every page follows.
+// Eras come from the Genesis year. Rename an era or move its start here and every page follows.
 // from: first year of the era. pace: new Somni per century. alive: how many remain today.
 const eras=[
  {name:'Ancient',from:-Infinity,span:'Before 1 CE',pace:'1 or 2',alive:'Fewer than 30',why:'The oldest and rarest Somni. Few people meant few shared dreams, and before about 3000 BCE a thousand years could pass without a new Somni. Most Ancients have since died, often because the people who dreamed them were gone. Each survivor embodies something humans have never stopped feeling.'},

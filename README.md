@@ -8,7 +8,7 @@ Every night, sleeping humans lend part of their consciousness to **Somnia**, a w
 
 - **INSOMNIA** is the franchise. **Somni** names both the beings and the trading card game.
 - **Dream types:** Daydream, Lucid, Hallucination, Nightmare, Fantasy, Slumber, Wonder, Dread.
-- **Card editions with templates:** First Thought, Zeitgeist, Basic, Human, Century, Realm.
+- **Card editions with templates:** Genesis, Zeitgeist, Basic, Human, Century, Realm.
 - **Story cast:** Andor, Banner, Dimple, Grudge, Hitch, Mirage, Murrow, Ovation, Plumb, Skip, Vesper.
 
 ## What is in the site
@@ -43,7 +43,7 @@ The pages are generated. Change the data files, not the HTML:
 | --- | --- |
 | Characters, abilities, card editions | `cast.js` |
 | Who is in the main cast | `roster.js` |
-| First Thought dates and eras (Ancient, Primitive, Modern) | `chronology.js` |
+| Genesis dates and eras (Ancient, Primitive, Modern) | `chronology.js` |
 | Dream prompts | `atlas.js` |
 | Natural and transformed forms | `forms.js` |
 | Lore and story events | `lore.js`, `timeline.js` |
@@ -70,20 +70,20 @@ Then open `Site/index.html`. Use a local server to see the Cards tab, since brow
 
 ## Canon
 
-`CANON.md` is the official rulebook for Somni identity and lifecycle (revision 1.0). It replaces every earlier convention, including anything in `HANDOFF.md`. The build enforces the parts it can check: one type per Somni, two forms at most, unique Somni IDs, twins with a shared First Thought, and cards that match their character. Relationships (twins, Kindred, Distortions, Crown history) are recorded in `Site/canon.js`.
+`CANON.md` is the official rulebook for Somni identity and lifecycle (revision 1.0). It replaces every earlier convention, including anything in `HANDOFF.md`. The build enforces the parts it can check: one type per Somni, two forms at most, unique Somni IDs, twins with a shared Genesis, and cards that match their character. Relationships (twins, Kindred, Distortions, Crown history) are recorded in `Site/canon.js`.
 
 ## Card system
 
 Cards are never redrawn as whole images. Each one is three layers: the art, a locked template on top, and the words.
 
 - `Site/card-engine.js` draws every frame, for both the Cards tab and the Studio. Its `FRAME` values (borders, text positions, footer) and `TYPES` values (icons and colors) are locked. Change them only to change the design of every card.
-- The name sits at the top left beside the type symbol, so it can be read in a fanned hand. A bar in the type color runs out from behind the type tab and fades into the art after the name. It is the same on every type. The name plate, type tab, era badge, realm badge and Aura are identical on every Basic, First Thought and Zeitgeist. They are drawn once, by the same code, from `FRAME.plate`.
+- The name sits at the top left beside the type symbol, so it can be read in a fanned hand. A bar in the type color runs out from behind the type tab and fades into the art after the name. It is the same on every type. The name plate, type tab, era badge, realm badge and Aura are identical on every Basic, Genesis and Zeitgeist. They are drawn once, by the same code, from `FRAME.plate`.
 - Each edition has its own border and bottom section:
 
 | Card | Border | Bottom section |
 | --- | --- | --- |
-| First Thought | Textured silver holo | White |
-| First Thought, full art (`fullArt: true`) | Textured silver holo | None. No tint. The year sits beside the era badge. The origin leads in italics, then the ability. All gold |
+| Genesis | Textured silver holo | White |
+| Genesis, full art (`fullArt: true`) | Textured silver holo | None. No tint. The year sits beside the era badge. The origin leads in italics, then the ability. All gold |
 | Basic (`character: true`) | White | None. The whole card is one flat color for the dream type, printed with that type's pattern |
 | Basic, alternate art (`alternate: true`) | White | Color of the dream type |
 | Zeitgeist | Gold | Black, with the art fading into it |
@@ -91,9 +91,9 @@ Cards are never redrawn as whole images. Each one is three layers: the art, a lo
 | Novelty (`special: 'novelty'`) | Iridescent, with star studs | Zeitgeist layout with pastel lettering and star dust |
 | Mythic (`special: 'mythic'`) | Midnight blue and gold, with star studs | Zeitgeist layout on a night sky |
 
-The border tells the edition. The bottom of the border rises into a tag, in one continuous piece, that names it: Basic, First Thought, Zeitgeist, Novelty or Mythic.
+The border tells the edition. The bottom of the border rises into a tag, in one continuous piece, that names it: Basic, Genesis, Zeitgeist, Novelty or Mythic.
 
-Every card also carries an era badge just below its type tab: a stone with a flame for Ancient (before 1 CE), a coin with a castle tower for Primitive (1 to 1599), a square with a lightning bolt for Modern (1600 on). The badge comes from the First Thought year in `chronology.js`, so it never needs to be typed.
+Every card also carries an era badge just below its type tab: a stone with a flame for Ancient (before 1 CE), a coin with a castle tower for Primitive (1 to 1599), a square with a lightning bolt for Modern (1600 on). The badge comes from the Genesis year in `chronology.js`, so it never needs to be typed.
 
 Below it, a realm badge shows where the Somni can exist: Somnia (moon), Earth (globe) or both (split). Set it once per Somni in `realms` in `chronology.js`. Without an entry, no badge appears. The game rule behind it is still open.
 
@@ -101,11 +101,11 @@ Below it, a realm badge shows where the Somni can exist: Somnia (moon), Earth (g
 - `Site/fonts/` holds the card fonts, so a card looks the same on every device.
 - Longer text shrinks slightly first. Very long text then starts higher, by up to 196 px, and past that the Cards tab shows a warning. The name never moves.
 
-**Editions:** the Cards tab groups cards as Basic, Zeitgeist and First Thought. A Basic shows only the character, as a transparent cut-out on the flat color of its type (`character: true`). Each type has one locked pattern in a slightly darker shade (`PATTERN`): Daydream wisps, Lucid grid, Hallucination warped rings, Nightmare closing jaws, Fantasy diamonds, Slumber quilt and moons, Wonder sunburst, Dread sinking lines. There is no gradient and no scene. Full art belongs to Zeitgeist and First Thought. Earlier Basics with painted scenes are kept as alternate art (`alternate: true`).
+**Editions:** the Cards tab groups cards as Basic, Zeitgeist and Genesis. A Basic shows only the character, as a transparent cut-out on the flat color of its type (`character: true`). Each type has one locked pattern in a slightly darker shade (`PATTERN`): Daydream wisps, Lucid grid, Hallucination warped rings, Nightmare closing jaws, Fantasy diamonds, Slumber quilt and moons, Wonder sunburst, Dread sinking lines. There is no gradient and no scene. Full art belongs to Zeitgeist and Genesis. Earlier Basics with painted scenes are kept as alternate art (`alternate: true`).
 
 **To add a card:** save the art, without text or borders, in `Site/cards/`, then add a record to `cards.js`. Use `status: 'draft'` until it is approved. The build stops if a dream type, template or art file is wrong.
 
-Art sizes: First Thought 1000 × 1400 or larger. Basic 1000 × 1000 or larger, quiet at the top. Zeitgeist a square transparent PNG or art on black.
+Art sizes: Genesis 1000 × 1400 or larger. Basic 1000 × 1000 or larger, quiet at the top. Zeitgeist a square transparent PNG or art on black.
 
 ## Deployment
 
@@ -115,5 +115,5 @@ Vercel builds every push to `main`. `vercel.json` regenerates the pages and publ
 
 - How abilities, timing and player choices resolve battles, plus fighter minimum stakes, draws and ties.
 - Final art and minimum Aura for the Skip Zeitgeist card. The current one is a draft.
-- Card text, numbers, stakes and First Thought dates are provisional.
+- Card text, numbers, stakes and Genesis dates are provisional.
 - Print trim, bleed and color profile need to be set with the printer.

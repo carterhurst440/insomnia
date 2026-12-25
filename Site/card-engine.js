@@ -24,7 +24,7 @@ const FLAT=lock({Daydream:'#9AD8FF',Lucid:'#8FE6CF',Hallucination:'#FFA6D2',Nigh
 // Darker version of each type color, for lettering on the flat color.
 const DEEP=lock({Daydream:'#0E5C99',Lucid:'#05665A',Hallucination:'#A3155F',Nightmare:'#9E1414',Fantasy:'#5C1FA6',Slumber:'#2A3588',Wonder:'#8A4F00',Dread:'#47540C'})
 
-const kinds=['First Thought','Zeitgeist','Basic','Human','Century','Realm']
+const kinds=['Genesis','Zeitgeist','Basic','Human','Century','Realm']
 const colors=['#754c73','#eeb967','#275689','#b43e29','#99531e','#14655b']
 
 // Bundled fonts only. Device fonts such as Arial would change the card from phone to phone.
@@ -38,7 +38,7 @@ const FRAME=lock({
  rim:{width:31,radius:46,corner:70},
  basic:{art:[24,24,952,932],panel:956,rules:[1094,1211],footer:1296},
  first:{art:[0,0,1000,1400]},
- // Shared by Basic, First Thought and Zeitgeist, so name and type never move.
+ // Shared by Basic, Genesis and Zeitgeist, so name and type never move.
  plate:{left:212,name:118,size:76,room:540,type:170,year:232,title:1068,text:1124,origin:1096,end:1290,footer:1343},
  character:{center:[505,610],room:[850,740],floor:1000},
  zeit:{art:[24,146,952,864],panel:1002,rules:[1094,1211],footer:1296},
@@ -103,7 +103,7 @@ function grain(dark){
  for(let j=0,seed=191;j<17500;j++){seed=seed*16807%2147483647;const x=W*seed/2147483647;seed=seed*16807%2147483647;c.fillRect(x,H*seed/2147483647,1+j%3,1.4)}
  return grains[dark]=g
 }
-// Textured silver holo for the First Thought border: brushed silver, a soft rainbow, then fine etched lines and glints.
+// Textured silver holo for the Genesis border: brushed silver, a soft rainbow, then fine etched lines and glints.
 // The same on every card, so it is drawn once and reused.
 let holoSheet
 function holoSilver(){
@@ -121,9 +121,9 @@ function holoSilver(){
  return holoSheet=g
 }
 const EDGE='#0d0a10'
-const GOLD='#ffd676',GOLD_ON_WHITE='#80590f' // First Thought lettering is all gold. The deeper gold is for the white section
+const GOLD='#ffd676',GOLD_ON_WHITE='#80590f' // Genesis lettering is all gold. The deeper gold is for the white section
 
-// Borders name the edition: white Basic, textured silver holo First Thought (holoSilver), gold Zeitgeist.
+// Borders name the edition: white Basic, textured silver holo Genesis (holoSilver), gold Zeitgeist.
 const RIM=lock({
  silver:{stops:['#eef2f5','#8f9aa3','#dfe5e9','#7d8892','#c3ccd3'],line:'#4d5760'},
  gold:{stops:['#f9e4a6','#c8923a','#f6da90','#b57c28','#eec76f'],line:'#7c5316'},
@@ -157,7 +157,7 @@ function inkOn(hex){
 const typeOf=nature=>{const n=(nature||'').split('/')[0].trim().toLowerCase();return Object.keys(TYPES).find(k=>k.toLowerCase()===n)}
 
 /* i: template index in kinds. d: {v:[name,type,meta,move,effect,more,second,aura,serial],mode,zoom,x,y,framed}
-   framed: false gives full art on a First Thought or Zeitgeist card. First Thought is full art unless framed is true.
+   framed: false gives full art on a Genesis or Zeitgeist card. Genesis is full art unless framed is true.
    flat: true puts a cut-out character on the flat color of its type. Basic only.
    era: Ancient, Primitive or Modern. realm: Somnia, Earth or Both.
    special: novelty or mythic, Zeitgeist only.
@@ -180,7 +180,7 @@ function draw(cv,i,d,art,frame=false){
  const blend=list=>{const g=c.createLinearGradient(60,0,940,0);list.forEach((k,n)=>g.addColorStop(n/(list.length-1),k));return g}
  const paper=extra?extra.paper:z?'#0b0a0d':white?'#ffffff':basic&&type?TYPES[type].color:'#fff0d7'
  const ink=first?GOLD:white?GOLD_ON_WHITE:z?'#fff0d7':flat?'#17131c':basic?inkOn(paper):'#211d22'
- const accent=first?GOLD:white?GOLD_ON_WHITE:extra?blend(extra.accent):basic||tall?ink:colors[i] // full-art Zeitgeist is ivory, so gold lettering means First Thought
+ const accent=first?GOLD:white?GOLD_ON_WHITE:extra?blend(extra.accent):basic||tall?ink:colors[i] // full-art Zeitgeist is ivory, so gold lettering means Genesis
  const rim=basic?RIM.white:z?RIM[extra?d.special:'gold']:RIM.silver
 
  function rect(x,y,w,h,f){c.fillStyle=f;c.fillRect(x,y,w,h)}
@@ -337,7 +337,7 @@ function draw(cv,i,d,art,frame=false){
   c.fillStyle=basic?deep:extra&&d.special==='mythic'?GOLD:z?'#2a1705':'#1b2026';if(i===0){c.shadowColor='#fff';c.shadowBlur=9;c.fillText(tagLabel(),503.5,1362)}c.fillText(tagLabel(),503.5,1362);c.restore()
  }
 
- if(i<3){ // Basic, First Thought and Zeitgeist share everything except background, border and text color
+ if(i<3){ // Basic, Genesis and Zeitgeist share everything except background, border and text color
   const B=FRAME.plate,strong=type?TYPES[type].color:'#651137',deep=type?DEEP[type]:'#651137'
   const head=flat?deep:first?GOLD:accent,body=ink,soft=flat?'#17131cb0':ink
   // Text shrinks a little to fit. Only very long text rises above its usual line.

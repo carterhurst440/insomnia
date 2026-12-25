@@ -1,23 +1,23 @@
 /* Every card in the set. This is data only. The frame, border, fonts and icons come from card-engine.js.
    To add a card: put its art in cards/ and add a record here. Art never includes text or borders.
-   template  basic | first-thought | zeitgeist
-   fullArt   true for a full-art First Thought or Zeitgeist. Leave it out for the standard version
+   template  basic | genesis | zeitgeist
+   fullArt   true for a full-art Genesis or Zeitgeist. Leave it out for the standard version
    character true for a standard Basic: a transparent cut-out of the character on the flat color of its type
    alternate true for a Basic with a painted scene. Kept as alternate art
    special   novelty | mythic, for zeitgeist cards only
    type      exactly one, and it must match the character
    status    locked | draft
-   title     footer center: epithet, First Thought year or Zeitgeist name
+   title     footer center: epithet, Genesis year or Zeitgeist name
    crop      fit: cover | contain, plus optional zoom, x and y (0 to 1, center is .5) */
 const cardSet=[
- {id:'skip-first-thought-waterspout',template:'first-thought',fullArt:true,status:'draft',name:'Skip',type:'Daydream',aura:10,serial:'FT  ·  016',title:'Prehistory',
+ {id:'skip-genesis-waterspout',template:'genesis',fullArt:true,status:'draft',name:'Skip',type:'Daydream',aura:10,serial:'GN  ·  016',title:'Prehistory',
   ability:'Make Believe',text:'As long as Skip believes it, the air carries him like water.',
   ability2:'Origin',text2:'A ripple scattered the clouds on the lake. One fish stayed in the sky.',
-  art:'cards/skip-first-thought-waterspout.webp',crop:{fit:'cover'}},
- {id:'skip-first-thought',template:'first-thought',fullArt:true,status:'locked',name:'Skip',type:'Daydream',aura:10,serial:'FT  ·  016',title:'Prehistory',
+  art:'cards/skip-genesis-waterspout.webp',crop:{fit:'cover'}},
+ {id:'skip-genesis',template:'genesis',fullArt:true,status:'locked',name:'Skip',type:'Daydream',aura:10,serial:'GN  ·  016',title:'Prehistory',
   ability:'Make Believe',text:'As long as Skip believes it, the air carries him like water.',
   ability2:'Origin',text2:'A ripple scattered the clouds on the lake. One fish stayed in the sky.',
-  art:'cards/skip-first-thought.webp',crop:{fit:'cover'}},
+  art:'cards/skip-genesis.webp',crop:{fit:'cover'}},
  {id:'skip-basic-character',template:'basic',status:'draft',name:'Skip',type:'Daydream',aura:10,serial:'BA  ·  016',title:'The Sky Swimmer',
   ability:'Make Believe',text:'As long as Skip believes it, the air carries him like water.',
   ability2:'Sky Dive',text2:'Skip dives beneath a wave and rises out of a cloud.',
@@ -30,10 +30,10 @@ const cardSet=[
   ability:'Sky Tide',text:'Skip lifts the sea into the sky, and nobody can tell which one is the reflection.',
   ability2:'Trigger',text2:'A whole town wishes it could fly.',
   art:'cards/skip-zeitgeist-balloons.webp',crop:{fit:'cover'}},
- {id:'andor-first-thought',template:'first-thought',fullArt:true,status:'draft',name:'Andor',type:'Hallucination',aura:'',serial:'FT  ·  026',title:'18,000 BCE',
+ {id:'andor-genesis',template:'genesis',fullArt:true,status:'draft',name:'Andor',type:'Hallucination',aura:'',serial:'GN  ·  026',title:'18,000 BCE',
   ability:'Double Sight',text:'The moth tracks light while the owl follows movement in shadow.',
   ability2:'Origin',text2:'Two people saw the same wings. One saw a moth. The other saw an owl.',
-  art:'cards/andor-first-thought.webp',crop:{fit:'cover',zoom:1.1,y:.4125}},
+  art:'cards/andor-genesis.webp',crop:{fit:'cover',zoom:1.1,y:.4125}},
  {id:'andor-basic-character',template:'basic',status:'draft',name:'Andor',type:'Hallucination',aura:'',serial:'BA  ·  026',title:'The Moth and the Owl',
   ability:'Double Sight',text:'The moth tracks light while the owl follows movement in shadow.',
   ability2:'Silent Strike',text2:'Andor flutters toward a flash and strikes silently at the hand that cast it.',
@@ -70,14 +70,14 @@ const cardSet=[
   ability:'Let Go',text:'Plummet hooks a string to a rival, lifts them gently, then opens his fingers.',
   ability2:'Loose String',text2:'One marionette is always falling. It is never the one you were watching.',
   character:true,art:'cards/plummet-basic-character.webp',crop:{fit:'cover'}},
- {id:'plummet-first-thought',template:'first-thought',fullArt:true,status:'draft',name:'Plummet',type:'Dread',aura:'',serial:'FT  ·  031',title:'2,000 BCE',
+ {id:'plummet-genesis',template:'genesis',fullArt:true,status:'draft',name:'Plummet',type:'Dread',aura:'',serial:'GN  ·  031',title:'2,000 BCE',
   ability:'Let Go',text:'Plummet hooks a string to a rival, lifts them gently, then opens his fingers.',
   ability2:'Origin',text2:'Someone fell in a dream, and wondered who had been holding them.',
-  art:'cards/plummet-first-thought.webp',crop:{fit:'cover'}},
- {id:'pursuit-first-thought',template:'first-thought',fullArt:true,status:'draft',name:'Pursuit',type:'Dread',aura:'',serial:'FT  ·  025',title:'26,000 BCE',
+  art:'cards/plummet-genesis.webp',crop:{fit:'cover'}},
+ {id:'pursuit-genesis',template:'genesis',fullArt:true,status:'draft',name:'Pursuit',type:'Dread',aura:'',serial:'GN  ·  025',title:'26,000 BCE',
   ability:'Keep Pace',text:'The faster a rival runs, the faster Pursuit becomes. When they stop, he stops.',
   ability2:'Origin',text2:'Someone fled a thing they never saw.',
-  art:'cards/pursuit-first-thought.webp',crop:{fit:'cover'}},
+  art:'cards/pursuit-genesis.webp',crop:{fit:'cover'}},
  {id:'pursuit-basic-character',template:'basic',status:'draft',name:'Pursuit',type:'Dread',aura:'',serial:'BA  ·  025',title:'The Thing Behind You',
   ability:'Keep Pace',text:'The faster a rival runs, the faster Pursuit becomes. When they stop, he stops.',
   ability2:'No Harm Done',text2:'When Pursuit catches a rival, he simply stops.',
@@ -122,10 +122,10 @@ const cardSet=[
   ability:'Tuck In',text:'Tuck wraps his ears around an ally. No sound, fear or disturbance gets through.',
   ability2:'One Ear Up',text2:'One ear is always listening.',
   character:true,art:'cards/tuck-basic-character.webp',crop:{fit:'cover'}},
- {id:'tuck-first-thought',template:'first-thought',fullArt:true,status:'draft',name:'Tuck',type:'Slumber',aura:'',serial:'FT  ·  032',title:'Circa 80,000 BCE',
+ {id:'tuck-genesis',template:'genesis',fullArt:true,status:'draft',name:'Tuck',type:'Slumber',aura:'',serial:'GN  ·  032',title:'Circa 80,000 BCE',
   ability:'Tuck In',text:'Tuck wraps his ears around an ally. No sound, fear or disturbance gets through.',
   ability2:'Origin',text2:'A child woke beneath strange stars, felt perfectly safe, and fell asleep again.',
-  art:'cards/tuck-first-thought.webp',crop:{fit:'cover'}},
+  art:'cards/tuck-genesis.webp',crop:{fit:'cover'}},
  {id:'tuck-zeitgeist-homeward',template:'zeitgeist',fullArt:true,status:'draft',name:'Tuck',type:'Slumber',aura:'',serial:'ZG  ·  032',title:'Homeward',
   ability:'Homeward',text:'His ears become a canopy of stars, and he carries home all who sleep beneath it.',
   ability2:'Trigger',text2:'Thousands sleep under strange skies.',

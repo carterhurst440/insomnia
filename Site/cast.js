@@ -229,7 +229,7 @@ const cast = [
     "power": "Make Believe • As long as he believes it, the air carries him like water.",
     "cards": [
       {
-        "file":"skip-basic","type":"Basic"},{"file":"skip-first-thought","type":"First Thought"},{"file":"skip-profile","type":"Archive · Profile"},{"file":"skip-zeitgeist","type":"Archive · Zeitgeist"
+        "file":"skip-basic","type":"Basic"},{"file":"skip-genesis","type":"Genesis"},{"file":"skip-profile","type":"Archive · Profile"},{"file":"skip-zeitgeist","type":"Archive · Zeitgeist"
       }
     ]
   },
@@ -388,7 +388,7 @@ const cast = [
 cast.push(
  {id:'caldera',number:27,name:'Caldera',title:'The Sleeping Mountain',nature:'N',dream:'A living mountain',fuel:'Awe and fear',bio:'An ancient gardener walks through Somnia carrying a small forest on his back. He measures time by which tree is flowering.',power:'Magmatic regeneration • Caldera lays down new earth where a landscape has been lost.',cards:[]},
  {id:'fable',number:28,name:'Fable',title:'The Impossible Ideal',nature:'F',dream:'The unicorn',fuel:'Belief',bio:'Fable once expected to fade when the children who imagined her grew up. Then those children began telling stories of their own.',power:'Proposed · Dawn Passage • Light from her horn reveals a path through an obstacle for as long as someone believes they can cross.',cards:[]},
- {id:'wake',number:29,name:'Wake',title:'An Open Question',nature:'U',dream:'A world without sleep',fuel:'Unknown',bio:'The first accounts disagree on where Wake appeared. If the earliest sighting was on Earth, a First Thought may have been born on this side of the Rifts.',power:'Unknown. No one has seen Wake close its eyes.',cards:[]}
+ {id:'wake',number:29,name:'Wake',title:'An Open Question',nature:'U',dream:'A world without sleep',fuel:'Unknown',bio:'The first accounts disagree on where Wake appeared. If the earliest sighting was on Earth, a Genesis may have happened on this side of the Rifts.',power:'Unknown. No one has seen Wake close its eyes.',cards:[]}
 )
 
 cast.push({
