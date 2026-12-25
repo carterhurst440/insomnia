@@ -5,13 +5,13 @@
   "gold": "#DEA943",
   "blue": "#1137AE",
   "natures": {
-    "Daydream": "#217ECC",
-    "Lucid": "#008C94",
-    "Hallucination": "#D33880",
-    "Nightmare": "#C32725",
-    "Fantasy": "#6527AD",
-    "Slumber": "#646CC7",
-    "Wonder": "#DE900D",
-    "Dread": "#443C19"
+    "Daydream": "#1A80D2",
+    "Lucid": "#0A8574",
+    "Hallucination": "#DB2F8B",
+    "Nightmare": "#CF2A2A",
+    "Fantasy": "#8238D8",
+    "Slumber": "#3444A6",
+    "Wonder": "#DE8A00",
+    "Dread": "#5B6B12"
   }
 }

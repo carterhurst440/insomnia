@@ -1,8 +1,8 @@
 // Cards tab. Runs at build time through export.cjs.
 const templateSet=[
- ['basic','Basic','Silver border. The character alone on one flat color, set by the dream type.'],
+ ['basic','Basic','One flat color, set by the dream type. No border and no scene, just the character.'],
  ['first-thought','First Thought','White border and white bottom section. The standard version.'],
- ['first-thought-full','First Thought · Full art','No border. The name, date and origin sit in the center in gold, like a title page.'],
+ ['first-thought-full','First Thought · Full art','No border. Gold text, the origin in italics, and the year beside the era badge.'],
  ['zeitgeist','Zeitgeist','Gold border. The art fades into a black bottom section.'],
  ['zeitgeist-full','Zeitgeist · Full art','Heavy gold border with ivory text. The art fills the whole card with no black sections.'],
  ['zeitgeist-novelty','Novelty','For a Somni born in Zeitgeist. Iridescent border with star studs.'],
@@ -24,7 +24,7 @@ const cardsPage=`<div class="intro"><small>Card set</small><h1>Cards</h1><p>Each
 <nav class="chips" aria-label="Cards sections"><a href="#library">Cards</a><a href="#templates">Templates</a><a href="#back">Card backs</a><a href="#logos">Logos</a><a href="#types">Dream types</a><a href="studio.html">Studio ↗</a></nav>
 <noscript><p class="panel">Cards are drawn in the browser. Turn on JavaScript to see them.</p></noscript>
 <section id="library"><h2>Cards</h2>${editionTabs}</section>
-<section id="templates"><h2>Templates</h2><p>Pick a dream type, era, realm or text length. Borders, icon tab and footer hold their position. Longer text only raises the panel, and the art stays put behind it.</p>
+<section id="templates"><h2>Templates</h2><p>Pick a dream type, era, realm or text length. Borders, icon tab and footer hold their position. The name and dream type sit in the same place on every card.</p>
 <div class="chips" role="group" aria-label="Dream type">${Object.keys(palette.natures).map((n,i)=>`<button data-type="${n}" aria-pressed="${!i}" style="--t:${palette.natures[n]}">${n}</button>`).join('')}</div>
 <div class="chips" role="group" aria-label="Era">${eras.map((e,i)=>`<button data-era="${e.name}" aria-pressed="${!i}">${e.name}</button>`).join('')}</div>
 <div class="chips" role="group" aria-label="Realm">${['Somnia','Earth','Both'].map(n=>`<button data-realm="${n}" aria-pressed="${n==='Both'}">${n==='Both'?'Both realms':n}</button>`).join('')}</div>

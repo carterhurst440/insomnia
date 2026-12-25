@@ -7,19 +7,22 @@ const lock=o=>{Object.values(o).forEach(v=>v&&typeof v==='object'&&lock(v));retu
 
 // Dream types: official color plus one white symbol on a 100 x 100 grid.
 const TYPES=lock({
-  Daydream: {color: '#217ECC', d: 'M48 42 Q50 28 62 24 Q86 19 97 7 Q94 27 65 31 Q82 30 94 24 Q89 37 64 40 Q84 39 87 36 Q80 46 64 48 Q72 50 78 49 L69 57 Q55 42 48 42Z M23 79 C2 90 -4 59 21 57 C31 30 72 49 54 65 C45 72 36 60 45 57 C35 54 33 69 46 71 C60 74 70 52 78 63 C69 61 67 71 79 72 C97 75 91 48 73 56 C99 37 111 94 75 84 C60 94 56 75 68 76 C60 71 56 81 54 84 Q35 93 23 79Z'},
-  Lucid: {color: '#008C94', d: 'M50 3 Q56 41 98 50 Q57 59 50 97 Q43 59 2 50 Q44 41 50 3Z M15 50 C32 48 42 30 50 37 C60 31 68 48 85 50 C65 52 58 67 50 63 C40 68 35 53 15 50Z', dot: 8},
-  Hallucination: {color: '#D33880', d: 'M50 50 C40 28 77 15 97 57 C94 1 21 2 43 44 Q46 49 50 50Z', spin: 4},
-  Nightmare: {color: '#C32725', d: 'M4 34 Q23 9 36 17 Q50 24 64 17 Q77 9 96 34 L90 41 Q88 58 77 76 Q81 54 74 32 L67 45 L61 33 Q50 35 39 33 L33 45 L26 32 Q19 54 23 76 Q12 58 10 41Z M37 56 Q32 77 36 91 L24 82 Q26 66 37 56Z M63 56 Q68 77 64 91 L76 82 Q74 66 63 56Z'},
-  Fantasy: {color: '#6527AD', d: 'M1 38 L14 46 C9 57 33 72 24 38 L28 27 L34 37 C29 62 54 48 41 28 Q48 19 50 8 Q52 19 59 28 C46 48 71 62 66 37 L72 27 L76 38 C67 72 91 57 86 46 L99 38 L86 72 Q51 59 14 72Z M14 74 Q50 61 86 74 L84 85 Q51 73 16 85Z', spark: [33, 50, 0.34], sparkOwn: true},
-  Slumber: {color: '#646CC7', d: 'M60 8 A42 42 0 1 0 91 58 A33 33 0 1 1 60 8Z', spark: [43, 10, 0.65]},
-  Wonder: {color: '#DE900D', d: 'M46 33 C52 23 40 20 50 2 C48 17 58 22 54 33Z', spin: 14, ring: 17},
-  Dread: {color: '#443C19', d: 'M23 5 H77 Q83 5 81 14 H77 C75 33 57 41 57 50 C57 59 75 67 77 86 H81 Q83 95 77 95 H23 Q17 95 19 86 H23 C25 67 43 59 43 50 C43 41 25 33 23 14 H19 Q17 5 23 5Z M29 14 C30 33 48 39 48 50 C48 61 30 67 29 86 H71 C70 67 52 61 52 50 C52 39 70 33 71 14Z M35 25 H65 Q50 45 50 47 Q48 43 35 25Z M34 81 Q36 70 50 62 Q64 70 66 81Z'}
+  Daydream: {color: '#1A80D2', d: 'M48 42 Q50 28 62 24 Q86 19 97 7 Q94 27 65 31 Q82 30 94 24 Q89 37 64 40 Q84 39 87 36 Q80 46 64 48 Q72 50 78 49 L69 57 Q55 42 48 42Z M23 79 C2 90 -4 59 21 57 C31 30 72 49 54 65 C45 72 36 60 45 57 C35 54 33 69 46 71 C60 74 70 52 78 63 C69 61 67 71 79 72 C97 75 91 48 73 56 C99 37 111 94 75 84 C60 94 56 75 68 76 C60 71 56 81 54 84 Q35 93 23 79Z'},
+  Lucid: {color: '#0A8574', d: 'M50 3 Q56 41 98 50 Q57 59 50 97 Q43 59 2 50 Q44 41 50 3Z M15 50 C32 48 42 30 50 37 C60 31 68 48 85 50 C65 52 58 67 50 63 C40 68 35 53 15 50Z', dot: 8},
+  Hallucination: {color: '#DB2F8B', d: 'M50 50 C40 28 77 15 97 57 C94 1 21 2 43 44 Q46 49 50 50Z', spin: 4},
+  Nightmare: {color: '#CF2A2A', d: 'M4 34 Q23 9 36 17 Q50 24 64 17 Q77 9 96 34 L90 41 Q88 58 77 76 Q81 54 74 32 L67 45 L61 33 Q50 35 39 33 L33 45 L26 32 Q19 54 23 76 Q12 58 10 41Z M37 56 Q32 77 36 91 L24 82 Q26 66 37 56Z M63 56 Q68 77 64 91 L76 82 Q74 66 63 56Z'},
+  Fantasy: {color: '#8238D8', d: 'M1 38 L14 46 C9 57 33 72 24 38 L28 27 L34 37 C29 62 54 48 41 28 Q48 19 50 8 Q52 19 59 28 C46 48 71 62 66 37 L72 27 L76 38 C67 72 91 57 86 46 L99 38 L86 72 Q51 59 14 72Z M14 74 Q50 61 86 74 L84 85 Q51 73 16 85Z', spark: [33, 50, 0.34], sparkOwn: true},
+  Slumber: {color: '#3444A6', d: 'M60 8 A42 42 0 1 0 91 58 A33 33 0 1 1 60 8Z', spark: [43, 10, 0.65]},
+  Wonder: {color: '#DE8A00', d: 'M46 33 C52 23 40 20 50 2 C48 17 58 22 54 33Z', spin: 14, ring: 17},
+  Dread: {color: '#5B6B12', d: 'M23 5 H77 Q83 5 81 14 H77 C75 33 57 41 57 50 C57 59 75 67 77 86 H81 Q83 95 77 95 H23 Q17 95 19 86 H23 C25 67 43 59 43 50 C43 41 25 33 23 14 H19 Q17 5 23 5Z M29 14 C30 33 48 39 48 50 C48 61 30 67 29 86 H71 C70 67 52 61 52 50 C52 39 70 33 71 14Z M35 25 H65 Q50 45 50 47 Q48 43 35 25Z M34 81 Q36 70 50 62 Q64 70 66 81Z'}
 })
 const SPARK='M50 27 C52 45 53 47 69 50 C53 52 52 55 50 73 C48 55 47 52 31 50 C47 47 48 45 50 27Z'
 
 // One flat color per dream type, behind the character on a Basic card. No gradient, no scene.
-const FLAT=lock({Daydream:'#b7def6',Lucid:'#9fdcd9',Hallucination:'#f7b3cf',Nightmare:'#f6bfa6',Fantasy:'#cfb4ee',Slumber:'#c3c7f2',Wonder:'#fbd98b',Dread:'#d8cb93'})
+const FLAT=lock({Daydream:'#9AD8FF',Lucid:'#8FE6CF',Hallucination:'#FFA6D2',Nightmare:'#FFB199',Fantasy:'#D3B3FF',Slumber:'#A9B4F2',Wonder:'#FFD262',Dread:'#D3DE76'})
+
+// Darker version of each type color, for lettering on the flat color.
+const DEEP=lock({Daydream:'#0E5C99',Lucid:'#05665A',Hallucination:'#A3155F',Nightmare:'#9E1414',Fantasy:'#5C1FA6',Slumber:'#2A3588',Wonder:'#8A4F00',Dread:'#47540C'})
 
 const kinds=['First Thought','Zeitgeist','Basic','Human','Century','Realm']
 const colors=['#754c73','#eeb967','#275689','#b43e29','#99531e','#14655b']
@@ -34,12 +37,24 @@ const FRAME=lock({
  label:{y:1018,size:30},
  rim:{width:24,radius:46,corner:70},
  basic:{art:[24,24,952,932],panel:956,rules:[1094,1211],footer:1296},
- first:{art:[0,0,1000,1400],name:954,date:1026,rules:[1092,1206],footer:1306},
+ first:{art:[0,0,1000,1400]},
+ // Shared by Basic, First Thought and Zeitgeist, so name and type never move.
+ plate:{name:984,size:112,type:1036,title:1086,text:1142,origin:1100,end:1290,footer:1350},
+ character:{center:[505,562],room:[800,620],floor:872},
  zeit:{art:[24,146,952,864],panel:1002,rules:[1094,1211],footer:1296},
  tall:{art:[24,24,952,1352],panel:1002,rules:[1094,1211],footer:1296},
  dark:{art:[0,146,1000,864],panel:1002,rules:[1094,1211],footer:1310}
 })
 
+// Where the character sits inside its transparent picture. Measured once per picture.
+const boxes=new WeakMap()
+function bounds(art){
+ if(boxes.has(art))return boxes.get(art)
+ const s=4,cv=document.createElement('canvas'),w=cv.width=Math.ceil(art.width/s),h=cv.height=Math.ceil(art.height/s),q=cv.getContext('2d');q.drawImage(art,0,0,w,h)
+ const px=q.getImageData(0,0,w,h).data;let a=w,b=h,e=0,f=0
+ for(let y=0;y<h;y++)for(let x=0;x<w;x++)if(px[(y*w+x)*4+3]>30){a=Math.min(a,x);e=Math.max(e,x);b=Math.min(b,y);f=Math.max(f,y)}
+ const box=e<a?[0,0,art.width,art.height]:[a*s,b*s,(e-a+1)*s,(f-b+1)*s];boxes.set(art,box);return box
+}
 function icon(c,name,x,y,scale=.89){
  const t=TYPES[name];if(!t)return
  const spin=t.spin||1
@@ -118,7 +133,7 @@ function draw(cv,i,d,art,frame=false){
  const extra=z?SPECIAL[d.special]:null
  const blend=list=>{const g=c.createLinearGradient(60,0,940,0);list.forEach((k,n)=>g.addColorStop(n/(list.length-1),k));return g}
  const paper=extra?extra.paper:z?'#0b0a0d':white?'#ffffff':basic&&type?TYPES[type].color:'#fff0d7'
- const ink=first?GOLD:white?GOLD_ON_WHITE:z?'#fff0d7':basic?inkOn(paper):'#211d22'
+ const ink=first?GOLD:white?GOLD_ON_WHITE:z?'#fff0d7':flat?'#17131c':basic?inkOn(paper):'#211d22'
  const accent=first?GOLD:white?GOLD_ON_WHITE:extra?blend(extra.accent):basic||tall?ink:colors[i] // full-art Zeitgeist is ivory, so gold lettering means First Thought
  const rim=basic?RIM.silver:z?RIM[extra?d.special:'gold']:white?RIM.white:null
 
@@ -156,11 +171,12 @@ function draw(cv,i,d,art,frame=false){
   return rows
  }
  // Centered text gets lines of similar length, so no word is left alone.
- function lines(h,t,style){
-  let rows=wrap(h,t,size,style)
-  if(first)for(let room=T.width-20;room>420;room-=20){const next=wrap(h,t,size,style,room);if(next.length>rows.length)break;rows=next}
+ function balance(h,t,s,style,room){
+  let rows=wrap(h,t,s,style,room)
+  for(room-=20;room>420;room-=20){const next=wrap(h,t,s,style,room);if(next.length>rows.length)break;rows=next}
   return rows
  }
+ const lines=(h,t,style)=>first?balance(h,t,size,style,T.width):wrap(h,t,size,style)
  let size=T.size,one,two,grow,low,step
  for(;;size--){
   step=size+T.leading
@@ -243,58 +259,7 @@ function draw(cv,i,d,art,frame=false){
  }
  const show=art&&!frame
 
- if(first){
-  if(show){rect(0,0,W,H,'#321532');paint()}
-  // A title page for a birth: art to every edge, then the name, the date and the origin, centered.
-  c.fillStyle=type?TYPES[type].color:'#651137';c.beginPath();c.moveTo(62,0);c.lineTo(174,0);c.lineTo(174,96);c.arc(118,96,56,0,p);c.fill()
-  icon(c,type,118,89);eraTag(118,152);realmTag(118,152)
-  caps(nature,205,78,30,420)
-  if(stake){txt(stake,864,95,61,136,accent,'center');caps('Min Aura',864,135,24,141,ink,'center')}
-  const up=grow,day=F.date-up
-  txt(name,500,F.name-up,112,840,accent,'center')
-  const when=meta.toUpperCase();c.font='bold 33px '+FONT.display
-  const half=Math.min(520,c.measureText(when).width)/2
-  if(when){txt(when,500,day,33,520,accent,'center')
-   for(const s of [-1,1]){star(500+s*(half+34),day-12,12,accent);stroke([500+s*(half+58),day-12,500+s*433,day-12],accent,2.7)}}
-  centered(one,F.rules[0]-grow);centered(two,F.rules[1]-low)
-  stroke([68,F.footer,932,F.footer],accent,2);star(500,F.footer,13,accent)
-  caps('I N S O M N I A',67,1354,24,242,ink);caps('F I R S T   T H O U G H T',500,1354,24,380,accent,'center');caps(serial,932,1354,24,219,ink,'right')
-  edged=false;c.save();c.beginPath();c.roundRect(0,0,W,H,FRAME.rim.corner);c.rect(0,0,W,H);c.clip('evenodd');c.clearRect(0,0,W,H);c.restore()
-  return ok
- }
-
- if(boxed){
-  const [x,y,w,h]=F.art
-  rect(0,0,W,H,paper);c.save();c.beginPath();c.rect(x,y,w,h);c.clip()
-  c.clearRect(0,0,W,H);if(flat)rect(0,0,W,H,flat);else if(show)rect(0,0,W,H,paper);if(show)paint()
-  if(!flat){const sky=c.createLinearGradient(0,24,0,246);sky.addColorStop(0,'#10101ace');sky.addColorStop(.55,'#10101aa0');sky.addColorStop(1,'#10101a00');rect(24,24,952,222,sky)}c.restore()
-  if(grow)rect(0,F.panel-grow,W,grow+1,paper)
- }else{
-  if(show){rect(0,0,W,H,paper);paint()}
-  if(!tall){rect(0,0,W,146,paper);fade(146,96,'ff','00');fade(903-grow,99,'00','ff');rect(0,F.panel-grow,W,398+grow,paper)}
- }
- if(!tall){c.save();c.beginPath();if(!flat)c.rect(0,0,W,145);c.rect(0,1002-grow,W,H);c.clip();c.drawImage(grain(z),0,0);c.restore()}
- if(extra&&!tall)dust()
- c.fillStyle=type?TYPES[type].color:accent;c.beginPath();c.moveTo(60,0);c.lineTo(182,0);c.lineTo(182,108);c.arc(121,108,61,0,p);c.fill()
- if(type)icon(c,type,121,97);else{c.save();c.translate(121,97);c.lineCap='round';c.lineJoin='round'
-  if(i===3){circle(0,-16,13,paper);stroke([-30,26,-25,14,-12,7,0,17,12,7,25,14,30,26,-30,26],paper,5)}
-  if(i===4){for(const s of [-1,1]){stroke([-26,32*s,26,32*s],paper,5);stroke([-21,30*s,-18,16*s,0,0,18,16*s,21,30*s],paper,4)}star(0,20,8,paper)}
-  if(i===5){circle(14,-18,9,paper);stroke([-35,18,-12,-15,10,15,21,0,35,18,-35,18],paper,5);stroke([-19,29,19,29],paper,4)}
-  c.restore()}
- eraTag(121,169);realmTag(121,169)
- const st=i<3&&stake!=='',limit=st?548:660,top=flat?inkOn(flat):white?GOLD:boxed?'#fff5dc':ink,cool=flat?top:basic?'#dfe6ea':white?GOLD:accent
- txt(name,217,boxed?111:106,boxed?80:90,limit,top)
- caps(nature,221,157,31,limit,cool)
- if(st){txt(stake,869,100,62,128,cool,'center');caps('Min Aura',869,142,24,151,top,'center')}
- else{star(906,89,23,cool);star(935,66,8,cool)}
- editionLabel()
- paragraph(one,F.rules[0]-grow);paragraph(two,F.rules[1]-low)
- if(rim){
-  const y=F.footer
-  stroke([68,y,932,y],accent,2);if(!tall)rect(478,y-6,44,12,paper);star(500,y,13,accent)
-  caps('I N S O M N I A',67,1346,24,225,ink);caps(serial,933,1346,24,190,ink,'right')
-  txt(meta,506,1347,31,400,accent,'center',s=>'italic '+s+'px '+FONT.body)
-  edged=false
+ function border(){
   const {width:t,radius,corner}=FRAME.rim,g=c.createLinearGradient(0,0,W,H)
   rim.stops.forEach((k,n)=>g.addColorStop(n/(rim.stops.length-1),k))
   c.save();c.beginPath();c.rect(0,0,W,H);c.roundRect(t,t,W-2*t,H-2*t,radius);c.fillStyle=g;c.fill('evenodd')
@@ -307,11 +272,86 @@ function draw(cv,i,d,art,frame=false){
    for(const y of [12,H-12])for(let n=1;n<6;n++)star(W*n/6,y,n===3?13:8,gem)
   }
   c.beginPath();c.roundRect(0,0,W,H,corner);c.rect(0,0,W,H);c.clip('evenodd');c.clearRect(0,0,W,H);c.restore()
- }else{
-  rect(0,F.footer,W,104,'#201e24')
-  caps('I N S O M N I A',63,1365,24,225,'#fff0d7');caps(serial,937,1365,24,178,'#fff0d7','right')
-  txt(meta,516,1366,29,415,'#fff0d7','center',s=>'italic '+s+'px '+FONT.body)
  }
+
+ if(i<3){ // Basic, First Thought and Zeitgeist share everything except background, border and text color
+  const B=FRAME.plate,strong=type?TYPES[type].color:'#651137',deep=type?DEEP[type]:'#651137'
+  const head=flat?deep:first?GOLD:accent,body=ink,soft=flat?'#17131cb0':ink
+  // Text shrinks a little to fit. Only very long text lifts the plate.
+  const titled=!origin&&meta&&meta.trim()!==move.trim(),start=titled?B.text:B.origin+(origin?0:8); // a title that only repeats the ability name is left out
+  let s=38,rows,need
+  for(;;s--){
+   rows=[[move,effect,origin?'italic':'normal'],[second,more,'normal']].filter(g=>g[0]||g[1]).map(g=>balance(g[0],g[1],s,g[2],T.width-30))
+   need=start+(rows.flat().length-1)*(s+9)+(rows.length-1)*14-B.end
+   if(need<=0||s<=31)break
+  }
+  const lift=Math.min(T.maxGrow,Math.max(0,need))
+  if(flat){
+   rect(0,0,W,H,flat);edged=false
+   if(show){const C=FRAME.character,[sx,sy,sw,sh]=bounds(art),k=Math.min(C.room[0]/sw,C.room[1]/sh)*(d.zoom||1),w=sw*k,h=sh*k
+    c.drawImage(art,sx,sy,sw,sh,C.center[0]-w/2+(.5-(d.x??.5))*800,C.center[1]-h/2+Math.max(0,C.floor-h/2-C.center[1])*.6+(.5-(d.y??.5))*800,w,h)}
+  }else if(boxed){
+   const [x,y,w,h]=F.art;rect(0,0,W,H,paper);c.save();c.beginPath();c.rect(x,y,w,h);c.clip();c.clearRect(0,0,W,H);if(show){rect(0,0,W,H,paper);paint()}c.restore()
+   if(lift)rect(0,F.panel-lift,W,lift+1,paper);edged=false
+  }else{
+   if(show){rect(0,0,W,H,first?'#321532':paper);paint()}
+   if(!first&&!tall){rect(0,0,W,146,paper);fade(146,96,'ff','00');fade(850-lift,120,'00','ff');rect(0,969-lift,W,H,paper)
+    c.save();c.beginPath();c.rect(0,0,W,145);c.rect(0,969-lift,W,H);c.clip();c.drawImage(grain(true),0,0);c.restore();if(extra)dust()}
+  }
+  // corner: type symbol, era, realm, year, Aura
+  c.fillStyle=strong;c.beginPath();c.moveTo(60,0);c.lineTo(182,0);c.lineTo(182,108);c.arc(121,108,61,0,p);c.fill();icon(c,type,121,97)
+  eraTag(121,169);realmTag(121,169)
+  const light=boxed&&!flat?'#fff5dc':head,was=edged;if(boxed&&!flat)edged=true
+  if(first&&meta)txt(meta.toUpperCase(),208,230,30,420,GOLD)
+  if(stake){txt(stake,869,110,66,128,light,'center');caps('Min Aura',869,150,24,151,light,'center')}
+  edged=was
+  // name plate: a strip of cut paper in the type color. The cut varies by name and is always the same for that name.
+  if(name||frame){
+   const y=B.name-lift;c.font='bold '+B.size+'px '+FONT.display
+   const half=Math.max(150,Math.min(840,c.measureText(name).width)/2+38),l=500-half,r=500+half,a=y-94,b=y+30
+   let seed=[...name].reduce((n,k)=>n*31+k.charCodeAt(0)|0,7)>>>0
+   const cut=n=>{seed=(seed*16807+11)%2147483647;return (seed/2147483647-.5)*n}
+   const label=nature.toUpperCase().split('').join('\u200a'),keep=edged;edged=false
+   c.save();c.shadowColor='#0007';c.shadowBlur=flat?6:12;c.shadowOffsetY=3
+   c.fillStyle=nature==='Wonder'?deep:strong;c.beginPath();c.moveTo(l+cut(12),a+cut(9));c.lineTo(r+cut(12),a+cut(9));c.lineTo(r+9+cut(10),a+44);c.lineTo(r-2+cut(8),a+82);c.lineTo(r+cut(14),b+cut(9));c.lineTo(l+cut(14),b+cut(9));c.lineTo(l-9+cut(10),a+82);c.lineTo(l+2+cut(8),a+44);c.closePath();c.fill()
+   c.font='bold 27px '+FONT.display;const g=c.measureText(label).width/2+22,u=B.type-lift
+   c.shadowBlur=5;c.fillStyle='#fff3dc';c.beginPath();c.moveTo(500-g+cut(6),u-29);c.lineTo(500+g+cut(6),u-30);c.lineTo(500+g+cut(6),u+11);c.lineTo(500-g+cut(6),u+12);c.closePath();c.fill();c.restore()
+   txt(name,500,y,B.size,840,GOLD,'center');if(!frame)txt(label,500,u,27,500,deep,'center');edged=keep
+  }
+  if(titled)txt(meta,500,B.title-lift,33,800,flat||boxed?body:head,'center',s=>'italic '+s+'px '+FONT.body)
+  let y=start-lift
+  for(const g of rows){for(const line of g){
+   let x=500-(line.reduce((n,k)=>n+k[1],0)+(line.length-1)*s*.26)/2
+   for(const [word,len,f] of line){c.font=f;c.textAlign='left';c.fillStyle=f.startsWith('bold')?head:body;edge(word,x,y,s);c.fillText(word,x,y);x+=len+s*.26}
+   y+=s+9}y+=14}
+  caps('I N S O M N I A',70,B.footer,22,225,soft);caps((extra?extra.label:kinds[i]).split('').join('\u2009'),500,B.footer,22,380,soft,'center');caps(serial,930,B.footer,22,190,soft,'right')
+  edged=false
+  if(rim&&!flat)border()
+  else{c.save();c.beginPath();c.roundRect(0,0,W,H,FRAME.rim.corner);c.rect(0,0,W,H);c.clip('evenodd');c.clearRect(0,0,W,H);c.restore()}
+  return need<=T.maxGrow
+ }
+
+ // Human, Century and Realm cards
+ if(show){rect(0,0,W,H,paper);paint()}
+ rect(0,0,W,146,paper);fade(146,96,'ff','00');fade(903-grow,99,'00','ff');rect(0,F.panel-grow,W,398+grow,paper)
+ c.save();c.beginPath();c.rect(0,0,W,145);c.rect(0,1002-grow,W,H);c.clip();c.drawImage(grain(false),0,0);c.restore()
+ c.fillStyle=type?TYPES[type].color:accent;c.beginPath();c.moveTo(60,0);c.lineTo(182,0);c.lineTo(182,108);c.arc(121,108,61,0,p);c.fill()
+ if(type)icon(c,type,121,97);else{c.save();c.translate(121,97);c.lineCap='round';c.lineJoin='round'
+  if(i===3){circle(0,-16,13,paper);stroke([-30,26,-25,14,-12,7,0,17,12,7,25,14,30,26,-30,26],paper,5)}
+  if(i===4){for(const s of [-1,1]){stroke([-26,32*s,26,32*s],paper,5);stroke([-21,30*s,-18,16*s,0,0,18,16*s,21,30*s],paper,4)}star(0,20,8,paper)}
+  if(i===5){circle(14,-18,9,paper);stroke([-35,18,-12,-15,10,15,21,0,35,18,-35,18],paper,5);stroke([-19,29,19,29],paper,4)}
+  c.restore()}
+ eraTag(121,169);realmTag(121,169)
+ const st=i<3&&stake!=='',limit=st?548:660,top=white?GOLD:boxed?'#fff5dc':ink,cool=basic?'#dfe6ea':white?GOLD:accent
+ txt(name,217,boxed?111:106,boxed?80:90,limit,top)
+ caps(nature,221,157,31,limit,cool)
+ if(st){txt(stake,869,100,62,128,cool,'center');caps('Min Aura',869,142,24,151,top,'center')}
+ else{star(906,89,23,cool);star(935,66,8,cool)}
+ editionLabel()
+ paragraph(one,F.rules[0]-grow);paragraph(two,F.rules[1]-low)
+  rect(0,F.footer,W,104,'#201e24')
+ caps('I N S O M N I A',63,1365,24,225,'#fff0d7');caps(serial,937,1365,24,178,'#fff0d7','right')
+ txt(meta,516,1366,29,415,'#fff0d7','center',s=>'italic '+s+'px '+FONT.body)
  return ok
 }
 

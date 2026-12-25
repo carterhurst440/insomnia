@@ -77,15 +77,17 @@ Then open `Site/index.html`. Use a local server to see the Cards tab, since brow
 Cards are never redrawn as whole images. Each one is three layers: the art, a locked template on top, and the words.
 
 - `Site/card-engine.js` draws every frame, for both the Cards tab and the Studio. Its `FRAME` values (borders, text positions, footer) and `TYPES` values (icons and colors) are locked. Change them only to change the design of every card.
+- The name plate, type tab, era badge, realm badge and Aura are identical on every Basic, First Thought and Zeitgeist. They are drawn once, by the same code, from `FRAME.plate`.
 - Each edition has its own border and bottom section:
 
 | Card | Border | Bottom section |
 | --- | --- | --- |
 | First Thought | White | White |
-| First Thought, full art (`fullArt: true`) | None. Art to every edge | None. No tint. Centered gold lettering: name, date, origin in italics, then the ability |
-| Basic | Silver | Color of the dream type |
+| First Thought, full art (`fullArt: true`) | None. Art to every edge | None. No tint. The year sits beside the era badge. The origin leads in italics, then the ability. All gold |
+| Basic (`character: true`) | None | None. The whole card is one flat color for the dream type |
+| Basic, alternate art (`alternate: true`) | Silver | Color of the dream type |
 | Zeitgeist | Gold | Black, with the art fading into it |
-| Zeitgeist, full art (`fullArt: true`) | Gold | None. The art runs behind left-aligned ivory text |
+| Zeitgeist, full art (`fullArt: true`) | Gold | None. The art runs behind ivory text |
 | Novelty (`special: 'novelty'`) | Iridescent, with star studs | Zeitgeist layout with pastel lettering and star dust |
 | Mythic (`special: 'mythic'`) | Midnight blue and gold, with star studs | Zeitgeist layout on a night sky |
 
@@ -95,7 +97,7 @@ Below it, a realm badge shows where the Somni can exist: Somnia (moon), Earth (g
 
 - `Site/cards.js` lists the cards as data: template, name, dream type, Aura, text and art file.
 - `Site/fonts/` holds the card fonts, so a card looks the same on every device.
-- Longer text raises the text panel by up to 196 px. The header, border, footer and art do not move. Past that, the text shrinks slightly, then the Cards tab shows a warning.
+- Longer text shrinks slightly first, so the name plate stays put. Only very long text lifts the plate, by up to 196 px, and then the Cards tab shows a warning.
 
 **Editions:** the Cards tab groups cards as Basic, Zeitgeist and First Thought. A Basic shows only the character, as a transparent cut-out on the flat color of its type (`character: true`). There is no gradient and no scene. Full art belongs to Zeitgeist and First Thought. Earlier Basics with painted scenes are kept as alternate art (`alternate: true`).
 
