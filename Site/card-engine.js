@@ -361,7 +361,7 @@ function draw(cv,i,d,art,frame=false){
    need=start+(rows.flat().length-1)*(s+9)+(rows.length-1)*14-B.end
    if(need<=0||s<=31)break
   }
-  const lift=Math.min(T.maxGrow,Math.max(0,need))
+  const lift=Math.min(T.maxGrow,Math.max(d.bigYear?-70:0,need)) // a giant-year card sets its text lower, clear of the character's feet
   if(flat){
    rect(0,0,W,H,flat);edged=false;c.save();c.fillStyle=c.strokeStyle=shade(flat,deep);PATTERN[type](c);c.restore()
    if(show){const C=FRAME.character,[sx,sy,sw,sh]=bounds(art),k=Math.min(C.room[0]/sw,C.room[1]/sh)*(d.zoom||1),w=sw*k,h=sh*k
@@ -403,7 +403,7 @@ function draw(cv,i,d,art,frame=false){
   c.save();if(name||frame){c.shadowColor='#0008';c.shadowBlur=12}c.fillStyle=strong;c.beginPath();c.moveTo(60,0);c.lineTo(182,0);c.lineTo(182,108);c.arc(121,108,61,0,p);c.fill();c.restore()
   icon(c,type,121,97);eraTag(121,169);realmTag(121,169)
   if(titled)txt(meta,500,B.title-lift,33,800,flat||boxed?body:head,'center',s=>'italic '+s+'px '+FONT.body)
-  if(first&&meta&&!d.bigYear)yearLine(start-lift-B.year)
+  if(first&&meta)yearLine(start-lift-B.year)
   let y=start-lift
   for(const g of rows){for(const line of g){
    let x=500-(line.reduce((n,k)=>n+k[1],0)+(line.length-1)*s*.26)/2
