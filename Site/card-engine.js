@@ -103,25 +103,29 @@ function grain(dark){
  for(let j=0,seed=191;j<17500;j++){seed=seed*16807%2147483647;const x=W*seed/2147483647;seed=seed*16807%2147483647;c.fillRect(x,H*seed/2147483647,1+j%3,1.4)}
  return grains[dark]=g
 }
-// First Thought border: aged paper, torn along the inside. The same on every card, so it is drawn once and reused.
-const PAPER='#ead9b4'
-let paperSheet
-function tornPaper(){
- if(paperSheet)return paperSheet
- const g=document.createElement('canvas'),W=g.width=FRAME.width,H=g.height=FRAME.height,c=g.getContext('2d'),w=41,e=[]
- let seed=91,aim=0,left=0,now=0;const R=()=>(seed=seed*16807%2147483647)/2147483647
- const J=()=>{if(left--<=0){aim=(R()-.5)*15;left=2+Math.floor(R()*7)}now=now*.62+aim*.38;return w+now+(R()-.5)*3}
- for(let x=w;x<W-w;x+=6)e.push([x,J()]);for(let y=w;y<H-w;y+=6)e.push([W-J(),y]);for(let x=W-w;x>w;x-=6)e.push([x,H-J()]);for(let y=H-w;y>w;y-=6)e.push([J(),y])
- c.beginPath();c.rect(-5,-5,W+10,H+10);e.forEach((q,n)=>n?c.lineTo(...q):c.moveTo(...q));c.closePath()
- c.shadowColor='#0009';c.shadowBlur=12;c.fillStyle=PAPER;c.fill('evenodd');c.shadowColor='transparent';c.clip('evenodd')
- for(let n=0;n<2600;n++){c.fillStyle='#7a5a2c'+(n%3?'16':'2c');c.fillRect(R()*W,R()*H,1+R()*5,1.5)}
- return paperSheet=g
+// Textured silver holo for the First Thought border: brushed silver, a soft rainbow, then fine etched lines and glints.
+// The same on every card, so it is drawn once and reused.
+let holoSheet
+function holoSilver(){
+ if(holoSheet)return holoSheet
+ const g=document.createElement('canvas'),W=g.width=FRAME.width,H=g.height=FRAME.height,c=g.getContext('2d')
+ let f=c.createLinearGradient(0,0,W,H);for(let n=0;n<=12;n++)f.addColorStop(n/12,n%2?'#8d98a2':'#f7f9fa');c.fillStyle=f;c.fillRect(0,0,W,H)
+ const hue=['#ff9ec4','#ffd79a','#fbf6a0','#a4f0c0','#9adcff','#b7b0ff','#f0a8f2']
+ f=c.createLinearGradient(0,H*.1,W,H*.9);for(let n=0;n<=28;n++)f.addColorStop(n/28,hue[n%7]);c.globalCompositeOperation='multiply';c.globalAlpha=.25;c.fillStyle=f;c.fillRect(0,0,W,H)
+ c.globalCompositeOperation='source-over'
+ for(let r=8,n=0;r<1560;r+=4.5,n++){ // etched swirl, a light groove beside a dark one
+  c.beginPath();for(let k=0;k<=220;k++){const q=2*Math.PI*k/220,d=r+Math.sin(q*7+r/46)*9+Math.sin(q*3-r/90)*16;c.lineTo(180+d*Math.cos(q),240+d*Math.sin(q))}
+  c.globalAlpha=n%2?.5:.3;c.strokeStyle=n%2?'#ffffff':'#4a5563';c.lineWidth=1.7;c.stroke()}
+ let seed=313;const R=()=>(seed=seed*16807%2147483647)/2147483647
+ c.fillStyle='#fff';for(let n=0;n<1500;n++){c.globalAlpha=.45+.5*R();const x=W*R(),y=H*R(),q=1.2+2.6*R()*R();c.beginPath();c.moveTo(x,y-q*2);c.lineTo(x+q*.6,y);c.lineTo(x,y+q*2);c.lineTo(x-q*.6,y);c.fill()}
+ return holoSheet=g
 }
 const EDGE='#0d0a10'
 const GOLD='#ffd676',GOLD_ON_WHITE='#80590f' // First Thought lettering is all gold. The deeper gold is for the white section
 
-// Borders name the edition: clean white Basic, gold Zeitgeist, torn old paper First Thought (tornPaper).
+// Borders name the edition: white Basic, textured silver holo First Thought (holoSilver), gold Zeitgeist.
 const RIM=lock({
+ silver:{stops:['#eef2f5','#8f9aa3','#dfe5e9','#7d8892','#c3ccd3'],line:'#4d5760'},
  gold:{stops:['#f9e4a6','#c8923a','#f6da90','#b57c28','#eec76f'],line:'#7c5316'},
  white:{stops:['#ffffff','#ffffff'],line:'#cfc9bd'},
  novelty:{stops:['#ffb3d9','#ffd9a0','#c6f5c4','#9fe3ff','#c9b3ff','#ffb3e6','#ffe3a8','#a8f0dc'],line:'#5b4a7d'},
@@ -177,7 +181,7 @@ function draw(cv,i,d,art,frame=false){
  const paper=extra?extra.paper:z?'#0b0a0d':white?'#ffffff':basic&&type?TYPES[type].color:'#fff0d7'
  const ink=first?GOLD:white?GOLD_ON_WHITE:z?'#fff0d7':flat?'#17131c':basic?inkOn(paper):'#211d22'
  const accent=first?GOLD:white?GOLD_ON_WHITE:extra?blend(extra.accent):basic||tall?ink:colors[i] // full-art Zeitgeist is ivory, so gold lettering means First Thought
- const rim=basic?RIM.white:z?RIM[extra?d.special:'gold']:null // no rim: First Thought has torn paper
+ const rim=basic?RIM.white:z?RIM[extra?d.special:'gold']:RIM.silver
 
  function rect(x,y,w,h,f){c.fillStyle=f;c.fillRect(x,y,w,h)}
  // Long words get a smaller size instead of being squeezed.
@@ -314,6 +318,7 @@ function draw(cv,i,d,art,frame=false){
   const {width:t,radius,corner}=FRAME.rim,g=c.createLinearGradient(0,0,W,H),h=tagHalf()
   rim.stops.forEach((k,n)=>g.addColorStop(n/(rim.stops.length-1),k))
   c.save();c.beginPath();c.rect(0,0,W,H);inside(t,radius,h);c.fillStyle=g;c.fill('evenodd')
+  if(i===0){c.save();c.clip('evenodd');c.drawImage(holoSilver(),0,0);c.restore()}
   c.strokeStyle=rim.line;c.lineWidth=3;c.beginPath();inside(t,radius,h);c.stroke()
   c.lineWidth=4;c.beginPath();c.roundRect(1,1,W-2,H-2,corner);c.stroke()
   if(extra){ // jeweled border: a second inner line and star studs, inside the same border width
@@ -325,12 +330,11 @@ function draw(cv,i,d,art,frame=false){
   c.beginPath();c.roundRect(0,0,W,H,corner);c.rect(0,0,W,H);c.clip('evenodd');c.clearRect(0,0,W,H);c.restore()
  }
 
- // Edition tag lettering. First Thought also gets its torn paper tag here; the others are part of the border.
+ // Edition tag lettering. The tag itself is part of the border.
  function editionTag(){
   const deep=type?DEEP[type]:'#3b3340'
-  if(!rim){const h=tagHalf();let seed=47;c.beginPath();c.moveTo(500-h-26,H-22);for(let x=-h;x<=h;x+=8){seed=seed*16807%2147483647;c.lineTo(500+x,1311+6*seed/2147483647)}c.lineTo(500+h+26,H-22);c.fillStyle=PAPER;c.fill()}
   c.save();c.font='bold 36px '+FONT.display;c.letterSpacing='7px';c.textAlign='center'
-  c.fillStyle=basic?deep:extra&&d.special==='mythic'?GOLD:rim?'#2a1705':'#4a2410';c.fillText(tagLabel(),503.5,1362);c.restore()
+  c.fillStyle=basic?deep:extra&&d.special==='mythic'?GOLD:z?'#2a1705':'#1b2026';if(i===0){c.shadowColor='#fff';c.shadowBlur=9;c.fillText(tagLabel(),503.5,1362)}c.fillText(tagLabel(),503.5,1362);c.restore()
  }
 
  if(i<3){ // Basic, First Thought and Zeitgeist share everything except background, border and text color
@@ -386,9 +390,8 @@ function draw(cv,i,d,art,frame=false){
    y+=s+9}y+=14}
   caps('I N S O M N I A',70,B.footer,22,225,soft);caps(serial,930,B.footer,22,190,soft,'right')
   edged=false
-  if(rim)border();else c.drawImage(tornPaper(),0,0)
+  border()
   editionTag()
-  if(!rim){c.save();c.beginPath();c.roundRect(0,0,W,H,FRAME.rim.corner);c.rect(0,0,W,H);c.clip('evenodd');c.clearRect(0,0,W,H);c.restore()}
   return need<=T.maxGrow
  }
 
