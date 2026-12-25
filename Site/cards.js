@@ -70,7 +70,7 @@ const cardSet=[
   ability:'Let Go',text:'Plummet hooks a string to a rival, lifts them gently, then opens his fingers.',
   ability2:'Loose String',text2:'One marionette is always falling. It is never the one you were watching.',
   character:true,art:'cards/plummet-basic-character.webp',crop:{fit:'cover'}},
- {id:'plummet-genesis',template:'genesis',fullArt:true,status:'draft',name:'Plummet',type:'Dread',aura:'',serial:'GN  ·  031',title:'2,000 BCE',
+ {id:'plummet-genesis',template:'genesis',fullArt:true,status:'draft',name:'Plummet',type:'Dread',aura:'',serial:'GN  ·  031',title:'Circa 300,000 BCE',
   ability:'Let Go',text:'Plummet hooks a string to a rival, lifts them gently, then opens his fingers.',
   ability2:'Origin',text2:'Someone fell in a dream, and wondered who had been holding them.',
   art:'cards/plummet-genesis.webp',crop:{fit:'cover'}},
