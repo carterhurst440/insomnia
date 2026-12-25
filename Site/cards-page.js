@@ -2,7 +2,7 @@
 const templateSet=[
  ['basic','Basic','One flat color and one pattern, set by the dream type. Clean white border and no scene, just the character.'],
  ['genesis','Genesis','Textured silver holo border and white bottom section. The standard version.'],
- ['genesis-full','Genesis · Full art','Textured silver holo border. Gold text, the origin in italics, and the year beside the era badge.'],
+ ['genesis-full','Genesis · Full art','Textured silver holo border. The year is the headline in large gold numbers, then the origin in italics.'],
  ['zeitgeist','Zeitgeist','Gold border. The art fades into a black bottom section.'],
  ['zeitgeist-full','Zeitgeist · Full art','Heavy gold border with ivory text. The art fills the whole card with no black sections.'],
  ['zeitgeist-novelty','Novelty','For a Somni born in Zeitgeist. Iridescent border with star studs.'],

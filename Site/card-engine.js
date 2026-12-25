@@ -39,7 +39,7 @@ const FRAME=lock({
  basic:{art:[24,24,952,932],panel:956,rules:[1094,1211],footer:1296},
  first:{art:[0,0,1000,1400]},
  // Shared by Basic, Genesis and Zeitgeist, so name and type never move.
- plate:{left:212,name:118,size:76,room:540,type:170,year:232,title:1068,text:1124,origin:1096,end:1290,footer:1343},
+ plate:{left:212,name:118,size:76,room:540,type:170,year:58,title:1068,text:1124,origin:1096,end:1290,footer:1343},
  character:{center:[505,610],room:[850,740],floor:1000},
  zeit:{art:[24,146,952,864],panel:1002,rules:[1094,1211],footer:1296},
  tall:{art:[24,24,952,1352],panel:1002,rules:[1094,1211],footer:1296},
@@ -337,6 +337,19 @@ function draw(cv,i,d,art,frame=false){
   c.fillStyle=basic?deep:extra&&d.special==='mythic'?GOLD:z?'#2a1705':'#1b2026';if(i===0){c.shadowColor='#fff';c.shadowBlur=9;c.fillText(tagLabel(),503.5,1362)}c.fillText(tagLabel(),503.5,1362);c.restore()
  }
 
+ // Genesis headline: the year in large gold numbers above the origin, with a fine line on each side. y is the baseline.
+ function yearLine(y){
+  const [,pre,num,suf]=/^(\D*)([\d,]+)\s*(.*)$/.exec(meta)||[0,'',meta,''],big=/\d/.test(num)?92:74,small=37,gap=13
+  const parts=[[pre.trim(),small],[num,big],[suf,small]].filter(q=>q[0]).map(([w,z])=>[w.toUpperCase(),z]),face=z=>'bold '+z+'px '+FONT.display
+  let k=1,wide
+  for(;;k-=.02){wide=gap*k*(parts.length-1);for(const [w,z] of parts){c.font=face(z*k);wide+=c.measureText(w).width}if(wide<=740||k<.4)break}
+  const run=f=>{let x=500-wide/2;c.textAlign='left';for(const [w,z] of parts){c.font=face(z*k);f(w,x);x+=c.measureText(w).width+gap*k}}
+  c.save();c.lineJoin='round';c.strokeStyle=EDGE;c.lineWidth=8;c.shadowColor=EDGE;c.shadowBlur=14;c.shadowOffsetY=3;run((w,x)=>c.strokeText(w,x,y));c.restore()
+  c.fillStyle=GOLD;run((w,x)=>c.fillText(w,x,y))
+  const m=y-30,e=wide/2+30
+  for(const q of [-1,1]){stroke([500+q*e,m,500+q*430,m],GOLD,3);star(500+q*e,m,11,GOLD)}
+ }
+
  if(i<3){ // Basic, Genesis and Zeitgeist share everything except background, border and text color
   const B=FRAME.plate,strong=type?TYPES[type].color:'#651137',deep=type?DEEP[type]:'#651137'
   const head=flat?deep:first?GOLD:accent,body=ink,soft=flat?'#17131cb0':ink
@@ -361,9 +374,8 @@ function draw(cv,i,d,art,frame=false){
    if(!first&&!tall){rect(0,0,W,146,paper);fade(146,96,'ff','00');fade(850-lift,120,'00','ff');rect(0,969-lift,W,H,paper)
     c.save();c.beginPath();c.rect(0,0,W,145);c.rect(0,969-lift,W,H);c.clip();c.drawImage(grain(true),0,0);c.restore();if(extra)dust()}
   }
-  // year and Aura
+  // Aura
   const light=boxed&&!flat?'#fff5dc':head,was=edged;if(boxed&&!flat)edged=true
-  if(first&&meta)txt(meta.toUpperCase(),B.left-2,B.year,30,420,GOLD)
   if(stake){txt(stake,869,110,66,128,light,'center');caps('Min Aura',869,150,24,151,light,'center')}
   edged=was
   // name plate: a bar in the type color that comes out from behind the type tab and fades into the art after the name
@@ -383,6 +395,7 @@ function draw(cv,i,d,art,frame=false){
   c.save();if(name||frame){c.shadowColor='#0008';c.shadowBlur=12}c.fillStyle=strong;c.beginPath();c.moveTo(60,0);c.lineTo(182,0);c.lineTo(182,108);c.arc(121,108,61,0,p);c.fill();c.restore()
   icon(c,type,121,97);eraTag(121,169);realmTag(121,169)
   if(titled)txt(meta,500,B.title-lift,33,800,flat||boxed?body:head,'center',s=>'italic '+s+'px '+FONT.body)
+  if(first&&meta)yearLine(start-lift-B.year)
   let y=start-lift
   for(const g of rows){for(const line of g){
    let x=500-(line.reduce((n,k)=>n+k[1],0)+(line.length-1)*s*.26)/2
