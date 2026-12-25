@@ -8,6 +8,7 @@ const histories = {
   gullet:[['Zeitgeist','Hellmouth','The midday sun goes dark, and a whole people imagines the ground opening beneath them. Gullet lies flat, and the mouth in his belly becomes a pit in the earth, wide enough to swallow every shadow standing over it.','Design']],
   tuck:[['Zeitgeist','Homeward','During a great migration, thousands of people sleep beneath unfamiliar skies, trusting others to guide them home. Tuck’s body becomes a living sanctuary. His ears form a celestial canopy beneath which entire groups can sleep undisturbed while he carries them to safety.','Design']],
   lurch:[['Zeitgeist','Bottomless','Everyone looks down at once. Lurch’s coat opens into a pit with no floor, wide enough to hang houses and trees inside. Far below, two points of gold look up.','Design']],
+  aster:[['Zeitgeist','The Open Sky','A whole fleet loses its way at once, and everyone looks up. Aster stands to its full height. The crescent curls into horns with the star hanging between them, and the sail on its back falls open into a cloak.','Design']],
   mirage:[['Zeitgeist','Unanimous','The crowd finally agrees on which head is real. Every reflection steps out of the glass to argue.','Card']],
   banner:[['Zeitgeist','The People’s King','The crowd names him king. A crown of light rests above his brow until the last voice falls silent.','Card']],
   dimple:[['Zeitgeist','Stillwater','Everyone longs for rest at once. A waterfall hangs motionless until the final sleeper wakes.','Card']],

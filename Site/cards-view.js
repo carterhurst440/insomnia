@@ -19,7 +19,7 @@
  async function job(btn){
   if(btn.dataset.card){
    const o=cardSet.find(x=>x.id===btn.dataset.card),{fit,...crop}=o.crop||{}
-   return [E.index(o.template),{v:E.values(o),mode:fit,framed:!o.fullArt,flat:o.character,era:btn.dataset.tag,realm:btn.dataset.place,special:o.special,bigYear:o.bigYear,...crop},await E.picture(o.art),'Insomnia-'+o.id]}
+   return [E.index(o.template),{v:E.values(o),mode:fit,framed:!o.fullArt,flat:o.character,era:btn.dataset.tag,realm:btn.dataset.place,special:o.special,low:o.low,ink:o.ink,...crop},await E.picture(o.art),'Insomnia-'+o.id]}
   const [,id,variant]=btn.dataset.template.match(/^(.*?)(?:-(full|novelty|mythic))?$/),framed=variant!=='full',[second,title,serial]=labels[id],[text,text2]=words[choice.length]
   return [E.index(id),{v:['Name',choice.type,title,'Ability',text,text2,text2?second:'','10',serial],mode:'cover',framed,flat:id==='basic',era:choice.era,realm:choice.realm,special:variant},id==='basic'?figure||=sampleFigure():blank||=sampleArt(),'Insomnia-template-'+btn.dataset.template]}
  let queue=E.fonts()

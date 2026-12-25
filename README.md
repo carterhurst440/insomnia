@@ -106,6 +106,8 @@ Below it, a realm badge shows where the Somni can exist: Somnia (moon), Earth (g
 
 **To add a card:** save the art, without text or borders, in `Site/cards/`, then add a record to `cards.js`. Use `status: 'draft'` until it is approved. The build stops if a dream type, template or art file is wrong.
 
+Full art can use `low: true` (short text sits lower, clear of the feet) and `ink: true` (dark lettering over pale art).
+
 Art sizes: Genesis 1000 × 1400 or larger. Basic 1000 × 1000 or larger, quiet at the top. Zeitgeist a square transparent PNG or art on black.
 
 ## Deployment

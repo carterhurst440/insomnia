@@ -186,7 +186,7 @@ function draw(cv,i,d,art,frame=false){
  function rect(x,y,w,h,f){c.fillStyle=f;c.fillRect(x,y,w,h)}
  // Long words get a smaller size instead of being squeezed.
  // Full art has no tint. Each letter carries its own dark edge instead, so the art keeps its color.
- let edged=first||tall // lettering sits straight on the art
+ let edged=(first||tall)&&!d.ink // lettering sits straight on the art
  function edge(t,x,y,s){
   if(!edged)return
   c.save();c.lineJoin='round';c.strokeStyle=EDGE;c.lineWidth=Math.max(5,s*.085);c.shadowColor=EDGE;c.shadowBlur=10;c.shadowOffsetX=0;c.shadowOffsetY=2
@@ -352,7 +352,7 @@ function draw(cv,i,d,art,frame=false){
 
  if(i<3){ // Basic, Genesis and Zeitgeist share everything except background, border and text color
   const B=FRAME.plate,strong=type?TYPES[type].color:'#651137',deep=type?DEEP[type]:'#651137'
-  const head=flat?deep:first?GOLD:accent,body=ink,soft=flat?'#17131cb0':ink
+  const head=flat||d.ink?deep:first?GOLD:accent,body=d.ink?'#17131c':ink,soft=flat||d.ink?'#17131cb0':ink // ink: dark lettering for full art with a pale lower third
   // Text shrinks a little to fit. Only very long text rises above its usual line.
   const titled=!origin&&meta&&meta.trim()!==move.trim(),start=titled?B.text:B.origin+(origin?0:8); // a title that only repeats the ability name is left out
   let s=38,rows,need
@@ -361,7 +361,7 @@ function draw(cv,i,d,art,frame=false){
    need=start+(rows.flat().length-1)*(s+9)+(rows.length-1)*14-B.end
    if(need<=0||s<=31)break
   }
-  const lift=Math.min(T.maxGrow,Math.max(d.bigYear?-70:0,need)) // a giant-year card sets its text lower, clear of the character's feet
+  const lift=Math.min(T.maxGrow,Math.max(d.low?-70:0,need)) // low: short text sits lower, clear of the character's feet
   if(flat){
    rect(0,0,W,H,flat);edged=false;c.save();c.fillStyle=c.strokeStyle=shade(flat,deep);PATTERN[type](c);c.restore()
    if(show){const C=FRAME.character,[sx,sy,sw,sh]=bounds(art),k=Math.min(C.room[0]/sw,C.room[1]/sh)*(d.zoom||1),w=sw*k,h=sh*k

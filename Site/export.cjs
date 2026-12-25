@@ -52,6 +52,7 @@ for(const o of cardSet){
  if(o.template==='basic'&&!o.character===!o.alternate)fail(at+': a Basic is either character:true (flat color) or alternate:true (painted scene)')
  if(o.template!=='basic'&&(o.character||o.alternate))fail(at+': character and alternate are for Basic cards only')
  if(o.special&&(o.template!=='zeitgeist'||!engine.SPECIAL[o.special]))fail(at+': special must be novelty or mythic on a zeitgeist card')
+ if((o.low||o.ink)&&!o.fullArt)fail(at+': low and ink are for full art only')
  if(o.bigYear&&!(o.fullArt&&o.template==='genesis'))fail(at+': bigYear is for full-art Genesis cards only')
  if(!['locked','draft'].includes(o.status))fail(at+' needs status locked or draft')
  if(!engine.TYPES[o.type])fail(at+' needs exactly one dream type')
