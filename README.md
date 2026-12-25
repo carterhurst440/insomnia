@@ -77,7 +77,7 @@ Then open `Site/index.html`. Use a local server to see the Cards tab, since brow
 Cards are never redrawn as whole images. Each one is three layers: the art, a locked template on top, and the words.
 
 - `Site/card-engine.js` draws every frame, for both the Cards tab and the Studio. Its `FRAME` values (borders, text positions, footer) and `TYPES` values (icons and colors) are locked. Change them only to change the design of every card.
-- The name plate, type tab, era badge, realm badge and Aura are identical on every Basic, First Thought and Zeitgeist. They are drawn once, by the same code, from `FRAME.plate`.
+- The name sits at the top left beside the type symbol, so it can be read in a fanned hand. The name plate, type tab, era badge, realm badge and Aura are identical on every Basic, First Thought and Zeitgeist. They are drawn once, by the same code, from `FRAME.plate`.
 - Each edition has its own border and bottom section:
 
 | Card | Border | Bottom section |
@@ -97,7 +97,7 @@ Below it, a realm badge shows where the Somni can exist: Somnia (moon), Earth (g
 
 - `Site/cards.js` lists the cards as data: template, name, dream type, Aura, text and art file.
 - `Site/fonts/` holds the card fonts, so a card looks the same on every device.
-- Longer text shrinks slightly first, so the name plate stays put. Only very long text lifts the plate, by up to 196 px, and then the Cards tab shows a warning.
+- Longer text shrinks slightly first. Very long text then starts higher, by up to 196 px, and past that the Cards tab shows a warning. The name never moves.
 
 **Editions:** the Cards tab groups cards as Basic, Zeitgeist and First Thought. A Basic shows only the character, as a transparent cut-out on the flat color of its type (`character: true`). There is no gradient and no scene. Full art belongs to Zeitgeist and First Thought. Earlier Basics with painted scenes are kept as alternate art (`alternate: true`).
 

@@ -39,8 +39,8 @@ const FRAME=lock({
  basic:{art:[24,24,952,932],panel:956,rules:[1094,1211],footer:1296},
  first:{art:[0,0,1000,1400]},
  // Shared by Basic, First Thought and Zeitgeist, so name and type never move.
- plate:{name:984,size:112,type:1036,title:1086,text:1142,origin:1100,end:1290,footer:1350},
- character:{center:[505,562],room:[800,620],floor:872},
+ plate:{left:212,name:118,size:76,room:540,type:170,year:232,title:1068,text:1124,origin:1096,end:1290,footer:1350},
+ character:{center:[505,610],room:[850,740],floor:1000},
  zeit:{art:[24,146,952,864],panel:1002,rules:[1094,1211],footer:1296},
  tall:{art:[24,24,952,1352],panel:1002,rules:[1094,1211],footer:1296},
  dark:{art:[0,146,1000,864],panel:1002,rules:[1094,1211],footer:1310}
@@ -277,7 +277,7 @@ function draw(cv,i,d,art,frame=false){
  if(i<3){ // Basic, First Thought and Zeitgeist share everything except background, border and text color
   const B=FRAME.plate,strong=type?TYPES[type].color:'#651137',deep=type?DEEP[type]:'#651137'
   const head=flat?deep:first?GOLD:accent,body=ink,soft=flat?'#17131cb0':ink
-  // Text shrinks a little to fit. Only very long text lifts the plate.
+  // Text shrinks a little to fit. Only very long text rises above its usual line.
   const titled=!origin&&meta&&meta.trim()!==move.trim(),start=titled?B.text:B.origin+(origin?0:8); // a title that only repeats the ability name is left out
   let s=38,rows,need
   for(;;s--){
@@ -302,21 +302,21 @@ function draw(cv,i,d,art,frame=false){
   c.fillStyle=strong;c.beginPath();c.moveTo(60,0);c.lineTo(182,0);c.lineTo(182,108);c.arc(121,108,61,0,p);c.fill();icon(c,type,121,97)
   eraTag(121,169);realmTag(121,169)
   const light=boxed&&!flat?'#fff5dc':head,was=edged;if(boxed&&!flat)edged=true
-  if(first&&meta)txt(meta.toUpperCase(),208,230,30,420,GOLD)
+  if(first&&meta)txt(meta.toUpperCase(),B.left-2,B.year,30,420,GOLD)
   if(stake){txt(stake,869,110,66,128,light,'center');caps('Min Aura',869,150,24,151,light,'center')}
   edged=was
   // name plate: a strip of cut paper in the type color. The cut varies by name and is always the same for that name.
   if(name||frame){
-   const y=B.name-lift;c.font='bold '+B.size+'px '+FONT.display
-   const half=Math.max(150,Math.min(840,c.measureText(name).width)/2+38),l=500-half,r=500+half,a=y-94,b=y+30
+   const y=B.name;c.font='bold '+B.size+'px '+FONT.display
+   const wide=Math.min(B.room,c.measureText(name).width),l=B.left-8,r=B.left+Math.max(150,wide)+52,a=y-68,b=y+23
    let seed=[...name].reduce((n,k)=>n*31+k.charCodeAt(0)|0,7)>>>0
    const cut=n=>{seed=(seed*16807+11)%2147483647;return (seed/2147483647-.5)*n}
    const label=nature.toUpperCase().split('').join('\u200a'),keep=edged;edged=false
    c.save();c.shadowColor='#0007';c.shadowBlur=flat?6:12;c.shadowOffsetY=3
-   c.fillStyle=nature==='Wonder'?deep:strong;c.beginPath();c.moveTo(l+cut(12),a+cut(9));c.lineTo(r+cut(12),a+cut(9));c.lineTo(r+9+cut(10),a+44);c.lineTo(r-2+cut(8),a+82);c.lineTo(r+cut(14),b+cut(9));c.lineTo(l+cut(14),b+cut(9));c.lineTo(l-9+cut(10),a+82);c.lineTo(l+2+cut(8),a+44);c.closePath();c.fill()
-   c.font='bold 27px '+FONT.display;const g=c.measureText(label).width/2+22,u=B.type-lift
-   c.shadowBlur=5;c.fillStyle='#fff3dc';c.beginPath();c.moveTo(500-g+cut(6),u-29);c.lineTo(500+g+cut(6),u-30);c.lineTo(500+g+cut(6),u+11);c.lineTo(500-g+cut(6),u+12);c.closePath();c.fill();c.restore()
-   txt(name,500,y,B.size,840,GOLD,'center');if(!frame)txt(label,500,u,27,500,deep,'center');edged=keep
+   c.fillStyle=nature==='Wonder'?deep:strong;c.beginPath();c.moveTo(l+cut(8),a+cut(8));c.lineTo(r+cut(12),a+cut(8));c.lineTo(r+8+cut(8),a+31);c.lineTo(r-2+cut(8),a+60);c.lineTo(r+cut(12),b+cut(8));c.lineTo(l+cut(8),b+cut(8));c.lineTo(l-5+cut(6),a+58);c.lineTo(l+3+cut(6),a+30);c.closePath();c.fill()
+   c.font='bold 27px '+FONT.display;const g=c.measureText(label).width,u=B.type,e=B.left+14
+   c.shadowBlur=5;c.fillStyle='#fff3dc';c.beginPath();c.moveTo(e+cut(5),u-29);c.lineTo(e+g+36+cut(6),u-30);c.lineTo(e+g+36+cut(6),u+11);c.lineTo(e+cut(5),u+12);c.closePath();c.fill();c.restore()
+   txt(name,B.left+20,y,B.size,B.room,GOLD);if(!frame)txt(label,e+18,u,27,500,deep);edged=keep
   }
   if(titled)txt(meta,500,B.title-lift,33,800,flat||boxed?body:head,'center',s=>'italic '+s+'px '+FONT.body)
   let y=start-lift
