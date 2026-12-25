@@ -18,7 +18,7 @@ const TYPES=lock({
 })
 const SPARK='M50 27 C52 45 53 47 69 50 C53 52 52 55 50 73 C48 55 47 52 31 50 C47 47 48 45 50 27Z'
 
-// One flat color per dream type, behind the character on a Basic card. No gradient, no scene.
+// One flat color per dream type, behind the character on a Basic card, printed with the type's PATTERN. No gradient, no scene.
 const FLAT=lock({Daydream:'#9AD8FF',Lucid:'#8FE6CF',Hallucination:'#FFA6D2',Nightmare:'#FFB199',Fantasy:'#D3B3FF',Slumber:'#A9B4F2',Wonder:'#FFD262',Dread:'#D3DE76'})
 
 // Darker version of each type color, for lettering on the flat color.
@@ -55,35 +55,34 @@ function bounds(art){
  for(let y=0;y<h;y++)for(let x=0;x<w;x++)if(px[(y*w+x)*4+3]>30){a=Math.min(a,x);e=Math.max(e,x);b=Math.min(b,y);f=Math.max(f,y)}
  const box=e<a?[0,0,art.width,art.height]:[a*s,b*s,(e-a+1)*s,(f-b+1)*s];boxes.set(art,box);return box
 }
-// Each dream type has its own name banner. l, r, a and b are the left, right, top and bottom of the name area.
-const BANNERS={
- Daydream(c,l,r,a,b){ // a drifting cloud
-  const h=b-a,s=l+16,n=Math.max(2,Math.round((r-s)/86)),w=(r-s)/n
-  c.moveTo(s,b);c.arc(s+6,b-h*.3,h*.3,Math.PI/2,Math.PI*1.4)
-  for(let k=0;k<n;k++)c.quadraticCurveTo(s+w*(k+.5),a-(k%2?16:30),s+w*(k+1),a+12)
-  c.quadraticCurveTo(r+36,a+4,r+28,a+h*.42);c.arc(r+24,b-h*.27,h*.27,-Math.PI*.45,Math.PI/2);c.lineTo(s,b)},
- Lucid(c,l,r,a,b){ // a clean-cut crystal
-  const m=(a+b)/2;c.moveTo(l+10,a);c.lineTo(r-4,a);c.lineTo(r+38,m);c.lineTo(r-4,b);c.lineTo(l+10,b);c.lineTo(l-10,m)},
- Hallucination(c,l,r,a,b){ // edges that will not hold still
-  const n=48,f=k=>l-4+(r-l+18)*k/n,y=k=>Math.sin(k/n*Math.PI*2*Math.max(1.5,(r-l)/190))*9
-  c.moveTo(f(0),a+y(0));for(let k=1;k<=n;k++)c.lineTo(f(k),a+y(k))
-  c.bezierCurveTo(r+44,a+26,r-16,b-32,r+14,b+y(n));for(let k=n;k>=0;k--)c.lineTo(f(k),b+y(k));c.bezierCurveTo(l+12,b-32,l-22,a+28,f(0),a+y(0))},
- Nightmare(c,l,r,a,b){ // jaws, open at the end
-  const m=(a+b)/2;c.moveTo(l,a+4);c.lineTo(r+66,a-6);c.lineTo(r+54,m-8);c.lineTo(r+40,a+17);c.lineTo(r+28,m-10);c.lineTo(r+14,a+22)
-  c.lineTo(r+2,m+2);c.lineTo(r+16,b-20);c.lineTo(r+30,m+12);c.lineTo(r+42,b-15);c.lineTo(r+56,m+10);c.lineTo(r+68,b+8);c.lineTo(l,b)},
- Fantasy(c,l,r,a,b){ // a royal pennant
-  const m=(a+b)/2;c.moveTo(l,a);c.lineTo(r+44,a);c.lineTo(r+12,m);c.lineTo(r+44,b);c.lineTo(l,b)},
- Slumber(c,l,r,a,b){ // a pillow with a crescent moon beside it
-  const h=b-a,m=(a+b)/2,q=h*.46;c.moveTo(l+q-8,a);c.lineTo(r+8-q+20,a);c.bezierCurveTo(r+36,a,r+36,b,r+28-q,b);c.lineTo(l+q-8,b);c.bezierCurveTo(l-16,b,l-16,a,l+q-8,a);c.closePath()
-  c.moveTo(r+38,a);c.bezierCurveTo(r+84,a+4,r+84,b-4,r+38,b);c.bezierCurveTo(r+60,b-24,r+60,a+24,r+38,a)},
- Wonder(c,l,r,a,b){ // sunrays
-  const m=(a+b)/2,R=(b-a)/2;c.moveTo(l,a);c.lineTo(r-8,a);const n=6
-  for(let k=0;k<n;k++){const p=-Math.PI/2+Math.PI*(k+.5)/n,q=-Math.PI/2+Math.PI*(k+1)/n;c.lineTo(r-8+Math.cos(p)*(R+27),m+Math.sin(p)*(R+13));c.lineTo(r-8+Math.cos(q)*R,m+Math.sin(q)*R)}
-  c.lineTo(l,b)},
- Dread(c,l,r,a,b){ // pinched like an hourglass
-  const m=(a+b)/2;c.moveTo(l-10,a-4);c.lineTo(r+34,a-4);c.bezierCurveTo(r+32,a+26,r+4,m-10,r+4,m);c.bezierCurveTo(r+4,m+10,r+32,b-22,r+34,b+4);c.lineTo(l-10,b+4);c.bezierCurveTo(l-8,b-22,l+8,m+10,l+8,m);c.bezierCurveTo(l+8,m-10,l-8,a+26,l-10,a-4)}
+// One quiet pattern per dream type, printed in a single darker shade of the flat color.
+const PATTERN={
+ Daydream(c){ // long wisps of high cloud
+  const wisp=(x,y,w,h)=>{c.beginPath();c.moveTo(x,y);c.bezierCurveTo(x+w*.25,y-h*.1,x+w*.3,y-h,x+w*.52,y-h*.8);c.bezierCurveTo(x+w*.7,y-h*.62,x+w*.74,y-h*.1,x+w,y-h*.25);c.bezierCurveTo(x+w*.8,y+h*.25,x+w*.62,y-h*.12,x+w*.5,y-h*.28);c.bezierCurveTo(x+w*.36,y-h*.42,x+w*.3,y+h*.3,x,y);c.closePath();c.fill()}
+  for(let j=0,y=60;y<1500;y+=92,j++)for(let k=-1;k<3;k++)wisp(k*620+(j*233)%620,y+(k&1)*18,430+(j*71)%190,46+(j*37)%34)},
+ Lucid(c){ // a fine grid, with a spark where some lines cross
+  c.lineWidth=2.5;for(let x=50;x<1000;x+=75){c.beginPath();c.moveTo(x,0);c.lineTo(x,1400);c.stroke()}
+  for(let y=25;y<1400;y+=75){c.beginPath();c.moveTo(0,y);c.lineTo(1000,y);c.stroke()}
+  for(let j=0;j<19;j++)for(let k=0;k<13;k++)if((j+k*2)%4===0){c.save();c.translate(50+75*k,25+75*j);c.scale(1.05,1.05);c.translate(-50,-50);c.fill(new Path2D(SPARK));c.restore()}},
+ Hallucination(c){ // rings that will not stay round
+  c.lineWidth=20;for(let r=30;r<1250;r+=48){c.beginPath();for(let n=0;n<=240;n++){const q=2*Math.PI*n/240,k=r+Math.sin(q*3+r/130)*r*.09+Math.sin(q*5-r/90)*r*.045;c.lineTo(500+k*Math.cos(q),610+k*Math.sin(q))}c.closePath();c.stroke()}},
+ Nightmare(c){ // the whole card is a mouth, closing
+  const jaw=(y,s,L)=>{const w=1000/(L.length-1);c.beginPath();c.moveTo(-w/2,y);L.forEach((h,n)=>{const x=w*(n-.5),m=x+w/2+(500-x-w/2)*.05,g=y+s*(30+50*Math.abs(x+w/2-500)/500)
+   c.lineTo(x,g);c.bezierCurveTo(x+w*.2,g+s*h*.12,m-w*.13,y+s*h*.6,m,y+s*h);c.bezierCurveTo(m+w*.13,y+s*h*.6,x+w*.8,g+s*h*.12,x+w,g)});c.lineTo(1000+w,y);c.closePath();c.fill()}
+  jaw(0,1,[620,400,520,300,330,300,520,400,620]);jaw(1400,-1,[640,430,560,350,380,350,560,430,640])},
+ Fantasy(c){ // heraldic diamonds
+  for(let j=-1,y=0;y<1540;y+=70,j++)for(let x=(j%2?50:0);x<=1050;x+=100)if(j%2){c.beginPath();c.moveTo(x,y-70);c.lineTo(x+50,y);c.lineTo(x,y+70);c.lineTo(x-50,y);c.closePath();c.fill()}else{c.beginPath();c.moveTo(x,y-17);c.lineTo(x+12,y);c.lineTo(x,y+17);c.lineTo(x-12,y);c.closePath();c.fill()}},
+ Slumber(c){ // a quilt: stitched seams with a moon in each square
+  c.lineWidth=5;c.lineCap='round';c.setLineDash([17,15]);for(let k=-1400;k<2500;k+=200){c.beginPath();c.moveTo(k,0);c.lineTo(k+1400,1400);c.moveTo(k,0);c.lineTo(k-1400,1400);c.stroke()}c.setLineDash([])
+  for(let j=0,y=0;y<1500;y+=100,j++)for(let x=(j%2?0:100);x<=1000;x+=200){c.save();c.translate(x,y);c.scale(.62,.62);c.translate(-52,-50);c.fill(new Path2D(TYPES.Slumber.d));c.restore()}},
+ Wonder(c){ // one sunburst
+  for(let n=0;n<20;n++){const q=2*Math.PI*n/20,w=Math.PI/40;c.beginPath();c.moveTo(500+150*Math.cos(q-w),610+150*Math.sin(q-w));c.lineTo(500+1300*Math.cos(q-w),610+1300*Math.sin(q-w));c.lineTo(500+1300*Math.cos(q+w),610+1300*Math.sin(q+w));c.lineTo(500+150*Math.cos(q+w),610+150*Math.sin(q+w));c.closePath();c.fill()}
+  c.beginPath();c.arc(500,610,118,0,7);c.fill()},
+ Dread(c){ // lines that sink in the middle
+  c.lineWidth=13;for(let y=-420,j=0;y<1420;y+=44,j++){const s=60+j*11;c.beginPath();c.moveTo(-20,y);c.bezierCurveTo(330,y,390,y+s,500,y+s);c.bezierCurveTo(610,y+s,670,y,1020,y);c.stroke()}}
 }
-function banner(c,type,l,r,a,b){c.beginPath();(BANNERS[type]||BANNERS.Fantasy)(c,l,r,a,b);c.closePath()}
+// Pattern shade: the flat color with a little of the deep color mixed in.
+const shade=(a,b)=>'#'+[1,3,5].map(n=>Math.round(parseInt(a.slice(n,n+2),16)*.87+parseInt(b.slice(n,n+2),16)*.13).toString(16).padStart(2,'0')).join('')
 
 function icon(c,name,x,y,scale=.89){
  const t=TYPES[name];if(!t)return
@@ -317,7 +316,7 @@ function draw(cv,i,d,art,frame=false){
   }
   const lift=Math.min(T.maxGrow,Math.max(0,need))
   if(flat){
-   rect(0,0,W,H,flat);edged=false
+   rect(0,0,W,H,flat);edged=false;c.save();c.fillStyle=c.strokeStyle=shade(flat,deep);PATTERN[type](c);c.restore()
    if(show){const C=FRAME.character,[sx,sy,sw,sh]=bounds(art),k=Math.min(C.room[0]/sw,C.room[1]/sh)*(d.zoom||1),w=sw*k,h=sh*k
     c.drawImage(art,sx,sy,sw,sh,C.center[0]-w/2+(.5-(d.x??.5))*800,C.center[1]-h/2+Math.max(0,C.floor-h/2-C.center[1])*.6+(.5-(d.y??.5))*800,w,h)}
   }else if(boxed){
@@ -328,24 +327,27 @@ function draw(cv,i,d,art,frame=false){
    if(!first&&!tall){rect(0,0,W,146,paper);fade(146,96,'ff','00');fade(850-lift,120,'00','ff');rect(0,969-lift,W,H,paper)
     c.save();c.beginPath();c.rect(0,0,W,145);c.rect(0,969-lift,W,H);c.clip();c.drawImage(grain(true),0,0);c.restore();if(extra)dust()}
   }
-  // corner: type symbol, era, realm, year, Aura
-  c.fillStyle=strong;c.beginPath();c.moveTo(60,0);c.lineTo(182,0);c.lineTo(182,108);c.arc(121,108,61,0,p);c.fill();icon(c,type,121,97)
-  eraTag(121,169);realmTag(121,169)
+  // year and Aura
   const light=boxed&&!flat?'#fff5dc':head,was=edged;if(boxed&&!flat)edged=true
   if(first&&meta)txt(meta.toUpperCase(),B.left-2,B.year,30,420,GOLD)
   if(stake){txt(stake,869,110,66,128,light,'center');caps('Min Aura',869,150,24,151,light,'center')}
   edged=was
-  // name plate: a strip of cut paper in the type color. The cut varies by name and is always the same for that name.
+  // name plate: a bar in the type color that comes out from behind the type tab and fades into the art after the name
   if(name||frame){
    const y=B.name;c.font='bold '+B.size+'px '+FONT.display
-   const wide=Math.min(B.room,c.measureText(name).width),l=B.left-8,r=B.left+Math.max(150,wide)+52,a=y-68,b=y+23
+   const wide=Math.min(B.room,c.measureText(name).width),r=B.left+Math.max(150,wide)+52,a=y-68,b=y+23
    const label=nature.toUpperCase().split('').join('\u200a'),keep=edged;edged=false
-   c.save();c.shadowColor='#0007';c.shadowBlur=flat?6:12;c.shadowOffsetY=3
-   c.fillStyle=nature==='Wonder'?deep:strong;banner(c,type,l,r,a,b);c.fill()
+   const tint=nature==='Wonder'?deep:strong,x0=121,x1=Math.min(W,r+190),solid=(r-44-x0)/(x1-x0),fadeOut=c.createLinearGradient(x0,0,x1,0)
+   for(const [at,alpha] of [[0,'ff'],[solid,'ff'],[(1+solid)/2,'77'],[1,'00']])fadeOut.addColorStop(at,tint+alpha)
+   rect(x0,a,x1-x0,b-a,fadeOut)
+   c.save();c.shadowColor='#0007';c.shadowOffsetY=3
    c.font='bold 27px '+FONT.display;const g=c.measureText(label).width,u=B.type,e=B.left+14
    c.shadowBlur=5;c.fillStyle='#fff3dc';c.beginPath();c.moveTo(e+1,u-29);c.lineTo(e+g+37,u-30);c.lineTo(e+g+34,u+11);c.lineTo(e-1,u+12);c.closePath();c.fill();c.restore()
    txt(name,B.left+20,y,B.size,B.room,GOLD);if(!frame)txt(label,e+18,u,27,500,deep);edged=keep
   }
+  // corner: type symbol, era and realm, in front of the name plate
+  c.save();if(name||frame){c.shadowColor='#0008';c.shadowBlur=12}c.fillStyle=strong;c.beginPath();c.moveTo(60,0);c.lineTo(182,0);c.lineTo(182,108);c.arc(121,108,61,0,p);c.fill();c.restore()
+  icon(c,type,121,97);eraTag(121,169);realmTag(121,169)
   if(titled)txt(meta,500,B.title-lift,33,800,flat||boxed?body:head,'center',s=>'italic '+s+'px '+FONT.body)
   let y=start-lift
   for(const g of rows){for(const line of g){

@@ -1,6 +1,6 @@
 // Cards tab. Runs at build time through export.cjs.
 const templateSet=[
- ['basic','Basic','One flat color, set by the dream type. No border and no scene, just the character.'],
+ ['basic','Basic','One flat color and one pattern, set by the dream type. No border and no scene, just the character.'],
  ['first-thought','First Thought','White border and white bottom section. The standard version.'],
  ['first-thought-full','First Thought · Full art','No border. Gold text, the origin in italics, and the year beside the era badge.'],
  ['zeitgeist','Zeitgeist','Gold border. The art fades into a black bottom section.'],
