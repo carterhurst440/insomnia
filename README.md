@@ -91,7 +91,7 @@ Cards are never redrawn as whole images. Each one is three layers: the art, a lo
 | Novelty (`special: 'novelty'`) | Iridescent, with star studs | Zeitgeist layout with pastel lettering and star dust |
 | Mythic (`special: 'mythic'`) | Midnight blue and gold, with star studs | Zeitgeist layout on a night sky |
 
-The border tells the edition. A plate in the same material rises from the bottom border and names it: Basic, First Thought, Zeitgeist, Novelty or Mythic.
+The border tells the edition. The bottom of the border rises into a tag, in one continuous piece, that names it: Basic, First Thought, Zeitgeist, Novelty or Mythic.
 
 Every card also carries an era badge just below its type tab: a stone with a flame for Ancient (before 1 CE), a coin with a castle tower for Primitive (1 to 1599), a square with a lightning bolt for Modern (1600 on). The badge comes from the First Thought year in `chronology.js`, so it never needs to be typed.
 

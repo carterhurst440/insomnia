@@ -301,14 +301,23 @@ function draw(cv,i,d,art,frame=false){
  }
  const show=art&&!frame
 
+ // Inside edge of the border. The edition tag is part of this one line, so frame and tag are a single piece.
+ const tagLabel=()=>extra?extra.label:kinds[i].toUpperCase()
+ function tagHalf(){c.save();c.font='bold 36px '+FONT.display;c.letterSpacing='7px';const h=(c.measureText(tagLabel()).width-7)/2+30;c.restore();return h}
+ function inside(t,r,h){
+  const L=t,E=W-t,B=H-t,a=1311-(t-FRAME.rim.width),o=t-FRAME.rim.width,f=h+o*.6
+  c.moveTo(L+r,L);c.arcTo(E,L,E,L+r,r);c.arcTo(E,B,E-r,B,r)
+  c.arcTo(500+f+34,B,500+f,a,14);c.arcTo(500+f,a,500,a,10);c.arcTo(500-f,a,500-f-34,B,10);c.arcTo(500-f-34,B,L+r,B,14)
+  c.arcTo(L,B,L,B-r,r);c.arcTo(L,L,L+r,L,r);c.closePath()
+ }
  function border(){
-  const {width:t,radius,corner}=FRAME.rim,g=c.createLinearGradient(0,0,W,H)
+  const {width:t,radius,corner}=FRAME.rim,g=c.createLinearGradient(0,0,W,H),h=tagHalf()
   rim.stops.forEach((k,n)=>g.addColorStop(n/(rim.stops.length-1),k))
-  c.save();c.beginPath();c.rect(0,0,W,H);c.roundRect(t,t,W-2*t,H-2*t,radius);c.fillStyle=g;c.fill('evenodd')
-  c.strokeStyle=rim.line;c.lineWidth=3;c.beginPath();c.roundRect(t,t,W-2*t,H-2*t,radius);c.stroke()
+  c.save();c.beginPath();c.rect(0,0,W,H);inside(t,radius,h);c.fillStyle=g;c.fill('evenodd')
+  c.strokeStyle=rim.line;c.lineWidth=3;c.beginPath();inside(t,radius,h);c.stroke()
   c.lineWidth=4;c.beginPath();c.roundRect(1,1,W-2,H-2,corner);c.stroke()
   if(extra){ // jeweled border: a second inner line and star studs, inside the same border width
-   c.lineWidth=2;c.strokeStyle=d.special==='mythic'?'#f0c765':'#ffffffcc';c.beginPath();c.roundRect(t+9,t+9,W-2*t-18,H-2*t-18,radius-9);c.stroke()
+   c.lineWidth=2;c.strokeStyle=d.special==='mythic'?'#f0c765':'#ffffffcc';c.beginPath();inside(t+9,radius-9,h);c.stroke()
    const gem=d.special==='mythic'?'#ffe39a':'#ffffff'
    for(const x of [12,W-12])for(let n=1;n<8;n++)star(x,H*n/8,n===4?13:8,gem)
    for(const y of [12,H-12])for(let n=1;n<6;n++)star(W*n/6,y,n===3?13:8,gem)
@@ -316,17 +325,12 @@ function draw(cv,i,d,art,frame=false){
   c.beginPath();c.roundRect(0,0,W,H,corner);c.rect(0,0,W,H);c.clip('evenodd');c.clearRect(0,0,W,H);c.restore()
  }
 
- // Edition plate: rises from the bottom border and says which edition this is.
- function editionPlate(){
-  const label=extra?extra.label:kinds[i].toUpperCase(),mythic=extra&&d.special==='mythic',deep=type?DEEP[type]:'#3b3340'
-  c.save();c.font='bold 36px '+FONT.display;c.letterSpacing='7px'
-  const h=(c.measureText(label).width-7)/2+30,a=1311,b=H-22
-  c.beginPath()
-  if(rim){c.moveTo(500-h-34,b);c.lineTo(500-h,a);c.lineTo(500+h,a);c.lineTo(500+h+34,b)}
-  else{let seed=47;c.moveTo(500-h-26,b);for(let x=-h;x<=h;x+=8){seed=seed*16807%2147483647;c.lineTo(500+x,a+6*seed/2147483647)}c.lineTo(500+h+26,b)}
-  if(rim){const g=c.createLinearGradient(500-h,0,500+h,0);rim.stops.forEach((k,n)=>g.addColorStop(n/(rim.stops.length-1),k));c.fillStyle=g}else c.fillStyle=PAPER
-  c.fill();if(rim){c.strokeStyle=rim.line;c.lineWidth=3;c.stroke()}
-  c.textAlign='center';c.fillStyle=basic?deep:mythic?GOLD:rim?'#2a1705':'#4a2410';c.fillText(label,503.5,1360);c.restore()
+ // Edition tag lettering. First Thought also gets its torn paper tag here; the others are part of the border.
+ function editionTag(){
+  const deep=type?DEEP[type]:'#3b3340'
+  if(!rim){const h=tagHalf();let seed=47;c.beginPath();c.moveTo(500-h-26,H-22);for(let x=-h;x<=h;x+=8){seed=seed*16807%2147483647;c.lineTo(500+x,1311+6*seed/2147483647)}c.lineTo(500+h+26,H-22);c.fillStyle=PAPER;c.fill()}
+  c.save();c.font='bold 36px '+FONT.display;c.letterSpacing='7px';c.textAlign='center'
+  c.fillStyle=basic?deep:extra&&d.special==='mythic'?GOLD:rim?'#2a1705':'#4a2410';c.fillText(tagLabel(),503.5,1362);c.restore()
  }
 
  if(i<3){ // Basic, First Thought and Zeitgeist share everything except background, border and text color
@@ -383,7 +387,7 @@ function draw(cv,i,d,art,frame=false){
   caps('I N S O M N I A',70,B.footer,22,225,soft);caps(serial,930,B.footer,22,190,soft,'right')
   edged=false
   if(rim)border();else c.drawImage(tornPaper(),0,0)
-  editionPlate()
+  editionTag()
   if(!rim){c.save();c.beginPath();c.roundRect(0,0,W,H,FRAME.rim.corner);c.rect(0,0,W,H);c.clip('evenodd');c.clearRect(0,0,W,H);c.restore()}
   return need<=T.maxGrow
  }
