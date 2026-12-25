@@ -4,7 +4,7 @@ Canon revision 1.0
 
 Amended December 24, 2026: First Thought is renamed Genesis. The meaning is unchanged.
 
-Amended December 25, 2026: a Zeitgeist does not have a separate name. It keeps the Somni’s own name.
+Amended December 25, 2026: a Zeitgeist does not have a separate name. It keeps the Somni’s own name, followed by Z: Mire becomes Mire Z. A Mythic is followed by ZM (Mire ZM) and a Novelty by ZN (Mire ZN).
 
 The following rules supersede all previous conventions concerning Somni origins, types, transformations, alternate identities and lifecycle mechanics. Apply these consistently across the lore, character directory, card database and game mechanics.
 

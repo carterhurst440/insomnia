@@ -7,7 +7,7 @@
    special   novelty | mythic, for zeitgeist cards only
    type      exactly one, and it must match the character
    status    locked | draft
-   title     epithet on a Basic, year on a Genesis. A Zeitgeist has none: it keeps the Somni's own name
+   title     epithet on a Basic, year on a Genesis. A Zeitgeist has none: it keeps the Somni's own name, and the template adds Z, ZM for a Mythic or ZN for a Novelty
    crop      fit: cover | contain, plus optional zoom, x and y (0 to 1, center is .5) */
 const cardSet=[
  {id:'skip-genesis-waterspout',template:'genesis',fullArt:true,status:'draft',name:'Skip',type:'Daydream',aura:10,serial:'GN  ·  016',title:'Prehistory',

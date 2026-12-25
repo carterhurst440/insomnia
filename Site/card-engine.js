@@ -381,7 +381,10 @@ function draw(cv,i,d,art,frame=false){
   // name plate: a bar in the type color that comes out from behind the type tab and fades into the art after the name
   if(name||frame){
    const y=B.name;c.font='bold '+B.size+'px '+FONT.display
-   const wide=Math.min(B.room,c.measureText(name).width),r=B.left+Math.max(150,wide)+52,a=y-68,b=y+23
+   // Zeitgeist names end in Z, Mythic in ZM, Novelty in ZN
+   const mark=z&&name?'Z'+(extra?{mythic:'M',novelty:'N'}[d.special]:''):'',markFont='italic bold 96px '+FONT.display
+   c.font=markFont;const markWide=mark?c.measureText(mark).width+22:0,room=B.room-markWide;c.font='bold '+B.size+'px '+FONT.display
+   const named=Math.min(room,c.measureText(name).width),wide=named+markWide,r=B.left+Math.max(150,wide)+52,a=y-68,b=y+23
    const label=nature.toUpperCase().split('').join('\u200a'),keep=edged;edged=false
    const tint=nature==='Wonder'?deep:strong,x0=121,x1=Math.min(W,r+190),solid=(r-44-x0)/(x1-x0),fadeOut=c.createLinearGradient(x0,0,x1,0)
    for(const [at,alpha] of [[0,'ff'],[solid,'ff'],[(1+solid)/2,'77'],[1,'00']])fadeOut.addColorStop(at,tint+alpha)
@@ -389,7 +392,12 @@ function draw(cv,i,d,art,frame=false){
    c.save();c.shadowColor='#0007';c.shadowOffsetY=3
    c.font='bold 27px '+FONT.display;const g=c.measureText(label).width,u=B.type,e=B.left+14
    c.shadowBlur=5;c.fillStyle='#fff3dc';c.beginPath();c.moveTo(e+1,u-29);c.lineTo(e+g+37,u-30);c.lineTo(e+g+34,u+11);c.lineTo(e-1,u+12);c.closePath();c.fill();c.restore()
-   txt(name,B.left+20,y,B.size,B.room,GOLD);if(!frame)txt(label,e+18,u,27,500,deep);edged=keep
+   txt(name,B.left+20,y,B.size,room,GOLD)
+   if(mark){
+    const x=B.left+20+named+16,g=c.createLinearGradient(0,y-68,0,y+4);[[0,'#ffffff'],[.42,'#ffe9a8'],[.5,'#e09a2c'],[.62,'#ffd35e'],[1,'#fff6d8']].forEach(q=>g.addColorStop(...q))
+    c.save();c.font=markFont;c.textAlign='left';c.lineJoin='round';c.strokeStyle='#2a1705';c.lineWidth=9;c.shadowColor='#0009';c.shadowBlur=8;c.shadowOffsetY=3;c.strokeText(mark,x,y+2);c.shadowColor='transparent';c.fillStyle=g;c.fillText(mark,x,y+2);c.restore()
+   }
+   if(!frame)txt(label,e+18,u,27,500,deep);edged=keep
   }
   // corner: type symbol, era and realm, in front of the name plate
   c.save();if(name||frame){c.shadowColor='#0008';c.shadowBlur=12}c.fillStyle=strong;c.beginPath();c.moveTo(60,0);c.lineTo(182,0);c.lineTo(182,108);c.arc(121,108,61,0,p);c.fill();c.restore()

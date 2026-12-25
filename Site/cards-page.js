@@ -3,17 +3,17 @@ const templateSet=[
  ['basic','Basic','One flat color and one pattern, set by the dream type. Clean white border and no scene, just the character.'],
  ['genesis','Genesis','Textured silver holo border and white bottom section. The standard version.'],
  ['genesis-full','Genesis · Full art','Textured silver holo border. The year is the headline in large gold numbers, then the origin in italics.'],
- ['zeitgeist','Zeitgeist','Gold border. The art fades into a black bottom section.'],
+ ['zeitgeist','Zeitgeist','Gold border and a Z after the name. The art fades into a black bottom section.'],
  ['zeitgeist-full','Zeitgeist · Full art','Heavy gold border with ivory text. The art fills the whole card with no black sections.'],
- ['zeitgeist-novelty','Novelty','For a Somni born in Zeitgeist. Iridescent border with star studs.'],
- ['zeitgeist-mythic','Mythic','For a permanent Zeitgeist. Midnight and gold border over a night sky.']]
+ ['zeitgeist-novelty','Novelty','For a Somni born in Zeitgeist. Iridescent border with star studs, and ZN after the name.'],
+ ['zeitgeist-mythic','Mythic','For a permanent Zeitgeist. Midnight and gold border over a night sky, and ZM after the name.']]
 const eraFor=o=>{const s=cast.find(x=>x.name===o.name);if(!s)throw Error('Card check: '+o.name+' is not in cast.js');return eraOf(s.id).name}
 const realmFor=o=>realms[cast.find(x=>x.name===o.name).id]||''
 const awaiting=[] // templates not approved yet
 const kindOf=o=>templateSet.find(t=>t[0]===o.template+(o.special?'-'+o.special:o.fullArt?'-full':''))[1]
 const shot=(attrs,label)=>`<button class="shot" ${attrs} aria-label="Enlarge ${label}"><img alt="${label}" width="500" height="700"></button>`
 const typeCard=name=>`<figure class="typecard"><div class="tab" style="background:${palette.natures[name]}"><img src="brand/${name}-White.svg" alt=""></div><figcaption><b>${name}</b><code>${palette.natures[name]}</code><span class="files"><a download href="brand/${name}-White.svg">White</a><a download href="brand/${name}.svg">Color</a></span></figcaption></figure>`
-const cardShot=o=>`<figure>${shot(`data-card="${o.id}" data-tag="${eraFor(o)}" data-place="${realmFor(o)}"`,o.name+' · '+kindOf(o)+(o.alternate?' · Alternate art':''))}<figcaption><b>${o.name}</b>${o.fullArt?'<span>Full art</span>':''}<em class="status ${o.status}">${o.status}</em><span class="warn" hidden>Text is too long for this template</span></figcaption></figure>`
+const cardShot=o=>`<figure>${shot(`data-card="${o.id}" data-tag="${eraFor(o)}" data-place="${realmFor(o)}"`,o.name+' · '+kindOf(o)+(o.alternate?' · Alternate art':''))}<figcaption><b>${o.name}${o.template==='zeitgeist'?' Z'+({mythic:'M',novelty:'N'}[o.special]||''):''}</b>${o.fullArt?'<span>Full art</span>':''}<em class="status ${o.status}">${o.status}</em><span class="warn" hidden>Text is too long for this template</span></figcaption></figure>`
 // One tab per edition. Cards run A to Z by character, full art first.
 const editions=[['basic','Basic'],['zeitgeist','Zeitgeist'],['genesis','Genesis']].map(([id,label])=>{
  const all=cardSet.filter(o=>o.template===id).sort((a,b)=>a.name.localeCompare(b.name)||!!b.fullArt-!!a.fullArt)

@@ -1,5 +1,5 @@
 // Shared by profile and Atlas slug. Preserve separate records for each attested form.
-// A Zeitgeist keeps the Somni's own name. The second entry is a working title and is never shown.
+// A Zeitgeist keeps the Somni's own name, followed by Z (ZM for a Mythic, ZN for a Novelty). The second entry is a working title and is never shown.
 const histories = {
   andor:[['Zeitgeist','The Indivisible','The stands are split between chants of “Moth” and “Owl.” When both sides take up the same rhythm, stars ignite in the great eyes. For one wingbeat, Andor can follow two paths at once. A single pass shields an ally and strikes across the arena.','Design']],
   skip:[['Zeitgeist','Sky Tide','A whole town wishes it could fly. Skip raises the sea above the roofs, and boats sail into the clouds. He grows with it, from a flying fish into a whale that fills the sky.','Design']],

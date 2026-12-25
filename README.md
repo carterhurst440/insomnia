@@ -77,6 +77,7 @@ Then open `Site/index.html`. Use a local server to see the Cards tab, since brow
 Cards are never redrawn as whole images. Each one is three layers: the art, a locked template on top, and the words.
 
 - `Site/card-engine.js` draws every frame, for both the Cards tab and the Studio. Its `FRAME` values (borders, text positions, footer) and `TYPES` values (icons and colors) are locked. Change them only to change the design of every card.
+- A Zeitgeist has a gold **Z** after its name (Mire Z), a Mythic has **ZM** (Mire ZM) and a Novelty has **ZN** (Mire ZN). The template adds the letters, so `name` stays the plain name.
 - The name sits at the top left beside the type symbol, so it can be read in a fanned hand. A bar in the type color runs out from behind the type tab and fades into the art after the name. It is the same on every type. The name plate, type tab, era badge, realm badge and Aura are identical on every Basic, Genesis and Zeitgeist. They are drawn once, by the same code, from `FRAME.plate`.
 - Each edition has its own border and bottom section:
 
