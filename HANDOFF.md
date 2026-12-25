@@ -12,7 +12,7 @@ Open Site/index.html for the project or Site/studio.html for the card editor. Bo
 
 ## Current decisions
 
-Skip 016 belongs to Daydream. Preserve the blue #217ECC tag and white winged cloud. Basic uses the moonlit roofs. Genesis uses black-figure pottery to tell the reflected-cloud origin. Prehistory is the origin period. The historical medium does not date the event. The earlier profile and Sky Tide cards remain archival. A new Skip Zeitgeist card is still open. Andor demonstrates the template. Example gameplay text, numbers and stakes remain provisional.
+Skip 016 belongs to Daydream. Preserve the blue #217ECC tag and white winged cloud. Basic uses the moonlit roofs. Genesis uses the blue woodblock waterspout art. Prehistory is the origin period. The historical medium does not date the event. The earlier profile and Sky Tide cards remain archival. A new Skip Zeitgeist card is still open. Andor demonstrates the template. Example gameplay text, numbers and stakes remain provisional.
 
 ## Developer handoff
 

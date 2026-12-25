@@ -1,6 +1,6 @@
 SKIP  /  Approved artwork
 BA 016   Basic   Moonlit rooftops
-GN 016   Genesis   Black-figure pottery, study 07
+GN 016   Genesis   Blue woodblock waterspout (draft)
 
 Use the JSON files with Open saved card in the included editor. Card values remain drafts.
 
