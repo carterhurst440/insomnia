@@ -15,4 +15,4 @@ const types=o=>`<span class="types">${[...o.nature].map(t=>`<small class="type" 
 
 const intro=(tag,title,text)=>`<div class="intro"><small>${tag}</small><h1>${title}</h1><p>${text}</p></div>`
 
-const originBody=o=>`<p><small>Manifestation</small><br>${o.form}</p><p><small>Possible resonance</small><br>${o.trigger}</p>${o.families.length?`<p><small>Families</small><br>${o.families.join(' · ')}</p>`:''}${o.name==='Caldera'?'<p><b>The Sleeping Mountain</b> is a prehistoric gardener. Since his first appearance, this patient giant has used magmatic regeneration to save endangered regions of Somnia. His greatest fear is losing control during Cataclysm, his Zeitgeist form.</p>':''}`
+const originBody=o=>`<p><small>Manifestation</small><br>${o.form}</p><p><small>Possible resonance</small><br>${o.trigger}</p>${o.families.length?`<p><small>Families</small><br>${o.families.join(' · ')}</p>`:''}${o.name==='Caldera'?'<p><b>The Sleeping Mountain</b> is a prehistoric gardener. Since his first appearance, this patient giant has used magmatic regeneration to save endangered regions of Somnia. His greatest fear is losing control in his Zeitgeist form.</p>':''}`
