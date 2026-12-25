@@ -35,11 +35,11 @@ const FRAME=lock({
  width:1000,height:1400,
  text:{x:70,width:858,size:39,min:33,leading:10,lines:2,maxGrow:196},
  label:{y:1018,size:30},
- rim:{width:24,radius:46,corner:70},
+ rim:{width:31,radius:46,corner:70},
  basic:{art:[24,24,952,932],panel:956,rules:[1094,1211],footer:1296},
  first:{art:[0,0,1000,1400]},
  // Shared by Basic, First Thought and Zeitgeist, so name and type never move.
- plate:{left:212,name:118,size:76,room:540,type:170,year:232,title:1068,text:1124,origin:1096,end:1290,footer:1350},
+ plate:{left:212,name:118,size:76,room:540,type:170,year:232,title:1068,text:1124,origin:1096,end:1290,footer:1343},
  character:{center:[505,610],room:[850,740],floor:1000},
  zeit:{art:[24,146,952,864],panel:1002,rules:[1094,1211],footer:1296},
  tall:{art:[24,24,952,1352],panel:1002,rules:[1094,1211],footer:1296},
@@ -103,12 +103,25 @@ function grain(dark){
  for(let j=0,seed=191;j<17500;j++){seed=seed*16807%2147483647;const x=W*seed/2147483647;seed=seed*16807%2147483647;c.fillRect(x,H*seed/2147483647,1+j%3,1.4)}
  return grains[dark]=g
 }
+// First Thought border: aged paper, torn along the inside. The same on every card, so it is drawn once and reused.
+const PAPER='#ead9b4'
+let paperSheet
+function tornPaper(){
+ if(paperSheet)return paperSheet
+ const g=document.createElement('canvas'),W=g.width=FRAME.width,H=g.height=FRAME.height,c=g.getContext('2d'),w=41,e=[]
+ let seed=91,aim=0,left=0,now=0;const R=()=>(seed=seed*16807%2147483647)/2147483647
+ const J=()=>{if(left--<=0){aim=(R()-.5)*15;left=2+Math.floor(R()*7)}now=now*.62+aim*.38;return w+now+(R()-.5)*3}
+ for(let x=w;x<W-w;x+=6)e.push([x,J()]);for(let y=w;y<H-w;y+=6)e.push([W-J(),y]);for(let x=W-w;x>w;x-=6)e.push([x,H-J()]);for(let y=H-w;y>w;y-=6)e.push([J(),y])
+ c.beginPath();c.rect(-5,-5,W+10,H+10);e.forEach((q,n)=>n?c.lineTo(...q):c.moveTo(...q));c.closePath()
+ c.shadowColor='#0009';c.shadowBlur=12;c.fillStyle=PAPER;c.fill('evenodd');c.shadowColor='transparent';c.clip('evenodd')
+ for(let n=0;n<2600;n++){c.fillStyle='#7a5a2c'+(n%3?'16':'2c');c.fillRect(R()*W,R()*H,1+R()*5,1.5)}
+ return paperSheet=g
+}
 const EDGE='#0d0a10'
 const GOLD='#ffd676',GOLD_ON_WHITE='#80590f' // First Thought lettering is all gold. The deeper gold is for the white section
 
-// Borders name the edition: silver Basic, gold Zeitgeist, white First Thought.
+// Borders name the edition: clean white Basic, gold Zeitgeist, torn old paper First Thought (tornPaper).
 const RIM=lock({
- silver:{stops:['#f3f5f6','#b3babf','#e8ebed','#9da5ab','#dde1e4'],line:'#737b81'},
  gold:{stops:['#f9e4a6','#c8923a','#f6da90','#b57c28','#eec76f'],line:'#7c5316'},
  white:{stops:['#ffffff','#ffffff'],line:'#cfc9bd'},
  novelty:{stops:['#ffb3d9','#ffd9a0','#c6f5c4','#9fe3ff','#c9b3ff','#ffb3e6','#ffe3a8','#a8f0dc'],line:'#5b4a7d'},
@@ -164,7 +177,7 @@ function draw(cv,i,d,art,frame=false){
  const paper=extra?extra.paper:z?'#0b0a0d':white?'#ffffff':basic&&type?TYPES[type].color:'#fff0d7'
  const ink=first?GOLD:white?GOLD_ON_WHITE:z?'#fff0d7':flat?'#17131c':basic?inkOn(paper):'#211d22'
  const accent=first?GOLD:white?GOLD_ON_WHITE:extra?blend(extra.accent):basic||tall?ink:colors[i] // full-art Zeitgeist is ivory, so gold lettering means First Thought
- const rim=basic?RIM.silver:z?RIM[extra?d.special:'gold']:white?RIM.white:null
+ const rim=basic?RIM.white:z?RIM[extra?d.special:'gold']:null // no rim: First Thought has torn paper
 
  function rect(x,y,w,h,f){c.fillStyle=f;c.fillRect(x,y,w,h)}
  // Long words get a smaller size instead of being squeezed.
@@ -303,6 +316,19 @@ function draw(cv,i,d,art,frame=false){
   c.beginPath();c.roundRect(0,0,W,H,corner);c.rect(0,0,W,H);c.clip('evenodd');c.clearRect(0,0,W,H);c.restore()
  }
 
+ // Edition plate: rises from the bottom border and says which edition this is.
+ function editionPlate(){
+  const label=extra?extra.label:kinds[i].toUpperCase(),mythic=extra&&d.special==='mythic',deep=type?DEEP[type]:'#3b3340'
+  c.save();c.font='bold 36px '+FONT.display;c.letterSpacing='7px'
+  const h=(c.measureText(label).width-7)/2+30,a=1311,b=H-22
+  c.beginPath()
+  if(rim){c.moveTo(500-h-34,b);c.lineTo(500-h,a);c.lineTo(500+h,a);c.lineTo(500+h+34,b)}
+  else{let seed=47;c.moveTo(500-h-26,b);for(let x=-h;x<=h;x+=8){seed=seed*16807%2147483647;c.lineTo(500+x,a+6*seed/2147483647)}c.lineTo(500+h+26,b)}
+  if(rim){const g=c.createLinearGradient(500-h,0,500+h,0);rim.stops.forEach((k,n)=>g.addColorStop(n/(rim.stops.length-1),k));c.fillStyle=g}else c.fillStyle=PAPER
+  c.fill();if(rim){c.strokeStyle=rim.line;c.lineWidth=3;c.stroke()}
+  c.textAlign='center';c.fillStyle=basic?deep:mythic?GOLD:rim?'#2a1705':'#4a2410';c.fillText(label,503.5,1360);c.restore()
+ }
+
  if(i<3){ // Basic, First Thought and Zeitgeist share everything except background, border and text color
   const B=FRAME.plate,strong=type?TYPES[type].color:'#651137',deep=type?DEEP[type]:'#651137'
   const head=flat?deep:first?GOLD:accent,body=ink,soft=flat?'#17131cb0':ink
@@ -354,10 +380,11 @@ function draw(cv,i,d,art,frame=false){
    let x=500-(line.reduce((n,k)=>n+k[1],0)+(line.length-1)*s*.26)/2
    for(const [word,len,f] of line){c.font=f;c.textAlign='left';c.fillStyle=f.startsWith('bold')?head:body;edge(word,x,y,s);c.fillText(word,x,y);x+=len+s*.26}
    y+=s+9}y+=14}
-  caps('I N S O M N I A',70,B.footer,22,225,soft);caps((extra?extra.label:kinds[i]).split('').join('\u2009'),500,B.footer,22,380,soft,'center');caps(serial,930,B.footer,22,190,soft,'right')
+  caps('I N S O M N I A',70,B.footer,22,225,soft);caps(serial,930,B.footer,22,190,soft,'right')
   edged=false
-  if(rim&&!flat)border()
-  else{c.save();c.beginPath();c.roundRect(0,0,W,H,FRAME.rim.corner);c.rect(0,0,W,H);c.clip('evenodd');c.clearRect(0,0,W,H);c.restore()}
+  if(rim)border();else c.drawImage(tornPaper(),0,0)
+  editionPlate()
+  if(!rim){c.save();c.beginPath();c.roundRect(0,0,W,H,FRAME.rim.corner);c.rect(0,0,W,H);c.clip('evenodd');c.clearRect(0,0,W,H);c.restore()}
   return need<=T.maxGrow
  }
 

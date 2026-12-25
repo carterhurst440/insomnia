@@ -82,14 +82,16 @@ Cards are never redrawn as whole images. Each one is three layers: the art, a lo
 
 | Card | Border | Bottom section |
 | --- | --- | --- |
-| First Thought | White | White |
-| First Thought, full art (`fullArt: true`) | None. Art to every edge | None. No tint. The year sits beside the era badge. The origin leads in italics, then the ability. All gold |
-| Basic (`character: true`) | None | None. The whole card is one flat color for the dream type, printed with that type's pattern |
-| Basic, alternate art (`alternate: true`) | Silver | Color of the dream type |
+| First Thought | Torn, aged paper | White |
+| First Thought, full art (`fullArt: true`) | Torn, aged paper | None. No tint. The year sits beside the era badge. The origin leads in italics, then the ability. All gold |
+| Basic (`character: true`) | White | None. The whole card is one flat color for the dream type, printed with that type's pattern |
+| Basic, alternate art (`alternate: true`) | White | Color of the dream type |
 | Zeitgeist | Gold | Black, with the art fading into it |
 | Zeitgeist, full art (`fullArt: true`) | Gold | None. The art runs behind ivory text |
 | Novelty (`special: 'novelty'`) | Iridescent, with star studs | Zeitgeist layout with pastel lettering and star dust |
 | Mythic (`special: 'mythic'`) | Midnight blue and gold, with star studs | Zeitgeist layout on a night sky |
+
+The border tells the edition. A plate in the same material rises from the bottom border and names it: Basic, First Thought, Zeitgeist, Novelty or Mythic.
 
 Every card also carries an era badge just below its type tab: a stone with a flame for Ancient (before 1 CE), a coin with a castle tower for Primitive (1 to 1599), a square with a lightning bolt for Modern (1600 on). The badge comes from the First Thought year in `chronology.js`, so it never needs to be typed.
 
