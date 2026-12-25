@@ -55,6 +55,36 @@ function bounds(art){
  for(let y=0;y<h;y++)for(let x=0;x<w;x++)if(px[(y*w+x)*4+3]>30){a=Math.min(a,x);e=Math.max(e,x);b=Math.min(b,y);f=Math.max(f,y)}
  const box=e<a?[0,0,art.width,art.height]:[a*s,b*s,(e-a+1)*s,(f-b+1)*s];boxes.set(art,box);return box
 }
+// Each dream type has its own name banner. l, r, a and b are the left, right, top and bottom of the name area.
+const BANNERS={
+ Daydream(c,l,r,a,b){ // a drifting cloud
+  const h=b-a,s=l+16,n=Math.max(2,Math.round((r-s)/86)),w=(r-s)/n
+  c.moveTo(s,b);c.arc(s+6,b-h*.3,h*.3,Math.PI/2,Math.PI*1.4)
+  for(let k=0;k<n;k++)c.quadraticCurveTo(s+w*(k+.5),a-(k%2?16:30),s+w*(k+1),a+12)
+  c.quadraticCurveTo(r+36,a+4,r+28,a+h*.42);c.arc(r+24,b-h*.27,h*.27,-Math.PI*.45,Math.PI/2);c.lineTo(s,b)},
+ Lucid(c,l,r,a,b){ // a clean-cut crystal
+  const m=(a+b)/2;c.moveTo(l+10,a);c.lineTo(r-4,a);c.lineTo(r+38,m);c.lineTo(r-4,b);c.lineTo(l+10,b);c.lineTo(l-10,m)},
+ Hallucination(c,l,r,a,b){ // edges that will not hold still
+  const n=48,f=k=>l-4+(r-l+18)*k/n,y=k=>Math.sin(k/n*Math.PI*2*Math.max(1.5,(r-l)/190))*9
+  c.moveTo(f(0),a+y(0));for(let k=1;k<=n;k++)c.lineTo(f(k),a+y(k))
+  c.bezierCurveTo(r+44,a+26,r-16,b-32,r+14,b+y(n));for(let k=n;k>=0;k--)c.lineTo(f(k),b+y(k));c.bezierCurveTo(l+12,b-32,l-22,a+28,f(0),a+y(0))},
+ Nightmare(c,l,r,a,b){ // jaws, open at the end
+  const m=(a+b)/2;c.moveTo(l,a+4);c.lineTo(r+66,a-6);c.lineTo(r+54,m-8);c.lineTo(r+40,a+17);c.lineTo(r+28,m-10);c.lineTo(r+14,a+22)
+  c.lineTo(r+2,m+2);c.lineTo(r+16,b-20);c.lineTo(r+30,m+12);c.lineTo(r+42,b-15);c.lineTo(r+56,m+10);c.lineTo(r+68,b+8);c.lineTo(l,b)},
+ Fantasy(c,l,r,a,b){ // a royal pennant
+  const m=(a+b)/2;c.moveTo(l,a);c.lineTo(r+44,a);c.lineTo(r+12,m);c.lineTo(r+44,b);c.lineTo(l,b)},
+ Slumber(c,l,r,a,b){ // a pillow with a crescent moon beside it
+  const h=b-a,m=(a+b)/2,q=h*.46;c.moveTo(l+q-8,a);c.lineTo(r+8-q+20,a);c.bezierCurveTo(r+36,a,r+36,b,r+28-q,b);c.lineTo(l+q-8,b);c.bezierCurveTo(l-16,b,l-16,a,l+q-8,a);c.closePath()
+  c.moveTo(r+38,a);c.bezierCurveTo(r+84,a+4,r+84,b-4,r+38,b);c.bezierCurveTo(r+60,b-24,r+60,a+24,r+38,a)},
+ Wonder(c,l,r,a,b){ // sunrays
+  const m=(a+b)/2,R=(b-a)/2;c.moveTo(l,a);c.lineTo(r-8,a);const n=6
+  for(let k=0;k<n;k++){const p=-Math.PI/2+Math.PI*(k+.5)/n,q=-Math.PI/2+Math.PI*(k+1)/n;c.lineTo(r-8+Math.cos(p)*(R+27),m+Math.sin(p)*(R+13));c.lineTo(r-8+Math.cos(q)*R,m+Math.sin(q)*R)}
+  c.lineTo(l,b)},
+ Dread(c,l,r,a,b){ // pinched like an hourglass
+  const m=(a+b)/2;c.moveTo(l-10,a-4);c.lineTo(r+34,a-4);c.bezierCurveTo(r+32,a+26,r+4,m-10,r+4,m);c.bezierCurveTo(r+4,m+10,r+32,b-22,r+34,b+4);c.lineTo(l-10,b+4);c.bezierCurveTo(l-8,b-22,l+8,m+10,l+8,m);c.bezierCurveTo(l+8,m-10,l-8,a+26,l-10,a-4)}
+}
+function banner(c,type,l,r,a,b){c.beginPath();(BANNERS[type]||BANNERS.Fantasy)(c,l,r,a,b);c.closePath()}
+
 function icon(c,name,x,y,scale=.89){
  const t=TYPES[name];if(!t)return
  const spin=t.spin||1
@@ -309,13 +339,11 @@ function draw(cv,i,d,art,frame=false){
   if(name||frame){
    const y=B.name;c.font='bold '+B.size+'px '+FONT.display
    const wide=Math.min(B.room,c.measureText(name).width),l=B.left-8,r=B.left+Math.max(150,wide)+52,a=y-68,b=y+23
-   let seed=[...name].reduce((n,k)=>n*31+k.charCodeAt(0)|0,7)>>>0
-   const cut=n=>{seed=(seed*16807+11)%2147483647;return (seed/2147483647-.5)*n}
    const label=nature.toUpperCase().split('').join('\u200a'),keep=edged;edged=false
    c.save();c.shadowColor='#0007';c.shadowBlur=flat?6:12;c.shadowOffsetY=3
-   c.fillStyle=nature==='Wonder'?deep:strong;c.beginPath();c.moveTo(l+cut(8),a+cut(8));c.lineTo(r+cut(12),a+cut(8));c.lineTo(r+8+cut(8),a+31);c.lineTo(r-2+cut(8),a+60);c.lineTo(r+cut(12),b+cut(8));c.lineTo(l+cut(8),b+cut(8));c.lineTo(l-5+cut(6),a+58);c.lineTo(l+3+cut(6),a+30);c.closePath();c.fill()
+   c.fillStyle=nature==='Wonder'?deep:strong;banner(c,type,l,r,a,b);c.fill()
    c.font='bold 27px '+FONT.display;const g=c.measureText(label).width,u=B.type,e=B.left+14
-   c.shadowBlur=5;c.fillStyle='#fff3dc';c.beginPath();c.moveTo(e+cut(5),u-29);c.lineTo(e+g+36+cut(6),u-30);c.lineTo(e+g+36+cut(6),u+11);c.lineTo(e+cut(5),u+12);c.closePath();c.fill();c.restore()
+   c.shadowBlur=5;c.fillStyle='#fff3dc';c.beginPath();c.moveTo(e+1,u-29);c.lineTo(e+g+37,u-30);c.lineTo(e+g+34,u+11);c.lineTo(e-1,u+12);c.closePath();c.fill();c.restore()
    txt(name,B.left+20,y,B.size,B.room,GOLD);if(!frame)txt(label,e+18,u,27,500,deep);edged=keep
   }
   if(titled)txt(meta,500,B.title-lift,33,800,flat||boxed?body:head,'center',s=>'italic '+s+'px '+FONT.body)

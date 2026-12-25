@@ -77,7 +77,7 @@ Then open `Site/index.html`. Use a local server to see the Cards tab, since brow
 Cards are never redrawn as whole images. Each one is three layers: the art, a locked template on top, and the words.
 
 - `Site/card-engine.js` draws every frame, for both the Cards tab and the Studio. Its `FRAME` values (borders, text positions, footer) and `TYPES` values (icons and colors) are locked. Change them only to change the design of every card.
-- The name sits at the top left beside the type symbol, so it can be read in a fanned hand. The name plate, type tab, era badge, realm badge and Aura are identical on every Basic, First Thought and Zeitgeist. They are drawn once, by the same code, from `FRAME.plate`.
+- The name sits at the top left beside the type symbol, so it can be read in a fanned hand. Each dream type has its own banner shape behind the name (`BANNERS`): cloud, crystal, wave, jaws, pennant, pillow and moon, sunrays, hourglass. The name plate, type tab, era badge, realm badge and Aura are identical on every Basic, First Thought and Zeitgeist. They are drawn once, by the same code, from `FRAME.plate`.
 - Each edition has its own border and bottom section:
 
 | Card | Border | Bottom section |
