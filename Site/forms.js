@@ -1,4 +1,5 @@
 // Shared by profile and Atlas slug. Preserve separate records for each attested form.
+// A Zeitgeist keeps the Somni's own name. The second entry is a working title and is never shown.
 const histories = {
   andor:[['Zeitgeist','The Indivisible','The stands are split between chants of “Moth” and “Owl.” When both sides take up the same rhythm, stars ignite in the great eyes. For one wingbeat, Andor can follow two paths at once. A single pass shields an ally and strikes across the arena.','Design']],
   skip:[['Zeitgeist','Sky Tide','A whole town wishes it could fly. Skip raises the sea above the roofs, and boats sail into the clouds. He grows with it, from a flying fish into a whale that fills the sky.','Design']],
@@ -42,7 +43,7 @@ function markers(id){
 function historyBlock(id){
  const list=records(id),c=classifications[id]||{}
  if(!list.length)return cast.some(o=>o.id===id)?'':'<div class="unknown">Atlas concept · No form documented yet.</div>'
- return `<div class="history"><small>Transformation</small><p>${c.novelty?'A proposed Novelty, born in Zeitgeist.':''}</p>${list.map(([form,title,desc,source])=>`<div><small>${form} · ${source}</small><strong>${title}</strong><p>${desc}</p></div>`).join('')}${c.mythic?'<p><b>Mythic</b> · Permanent Zeitgeist status'+(c.proposal?' (proposed)':'')+'.</p>':''}${c.forsaken?'<p><b>Forsaken</b> · Humanity has abandoned the idea that sustains this Somni.</p>':''}</div>`
+ return `<div class="history"><small>Transformation</small><p>${c.novelty?'A proposed Novelty, born in Zeitgeist.':''}</p>${list.map(([form,,desc,source])=>`<div><small>${form} · ${source}</small><p>${desc}</p></div>`).join('')}${c.mythic?'<p><b>Mythic</b> · Permanent Zeitgeist status'+(c.proposal?' (proposed)':'')+'.</p>':''}${c.forsaken?'<p><b>Forsaken</b> · Humanity has abandoned the idea that sustains this Somni.</p>':''}</div>`
 }
 function formIndex(){
  return `<h2>Main cast by classification</h2>`+formNames.map(k=>{
@@ -55,6 +56,6 @@ function illustrations(o){
  const natural={caldera:'form-caldera-natural'}
  const c=classifications[o.id]||{}
  const list=c.novelty&&!c.naturalArt?[]:[{key:c.naturalArt||natural[o.id]||o.id,label:'Basic form'}]
- for(const [type,title] of records(o.id))list.push({key:'form-'+o.id+'-'+type.toLowerCase(),label:type+' · '+title+(c.proposal?' (proposed)':'')})
+ for(const [type] of records(o.id))list.push({key:'form-'+o.id+'-'+type.toLowerCase(),label:type+(c.proposal?' (proposed)':'')})
  return list
 }

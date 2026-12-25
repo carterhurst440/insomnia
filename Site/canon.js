@@ -59,7 +59,7 @@ function fullRecord(o){
   ['Genesis',dateOf(o.id).label],['Origin',origins.find(x=>x.id===o.id)?.dream||o.dream],
   ['Temperament',o.traits?o.traits.join('. ')+'.':'Not written yet'],['Abilities',o.power.replace(' • ',': ')],
   ['Basic form',illustrations(o).some(x=>x.label==='Basic form')?'Illustrated':'No art yet'],
-  ['Zeitgeist form',forms.length?forms[0][1]+draft:none],['Zeitgeist history',forms.length?'Dates not set':none],
+  ['Zeitgeist form',forms.length?'Recorded'+draft:none],['Zeitgeist history',forms.length?'Dates not set':none],
   ['Novelty',c.novelty?'Yes'+draft:'No'],['Mythic',c.mythic?'Yes'+draft:'No'],['Forsaken',c.forsaken?'Yes':'No'],
   ['Kindred',[...related(twins,o.id),...related(kindred,o.id)].map(personLink).join(', ')||none],
   ['Twins',related(twins,o.id).map(personLink).join(', ')||none],

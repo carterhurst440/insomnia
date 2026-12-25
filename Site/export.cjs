@@ -20,7 +20,7 @@ function render(){
  function bio(o){
   const [a,b]=o.power.split(' • '),origin=origins.find(x=>x.id===o.id)
   return `<div class="bio"><h2>Abilities</h2><p>${b?'<strong>'+a+'</strong> · '+b:a}</p>
-  ${records(o.id).map(([kind,title,description])=>`<p><small>${kind} · ${title}</small><br>${description}</p>`).join('')}
+  ${records(o.id).map(([kind,,description])=>`<p><small>${kind}</small><br>${description}</p>`).join('')}
   ${o.traits?'<h2>Personality</h2><ul>'+o.traits.map(t=>'<li>'+t+'</li>').join('')+'</ul>':''}
   <h2>Story</h2>${o.bio.split('\n').map(t=>'<p>'+t+'</p>').join('')}${o.seed?'<blockquote>'+o.seed+'</blockquote>':''}
   <p><small>Origin</small> &nbsp; ${origin?.dream||o.dream}</p><p><small>Aura</small> &nbsp; ${o.fuel}</p></div>${fullRecord(o)}`
@@ -54,7 +54,8 @@ for(const o of cardSet){
  if(o.special&&(o.template!=='zeitgeist'||!engine.SPECIAL[o.special]))fail(at+': special must be novelty or mythic on a zeitgeist card')
  if(!['locked','draft'].includes(o.status))fail(at+' needs status locked or draft')
  if(!engine.TYPES[o.type])fail(at+' needs exactly one dream type')
- for(const k of ['name','serial','title','ability','text'])if(!o[k])fail(at+' is missing '+k)
+ for(const k of ['name','serial','ability','text',...(o.template==='zeitgeist'?[]:['title'])])if(!o[k])fail(at+' is missing '+k)
+ if(o.template==='zeitgeist'&&o.title)fail(at+' has a title. A Zeitgeist keeps the Somni’s own name')
  if(!o.art||!fs.existsSync(o.art))fail(at+' art not found: '+o.art)
 }
 

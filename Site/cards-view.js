@@ -5,7 +5,7 @@
   Short:['Moves like water.',''],
   Standard:['One or two lines explain what this ability does in a battle.','A second line covers the origin, trigger or extra attack.'],
   Long:['A longer ability takes up more lines here. The label and panel rise together to make room, and the footer stays exactly where it was on every other card.','The second paragraph can grow as well, so a detailed trigger or origin story still fits inside the same frame without smaller lettering.']}
- const labels={basic:['Attack','The Epithet','BA  ·  000'],'genesis':['Origin','Year','GN  ·  000'],zeitgeist:['Trigger','Zeitgeist Name','ZG  ·  000']}
+ const labels={basic:['Attack','The Epithet','BA  ·  000'],'genesis':['Origin','Year','GN  ·  000'],zeitgeist:['Trigger','','ZG  ·  000']}
  function sampleArt(){ // plain stand-in art, so the frame is easy to read
   const a=document.createElement('canvas');a.width=1000;a.height=1400;const c=a.getContext('2d'),g=c.createLinearGradient(0,0,0,1400)
   g.addColorStop(0,'#26365c');g.addColorStop(.7,'#5c7199');g.addColorStop(1,'#8393b0');c.fillStyle=g;c.fillRect(0,0,1000,1400)
