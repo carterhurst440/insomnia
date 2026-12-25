@@ -2,7 +2,7 @@
 // Relationships and conditions for Somni records. Use ids from cast.js.
 const twins=[['pursuit','mire']] // born from the same dream at the same moment. Always Kindred too.
 const kindred=[['pursuit','pursuit-kindred']] // different readings of one idea, at any time apart
-const opposites=[['tuck','plummet']] // two answers to the same human feeling
+const opposites=[['tuck','lurch']] // two answers to the same human feeling
 // {from:'id',to:'id',year:1914,event:'What changed'}. from ends when to begins. The only way a type can change.
 const distortions=[]
 const crownHistory={

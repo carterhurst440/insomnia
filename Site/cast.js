@@ -436,12 +436,12 @@ cast.push({
 })
 
 cast.push({
- id:'plummet',number:31,name:'Plummet',title:'The Man Above',nature:'D',
+ id:'lurch',number:31,name:'Lurch',title:'The Man Above',nature:'D',
  dream:'Falling without ever hitting the ground',
  fuel:'The moment whatever was holding you lets go',
- power:'Let Go • Plummet hooks a string to a rival, lifts them gently, then opens his fingers.',
+ power:'Let Go • Lurch hooks a string to a rival, lifts them gently, then opens his fingers.',
  traits:['Silent, patient and never angry','Never in a hurry','Speaks only through his marionettes, one word each','Always has one string already cut'],
- bio:'You think you are falling. You were being held, and he let go. Plummet stands above the dream in a long coat that turns to fog, with a row of wooden marionettes hanging from his fingers. Nobody has seen his face. There is only shadow under the brim, and two faint points of gold.\nHe never speaks for himself. His marionettes do it for him, one word each. One of them always looks a little like whoever is watching.',
+ bio:'You think you are falling. You were being held, and he let go. Lurch stands above the dream in a long coat that turns to fog, with a row of wooden marionettes hanging from his fingers. Nobody has seen his face. There is only shadow under the brim, and two faint points of gold.\nHe never speaks for himself. His marionettes do it for him, one word each. One of them always looks a little like whoever is watching.',
  seed:'“You.” “Were.” “Getting.” “Heavy.”',
  cards:[]
 })
@@ -451,6 +451,6 @@ cast.push({
  dream:'Resting because someone else is watching over you',
  fuel:'The trust it takes to fall asleep',
  power:'Tuck In • Tuck wraps his enormous ears around those he protects, dampening sound, fear and disturbances. One ear always remains raised, listening.',
- bio:'Long before beds, blankets or permanent homes, a small child fell asleep while being carried across an unfamiliar landscape. The child briefly awoke beneath a sky full of stars. There were strange sounds in the darkness, distant animals and unfamiliar terrain. Yet the child felt perfectly safe. And fell asleep again.\nIn that surrender of vigilance, Tuck was born. He represents the ability to rest because someone else is watching over you.\nBoth he and Plummet were born from humanity’s vulnerability during sleep. Plummet embodies the fear that something might let go. Tuck embodies the certainty that something won’t.',
+ bio:'Long before beds, blankets or permanent homes, a small child fell asleep while being carried across an unfamiliar landscape. The child briefly awoke beneath a sky full of stars. There were strange sounds in the darkness, distant animals and unfamiliar terrain. Yet the child felt perfectly safe. And fell asleep again.\nIn that surrender of vigilance, Tuck was born. He represents the ability to rest because someone else is watching over you.\nBoth he and Lurch were born from humanity’s vulnerability during sleep. Lurch embodies the fear that something might let go. Tuck embodies the certainty that something won’t.',
  cards:[]
 })

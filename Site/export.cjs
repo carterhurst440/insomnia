@@ -79,3 +79,5 @@ for(const [id,part] of Object.entries(parts)){
 }
 // Old address of the Lore tab.
 fs.writeFileSync('lore.html','<!doctype html><meta charset="utf-8"><title>Lore · INSOMNIA</title><meta http-equiv="refresh" content="0;url=ideas.html#lore"><a href="ideas.html#lore">Lore is now in Ideas</a>\n')
+// Old address from before Lurch was renamed.
+fs.writeFileSync('somni-plummet.html','<!doctype html><meta charset="utf-8"><title>Lurch · INSOMNIA</title><meta http-equiv="refresh" content="0;url=somni-lurch.html"><a href="somni-lurch.html">This Somni is now called Lurch</a>\n')
