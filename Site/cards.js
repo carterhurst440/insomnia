@@ -13,9 +13,9 @@
    title     epithet on a Basic, year on a Genesis. A Zeitgeist has none: it keeps the Somni's own name, and the template adds Z, ZM for a Mythic or ZN for a Novelty
    crop      fit: cover | contain, plus optional zoom, x and y (0 to 1, center is .5) */
 const cardSet=[
- {id:'skip-genesis-waterspout',template:'genesis',fullArt:true,status:'draft',name:'Skip',type:'Daydream',aura:10,serial:'GN  ·  016',title:'Prehistory',
+ {id:'skip-genesis-waterspout',template:'genesis',fullArt:true,status:'locked',name:'Skip',type:'Daydream',aura:10,serial:'GN  ·  016',title:'Prehistory',
   ability:'Make Believe',text:'As long as Skip believes it, the air carries him like water.',
-  ability2:'Origin',text2:'A ripple scattered the clouds on the lake. One fish stayed in the sky.',
+  ability2:'Origin',text2:'The sea climbed into the clouds. One fish never came back down.',
   art:'cards/skip-genesis-waterspout.webp',crop:{fit:'cover'}},
  {id:'skip-basic-character',template:'basic',status:'draft',name:'Skip',type:'Daydream',aura:10,serial:'BA  ·  016',title:'The Sky Swimmer',
   ability:'Make Believe',text:'As long as Skip believes it, the air carries him like water.',
