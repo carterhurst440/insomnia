@@ -24,8 +24,8 @@ const FLAT=lock({Daydream:'#9AD8FF',Lucid:'#8FE6CF',Hallucination:'#FFA6D2',Nigh
 // Darker version of each type color, for lettering on the flat color.
 const DEEP=lock({Daydream:'#0E5C99',Lucid:'#05665A',Hallucination:'#A3155F',Nightmare:'#9E1414',Fantasy:'#5C1FA6',Slumber:'#2A3588',Wonder:'#8A4F00',Dread:'#47540C'})
 
-// Background of a framed Somni card: one dusty color per type under the wash() paper texture. No pattern and no gradient. Ivory lettering sits on it.
-const BODY=lock({Daydream:'#527ba3',Lucid:'#46827a',Hallucination:'#94567f',Nightmare:'#9a504b',Fantasy:'#775b9b',Slumber:'#596299',Wonder:'#a07538',Dread:'#6e774d'})
+// Background of a framed Somni card: one bold color per type under the wash() paper texture. No pattern and no gradient. Ivory lettering sits on it.
+const BODY=lock({Daydream:'#2b77b8',Lucid:'#12806f',Hallucination:'#b03a86',Nightmare:'#b53a35',Fantasy:'#7a48bd',Slumber:'#4453b0',Wonder:'#ab6612',Dread:'#66791f'})
 
 const kinds=['Genesis','Zeitgeist','Basic','Human','Era','Region','Catalyst']
 const colors=['#754c73','#eeb967','#275689','#b43e29','#99531e','#14655b','#a3166e']
