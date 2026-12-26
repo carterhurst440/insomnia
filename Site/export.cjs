@@ -53,6 +53,7 @@ for(const o of cardSet){
  if(o.template!=='basic'&&(o.character||o.alternate))fail(at+': character and alternate are for Basic cards only')
  if(o.special&&(o.template!=='zeitgeist'||!engine.SPECIAL[o.special]))fail(at+': special must be novelty or mythic on a zeitgeist card')
  if(o.template==='distorted'&&(!o.fullArt||!engine.TYPES[o.from]||o.from===o.type||!o.somni))fail(at+': a Distorted card is full art, and needs somni plus an old type (from) that is not its new type')
+ if(o.scene&&(!o.character||!fs.existsSync(o.scene)))fail(at+': scene is background art for a character Basic, and the file must exist')
  if((o.low||o.ink)&&!o.fullArt)fail(at+': low and ink are for full art only')
  if(o.bigYear&&!(o.fullArt&&o.template==='genesis'))fail(at+': bigYear is for full-art Genesis cards only')
  if(!['locked','draft'].includes(o.status))fail(at+' needs status locked or draft')

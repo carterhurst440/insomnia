@@ -1,6 +1,6 @@
 // Cards tab. Runs at build time through export.cjs.
 const templateSet=[
- ['basic','Basic','One flat color and one pattern, set by the dream type. Clean white border and no scene, just the character.'],
+ ['basic','Basic','Clean white border. The character stands in front of a square window and can break out of it. The window shows background art, or the dream type pattern until there is some.'],
  ['genesis','Genesis','Textured silver holo border and white bottom section. The standard version.'],
  ['genesis-full','Genesis · Full art','Textured silver holo border. The year is the headline in large gold numbers, then the origin in italics.'],
  ['zeitgeist','Zeitgeist','Gold border and a Z after the name. The art fades into a black bottom section.'],

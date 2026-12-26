@@ -19,7 +19,7 @@
  async function job(btn){
   if(btn.dataset.card){
    const o=cardSet.find(x=>x.id===btn.dataset.card),{fit,...crop}=o.crop||{}
-   return [E.index(o.template),{v:E.values(o),mode:fit,framed:!o.fullArt,flat:o.character,era:btn.dataset.tag,realm:btn.dataset.place,special:o.template==='distorted'?'distorted':o.special,from:o.from,through:btn.dataset.through,low:o.low,ink:o.ink,...crop},await E.picture(o.art),'Insomnia-'+o.id]}
+   return [E.index(o.template),{v:E.values(o),mode:fit,framed:!o.fullArt,flat:o.character,era:btn.dataset.tag,realm:btn.dataset.place,special:o.template==='distorted'?'distorted':o.special,from:o.from,through:btn.dataset.through,scene:o.scene?await E.picture(o.scene):null,low:o.low,ink:o.ink,...crop},await E.picture(o.art),'Insomnia-'+o.id]}
   const [,id,variant]=btn.dataset.template.match(/^(.*?)(?:-(full|novelty|mythic))?$/),framed=variant!=='full'&&id!=='distorted',[second,title,serial]=labels[id],[text,text2]=words[choice.length]
   return [E.index(id),{v:['Name',choice.type,title,'Ability',text,text2,text2?second:'','10',serial],mode:'cover',framed,flat:id==='basic',era:choice.era,realm:choice.realm,special:id==='distorted'?id:variant,from:choice.type==='Wonder'?'Daydream':'Wonder'},id==='basic'?figure||=sampleFigure():blank||=sampleArt(),'Insomnia-template-'+btn.dataset.template]}
  let queue=E.fonts()

@@ -3,6 +3,7 @@
    template  basic | genesis | zeitgeist | distorted
    fullArt   true for a full-art Genesis or Zeitgeist. Leave it out for the standard version
    character true for a standard Basic: a transparent cut-out of the character on the flat color of its type
+   scene     background art for the window on a character Basic, without the character. The type pattern stands in until there is one
    alternate true for a Basic with a painted scene. Kept as alternate art
    bigYear   true for a special Genesis whose art has the year in giant letters behind the character. It still has the gold year line. Rare: only for chosen Somni
    low       true to set short text lower on full art, clear of the character's feet

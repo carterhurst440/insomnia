@@ -40,7 +40,7 @@ const FRAME=lock({
  first:{art:[0,0,1000,1400]},
  // Shared by Basic, Genesis and Zeitgeist, so name and type never move.
  plate:{left:212,name:118,size:76,room:540,type:170,year:58,title:1068,text:1124,origin:1096,end:1290,footer:1343},
- character:{center:[505,610],room:[850,740],floor:1000},
+ window:{left:70,top:206,right:930,bottom:1006,line:9,room:[900,850]},
  zeit:{art:[24,146,952,864],panel:1002,rules:[1094,1211],footer:1296},
  tall:{art:[24,24,952,1352],panel:1002,rules:[1094,1211],footer:1296},
  dark:{art:[0,146,1000,864],panel:1002,rules:[1094,1211],footer:1310}
@@ -81,6 +81,8 @@ const PATTERN={
  Dread(c){ // lines that sink in the middle
   c.lineWidth=13;for(let y=-420,j=0;y<1420;y+=44,j++){const s=60+j*11;c.beginPath();c.moveTo(-20,y);c.bezierCurveTo(330,y,390,y+s,500,y+s);c.bezierCurveTo(610,y+s,670,y,1020,y);c.stroke()}}
 }
+// Pale card color around the window on a Basic.
+const tint=a=>'#'+[[1,255],[3,250],[5,240]].map(([n,k])=>Math.round(parseInt(a.slice(n,n+2),16)*.26+k*.74).toString(16).padStart(2,'0')).join('')
 // Pattern shade: the flat color with a little of the deep color mixed in.
 const shade=(a,b)=>'#'+[1,3,5].map(n=>Math.round(parseInt(a.slice(n,n+2),16)*.87+parseInt(b.slice(n,n+2),16)*.13).toString(16).padStart(2,'0')).join('')
 
@@ -392,9 +394,17 @@ function draw(cv,i,d,art,frame=false){
   }
   const lift=Math.min(T.maxGrow,Math.max(d.low||broken?-70:0,need)) // low: short text sits lower, clear of the character's feet
   if(flat){
-   rect(0,0,W,H,flat);edged=false;c.save();c.fillStyle=c.strokeStyle=shade(flat,deep);PATTERN[type](c);c.restore()
-   if(show){const C=FRAME.character,[sx,sy,sw,sh]=bounds(art),k=Math.min(C.room[0]/sw,C.room[1]/sh)*(d.zoom||1),w=sw*k,h=sh*k
-    c.drawImage(art,sx,sy,sw,sh,C.center[0]-w/2+(.5-(d.x??.5))*800,C.center[1]-h/2+Math.max(0,C.floor-h/2-C.center[1])*.6+(.5-(d.y??.5))*800,w,h)}
+   // A square window holds the background: the card's own scene, or the type pattern until it has one. The character stands in front and may cross the frame.
+   const {left:X,top:Y,right:X2,bottom,line,room}=FRAME.window,Y2=bottom-lift,pane=(o=0)=>{c.beginPath();c.roundRect(X-o,Y-o,X2-X+2*o,Y2-Y+2*o,5+o*.4)}
+   rect(0,0,W,H,tint(flat));edged=false
+   c.save();c.shadowColor=deep+'66';c.shadowBlur=22;c.shadowOffsetY=7;c.fillStyle=strong;pane(line);c.fill();c.restore()
+   c.save();pane();c.clip()
+   if(d.scene&&!frame){const k=Math.max((X2-X)/d.scene.width,(Y2-Y)/d.scene.height),w=d.scene.width*k,h=d.scene.height*k;c.drawImage(d.scene,(X+X2-w)/2,(Y+Y2-h)/2,w,h)}
+   else{rect(X,Y,X2-X,Y2-Y,flat);c.fillStyle=c.strokeStyle=shade(flat,deep);PATTERN[type](c)}
+   const g=c.createLinearGradient(0,Y,0,Y+60);g.addColorStop(0,deep+'40');g.addColorStop(1,deep+'00');c.fillStyle=g;c.fillRect(X,Y,X2-X,60);c.restore()
+   if(show){const [sx,sy,sw,sh]=bounds(art),k=Math.min(room[0]/sw,(room[1]-lift)/sh)*(d.zoom||1),w=sw*k,h=sh*k,stand=Y2-2-h/2
+    c.save();c.beginPath();c.rect(0,0,W,Y2);c.clip();c.shadowColor='#0006';c.shadowBlur=16;c.shadowOffsetY=8
+    c.drawImage(art,sx,sy,sw,sh,500-w/2+(.5-(d.x??.5))*800,(h>(room[1]-lift)*.8?stand:Math.min(stand,Y+(Y2-Y)*.53))-h/2+(.5-(d.y??.5))*800,w,h);c.restore()}
   }else if(boxed){
    const [x,y,w,h]=F.art;rect(0,0,W,H,paper);c.save();c.beginPath();c.rect(x,y,w,h);c.clip();c.clearRect(0,0,W,H);if(show){rect(0,0,W,H,paper);paint()}c.restore()
    if(lift)rect(0,F.panel-lift,W,lift+1,paper);edged=false
