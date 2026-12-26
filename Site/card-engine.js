@@ -248,7 +248,7 @@ function stage(c,i,v,art,frame){
  return true}
 
 /* i: template index in kinds. d: {v:[name,type,meta,move,effect,more,second,aura,serial],mode,zoom,x,y,framed}
-   framed: true gives the standard card, false gives full art. A Basic is always standard. If it is missing, a Genesis is full art and a Zeitgeist is standard.
+   framed: false gives a full-art Zeitgeist. A Basic is always framed and a Genesis is always full art.
    holo: true gives a foil finish: the art on a framed card, the whole picture on full art.
    sub: the epithet, if title is something else. power: attack and defense, such as [3,4]. Leave it out until the numbers are set.
    dice: how many dice each attack throws, such as [2,1]. Leave it out until the counts are set.
@@ -459,7 +459,7 @@ function draw(cv,i,d,art,frame=false){
  // Basic, Genesis and Zeitgeist. Framed: art in a square window on the type's color, facts in rows, words in a box.
  // Full art: the same header, rows and box sit straight on the art. Lettering is dark on pale art and ivory on dark art.
  function somniCard(){
-  const {left:x,top,right:r,bottom,row:rh,box}=FRAME.window,w=r-x,full=!basic&&d.framed===false,NX=240,IV='#fff6e6',INK='#17131c'
+  const {left:x,top,right:r,bottom,row:rh,box}=FRAME.window,w=r-x,full=i===0||z&&d.framed===false,NX=240,IV='#fff6e6',INK='#17131c'
   const fd=n=>'bold '+n+'px '+FONT.display,fb=(n,q='bold ')=>q+n+'px '+FONT.body,flat=type?FLAT[type]:'#ddd3c0',deep=type?DEEP[type]:'#3b3340',lab=full?null:mixed(flat,'#ffffff',.3)
   const trigger=z&&/^trigger$/i.test(second)
   // Panels below the art: attacks with the dice you throw, a Genesis origin in italics, a Zeitgeist's trigger.

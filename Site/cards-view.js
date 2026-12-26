@@ -1,6 +1,9 @@
 // Draws the Cards tab with the shared engine. One canvas is reused, so long card lists stay light on phones.
 (()=>{
  const E=CardEngine,cv=document.createElement('canvas'),choice={type:'Daydream',era:'Ancient',realm:'Both',length:'Standard',finish:'Framed'}
+ // Basics are always framed and Genesis cards are always full art. Zeitgeists come both ways.
+ const FINISHES={basic:['Framed','Foil'],genesis:['Full art','Full-art foil'],zeitgeist:['Framed','Foil','Full art','Full-art foil']}
+ const finishOf=id=>{const has=FINISHES[id];return !has?'':has.includes(choice.finish)?choice.finish:has[/foil/i.test(choice.finish)?1:0]}
  const words={
   Short:['Moves like water.',''],
   Standard:['One or two lines explain what this ability does in a battle.','A second line covers the origin, trigger or extra attack.'],
@@ -16,7 +19,7 @@
  let blank
  async function job(btn){
   if(btn.dataset.card){
-   const o=cardSet.find(x=>x.id===btn.dataset.card),somni=E.index(o.template)<3,foil=/foil/i.test(choice.finish),full=o.template==='distorted'||/^Full/.test(choice.finish)&&o.fullArt,{fit,...crop}=full?o.crop||{}:{fit:o.crop?.fit,...(o.window||(o.fullArt?{}:o.crop))}
+   const o=cardSet.find(x=>x.id===btn.dataset.card),somni=E.index(o.template)<3,finish=finishOf(o.template),foil=/foil/i.test(finish),full=o.template==='distorted'||/^Full/.test(finish)&&o.fullArt,{fit,...crop}=full?o.crop||{}:{fit:o.crop?.fit,...(o.window||(o.fullArt?{}:o.crop))}
    return [E.index(o.template),{v:E.values(o),mode:fit,framed:!full,holo:somni&&foil,sub:btn.dataset.sub,dice:o.dice,power:o.power,flat:o.character,era:btn.dataset.tag,realm:btn.dataset.place,special:o.template==='distorted'?'distorted':o.special,from:o.from,through:btn.dataset.through,scene:o.scene?await E.picture(o.scene):null,lineArt:o.lineArt,...crop},o.art?await E.picture(o.art):null,'Insomnia-'+o.id+(full?'-full-art':'')+(somni&&foil?'-foil':'')]}
   if(world[btn.dataset.template])return [E.index(btn.dataset.template),{v:[...world[btn.dataset.template](),'','','','','','']},null,'Insomnia-template-'+btn.dataset.template]
   const [,id,variant]=btn.dataset.template.match(/^(.*?)(?:-(full|holo|novelty|mythic))?$/),framed=variant!=='full'&&id!=='distorted',[second,title,serial]=labels[id],[text,text2]=words[choice.length]
@@ -28,6 +31,7 @@
   waiting.add(btn)
   queue=queue.then(async()=>{
    waiting.delete(btn)
+   if(!btn.offsetParent){seen.unobserve(btn);seen.observe(btn);return} // on a tab you left: draw it when you come back
    const [i,d,art,file]=await job(btn),ok=E.draw(cv,i,d,art)
    const blob=await new Promise(r=>cv.toBlob(r)),img=btn.querySelector('img')
    if(btn.dataset.url)URL.revokeObjectURL(btn.dataset.url)
@@ -42,16 +46,17 @@
   large.src=link.href=b.dataset.url;large.alt=label;large.className='';large.style.background='';link.download=b.dataset.name
   viewer.querySelector('strong').textContent=label;viewer.showModal()}})
  const tabs=[...all('[role=tab]')],panel=t=>document.getElementById(t.getAttribute('aria-controls'))
- const finishes=document.querySelector('[data-finish]').parentNode // only Somni cards come in finishes
- const pick=(t,focus)=>{tabs.forEach(x=>{const on=x===t;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;panel(x).hidden=!on});finishes.hidden=!panel(t).hasAttribute('data-finishes');if(focus)t.focus();try{sessionStorage.setItem('edition',t.id)}catch{}}
+ const finishBar=document.querySelector('[data-finish]').parentNode
+ const syncFinish=t=>{const id=t.id.slice(4),has=FINISHES[id];finishBar.hidden=!has;if(has)all('[data-finish]').forEach(b=>{b.hidden=!has.includes(b.dataset.finish);b.setAttribute('aria-pressed',b.dataset.finish===finishOf(id))})}
+ const pick=(t,focus)=>{tabs.forEach(x=>{const on=x===t;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;panel(x).hidden=!on});syncFinish(t);if(focus)t.focus();try{sessionStorage.setItem('edition',t.id)}catch{}}
  tabs.forEach((t,n)=>{t.onclick=()=>pick(t);t.onkeydown=e=>{const step={ArrowRight:1,ArrowLeft:-1}[e.key];if(step)pick(tabs[(n+step+tabs.length)%tabs.length],true)}})
  try{const last=document.getElementById(sessionStorage.getItem('edition'));if(last)pick(last)}catch{}
- // Finish switch: any card can be framed or foil. Full art shows only the cards that have it.
+ // Finish switch. Each edition offers only the finishes it is printed in. Full art on Zeitgeists shows only the cards that have it.
  all('[data-finish]').forEach(b=>b.onclick=()=>{
   choice.finish=b.dataset.finish
-  all('[data-finish]').forEach(x=>x.setAttribute('aria-pressed',x===b))
+  syncFinish(tabs.find(t=>t.getAttribute('aria-selected')==='true'))
   const open=f=>!f.hidden
-  all('#library [data-finishes] figure').forEach(f=>f.hidden=/^Full/.test(choice.finish)&&!f.hasAttribute('data-full'))
+  all('#set-zeitgeist figure').forEach(f=>f.hidden=/^Full/.test(choice.finish)&&!f.hasAttribute('data-full'))
   all('#library .chapter').forEach(d=>d.hidden=![...d.querySelectorAll('figure')].some(open))
   tabs.forEach(t=>{const n=[...panel(t).querySelectorAll('figure')].filter(f=>open(f)&&!f.closest('.chapter')).length;t.querySelector('small').textContent=n;panel(t).querySelector('.none').hidden=n>0})
   all('[data-card]').forEach(t=>{seen.unobserve(t);seen.observe(t)})}) // redraws each card as it comes into view

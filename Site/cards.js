@@ -3,8 +3,8 @@
    template  basic | genesis | zeitgeist | distorted for Somni, or human | era | region | catalyst
    lineArt   human only: true when the art is a drawing on plain paper, so the sunburst shows through
    Every Somni card has the standard layout, framed or as a foil: the art sits inside a square window.
-   fullArt   true when the art is also printed as a rare full-art Genesis or Zeitgeist
-   window    zoom, x and y (0 to 1) of full-art pictures inside the standard square window
+   fullArt   true on every Genesis, which is always full art. On a Zeitgeist it means the art is also printed as a rare full art
+   window    Zeitgeist only: zoom, x and y (0 to 1) of a full-art picture inside the standard square window
    character true when a Basic's art is a transparent cut-out of the character instead of a painted scene
    scene     background art behind a cut-out character, without the character. The type pattern stands in until there is one
    alternate true for a cut-out Basic whose Somni also has a painted one. Kept as alternate art
@@ -22,7 +22,7 @@ const cardSet=[
  {id:'skip-genesis-waterspout',template:'genesis',fullArt:true,status:'locked',name:'Skip',type:'Daydream',aura:'10',power:[3,4],serial:'GN  ·  016',title:'Prehistory',
   ability:'Make Believe',text:'As long as Skip believes it, the air carries him like water.',
   ability2:'Origin',text2:'The sea climbed into the clouds. One fish never came back down.',
-  art:'cards/skip-genesis-waterspout.webp',crop:{fit:'cover'},window:{y:.45}},
+  art:'cards/skip-genesis-waterspout.webp',crop:{fit:'cover'}},
  {id:'skip-basic-character',alternate:true,template:'basic',status:'draft',name:'Skip',type:'Daydream',aura:'10',power:[3,4],serial:'BA  ·  016',title:'The Sky Swimmer',
   ability:'Make Believe',text:'As long as Skip believes it, the air carries him like water.',
   ability2:'Sky Dive',text2:'Skip dives beneath a wave and rises out of a cloud.',
@@ -38,7 +38,7 @@ const cardSet=[
  {id:'andor-genesis',template:'genesis',fullArt:true,status:'draft',name:'Andor',type:'Hallucination',aura:'10',power:[4,3],serial:'GN  ·  026',title:'18,000 BCE',
   ability:'Double Sight',text:'The moth tracks light while the owl follows movement in shadow.',
   ability2:'Origin',text2:'Two people saw the same wings. One saw a moth. The other saw an owl.',
-  art:'cards/andor-genesis.webp',crop:{fit:'cover',zoom:1.1,y:.4125},window:{y:.12}},
+  art:'cards/andor-genesis.webp',crop:{fit:'cover',zoom:1.1,y:.4125}},
  {id:'andor-basic-character',alternate:true,template:'basic',status:'draft',name:'Andor',type:'Hallucination',aura:'10',power:[4,3],serial:'BA  ·  026',title:'The Moth and the Owl',
   ability:'Double Sight',text:'The moth tracks light while the owl follows movement in shadow.',
   ability2:'Silent Strike',text2:'Andor flutters toward a flash and strikes silently at the hand that cast it.',
@@ -78,11 +78,11 @@ const cardSet=[
  {id:'lurch-genesis',template:'genesis',fullArt:true,status:'draft',name:'Lurch',type:'Dread',aura:'15',power:[5,4],serial:'GN  ·  031',title:'Circa 300,000 BCE',
   ability:'Let Go',text:'Lurch hooks a string to a rival, lifts them gently, then opens his fingers.',
   ability2:'Origin',text2:'Someone fell in a dream, and wondered who had been holding them.',
-  art:'cards/lurch-genesis.webp',crop:{fit:'cover',zoom:1.045,x:.472},window:{y:.02}},
+  art:'cards/lurch-genesis.webp',crop:{fit:'cover',zoom:1.045,x:.472}},
  {id:'pursuit-genesis',template:'genesis',fullArt:true,status:'draft',name:'Pursuit',type:'Dread',aura:'10',power:[5,2],serial:'GN  ·  025',title:'26,000 BCE',
   ability:'Keep Pace',text:'The faster a rival runs, the faster Pursuit becomes. When they stop, he stops.',
   ability2:'Origin',text2:'Someone fled a thing they never saw.',
-  art:'cards/pursuit-genesis.webp',crop:{fit:'cover'},window:{y:.3}},
+  art:'cards/pursuit-genesis.webp',crop:{fit:'cover'}},
  {id:'pursuit-basic-character',alternate:true,template:'basic',status:'draft',name:'Pursuit',type:'Dread',aura:'10',power:[5,2],serial:'BA  ·  025',title:'The Thing Behind You',
   ability:'Keep Pace',text:'The faster a rival runs, the faster Pursuit becomes. When they stop, he stops.',
   ability2:'No Harm Done',text2:'When Pursuit catches a rival, he simply stops.',
@@ -130,7 +130,7 @@ const cardSet=[
  {id:'tuck-genesis',template:'genesis',fullArt:true,status:'draft',name:'Tuck',type:'Slumber',aura:'10',power:[1,6],serial:'GN  ·  032',title:'Circa 80,000 BCE',
   ability:'Tuck In',text:'Tuck wraps his ears around an ally. No sound, fear or disturbance gets through.',
   ability2:'Origin',text2:'A child woke beneath strange stars, felt perfectly safe, and fell asleep again.',
-  art:'cards/tuck-genesis.webp',crop:{fit:'cover'},window:{y:.3}},
+  art:'cards/tuck-genesis.webp',crop:{fit:'cover'}},
  {id:'tuck-zeitgeist-homeward',template:'zeitgeist',fullArt:true,status:'draft',name:'Tuck',type:'Slumber',aura:'30',power:[2,11],serial:'ZG  ·  032',
   ability:'Homeward',text:'His ears become a canopy of stars, and he carries home all who sleep beneath it.',
   ability2:'Trigger',text2:'Thousands sleep under strange skies.',
@@ -138,7 +138,7 @@ const cardSet=[
  {id:'aster-genesis',template:'genesis',fullArt:true,bigYear:true,status:'draft',name:'Aster',type:'Wonder',aura:'10',power:[2,5],serial:'GN  ·  033',title:'1,500 BC',
   ability:'Fixed Star',text:'Aster’s star never moves. Allies who follow it cannot be lost or led astray.',
   ability2:'Origin',text2:'“The heavens know the way.”',
-  art:'cards/aster-genesis.webp',crop:{fit:'cover',zoom:.97,y:.54},window:{y:.13}},
+  art:'cards/aster-genesis.webp',crop:{fit:'cover',zoom:.97,y:.54}},
  {id:'aster-zeitgeist',template:'zeitgeist',fullArt:true,status:'draft',name:'Aster',type:'Wonder',aura:'30',power:[6,7],serial:'ZG  ·  033',
   ability:'Follow the Star',text:'Every lost ally sees the star, and returns to the fight.',
   ability2:'Trigger',text2:'A whole fleet looks up at once.',

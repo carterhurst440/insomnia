@@ -79,14 +79,14 @@ Cards are never redrawn as whole images. Each one is three layers: the art, a lo
 - `Site/card-engine.js` draws every frame, for both the Cards tab and the Studio. Its `FRAME` values (borders, text positions, footer) and `TYPES` values (icons and colors) are locked. Change them only to change the design of every card.
 - A Zeitgeist has a gold **Z** after its name (Mire Z), a Mythic has **ZM** (Mire ZM) and a Novelty has **ZN** (Mire ZN). A Distorted Somni has a split **D** (Aster D). The template adds the letters, so `name` stays the plain name.
 - A Somni card has a suit banner in the top left corner: loose cloth hanging from the border in the dream type's color. It carries the suit symbol, the era symbol and, once it is set, the realm symbol. The name is beside it. The stats box is always at the top right: a sword with the attack, a shield with the defense (`power: [3,4]`) and the minimum Aura (`aura`) on a darker strip below. It shows only the numbers a card has. The numbers on the cards now are placeholders: attack plus defense is 7 at 10 Aura, 9 at 15, 13 at 30 and 15 at 35. They will be replaced once the fight rules are set. Below the art each attack has its own panel, with room on the right. How attack and defense play out is still open. Dice counts (`dice: [2,1]`) are supported but parked. A Genesis also has its origin in italics and a Zeitgeist its trigger. One function, `somniCard()`, draws every Basic, Genesis and Zeitgeist. `BODY` holds the background colors: one bold color per type, with no pattern and no gradient. `wash()` adds the mottled paper texture, the same on every card.
-- Each edition has its own border. Every card comes framed or as a foil. Full art is rare, and full-art foil is rarest. Framed art fills a window about 832 × 650 px. It gets shorter only when the words need more room.
+- Each edition has its own border. A Basic is always framed and a Genesis is always full art. A Zeitgeist is framed, with full art as the rare version. Any of them can be a foil. Framed art fills a window about 832 × 650 px. It gets shorter only when the words need more room.
 
 | Card | Border | Layout |
 | --- | --- | --- |
 | Basic | White | Framed: art in a square window on the color of its dream type |
-| Genesis | Textured silver holo | Framed, with the year in gold under the name |
+| Genesis (`fullArt: true`, required) | Textured silver holo | Always full art, with the year in gold under the name |
 | Zeitgeist | Gold | Framed, with a gold Z after the name and the trigger in its own strip |
-| Full art (`fullArt: true`), Genesis and Zeitgeist | Same as the edition | The art fills the card, with the same header and attacks straight on it. No tint. The engine picks dark lettering for pale, calm art and ivory for dark or busy art. Nothing sits behind the words: no blur, no tint. A special Genesis (`bigYear: true`) has the year in giant letters behind the character, as part of the art. Keep these rarest of all |
+| Full art: every Genesis, and a Zeitgeist with `fullArt: true` | Same as the edition | The art fills the card, with the same header and attacks straight on it. No tint. The engine picks dark lettering for pale, calm art and ivory for dark or busy art. Nothing sits behind the words: no blur, no tint. A special Genesis (`bigYear: true`) has the year in giant letters behind the character, as part of the art. Keep these rarest of all |
 | Novelty (`special: 'novelty'`) | Iridescent, with star studs | Zeitgeist layout with pastel lettering and star dust |
 | Mythic (`special: 'mythic'`) | Midnight blue and gold, with star studs | Zeitgeist layout on a night sky |
 | Distorted (`template: 'distorted'`) | Black, fractured. Old type color runs into the new one | Full art. The year of the Distortion is the headline, split between both colors, then what changed in italics |
@@ -113,11 +113,10 @@ A realm symbol below it shows where the Somni can exist: Somnia, Earth or both. 
 - `Site/fonts/` holds the card fonts, so a card looks the same on every device.
 - Longer text shrinks slightly first. Very long text then starts higher, by up to 196 px, and past that the Cards tab shows a warning. The name never moves.
 
-**Editions:** the Cards tab groups cards as Basic, Zeitgeist and Genesis, with a switch for Framed, Foil, Full art and Full-art foil. One record in `Site/cards.js` covers every finish. `window` sets how a full-art picture is cropped inside the framed window. A Basic can use a transparent cut-out of the character instead of a painted scene (`character: true`). It stands in front of its own background (`scene`), or its type's locked pattern (`PATTERN`) until there is one: Daydream wisps, Lucid grid, Hallucination warped rings, Nightmare closing jaws, Fantasy diamonds, Slumber quilt and moons, Wonder sunburst, Dread sinking lines. When a Somni has a painted Basic too, the cut-out is kept as alternate art (`alternate: true`).
+**Editions:** the Cards tab groups cards as Basic, Zeitgeist and Genesis, with a switch for the finishes each one is printed in. One record in `Site/cards.js` covers every finish. `window` sets how a full-art Zeitgeist picture is cropped inside the framed window. A Basic can use a transparent cut-out of the character instead of a painted scene (`character: true`). It stands in front of its own background (`scene`), or its type's locked pattern (`PATTERN`) until there is one: Daydream wisps, Lucid grid, Hallucination warped rings, Nightmare closing jaws, Fantasy diamonds, Slumber quilt and moons, Wonder sunburst, Dread sinking lines. When a Somni has a painted Basic too, the cut-out is kept as alternate art (`alternate: true`).
 
 **To add a card:** save the art, without text or borders, in `Site/cards/`, then add a record to `cards.js`. Use `status: 'draft'` until it is approved. The build stops if a dream type, template or art file is wrong.
 
-Full art can use `low: true` (short text sits lower, clear of the feet) and `ink: true` (dark lettering over pale art).
 
 Art sizes: Genesis 1000 × 1400 or larger. Basic 1000 × 1000 or larger, quiet at the top. Zeitgeist a square transparent PNG or art on black.
 
