@@ -32,7 +32,7 @@ const cardsPage=`<div class="intro"><small>Card set</small><h1>Cards</h1><p>Ever
 <nav class="chips" aria-label="Cards sections"><a href="#library">Cards</a><a href="#templates">Templates</a><a href="#back">Card backs</a><a href="#logos">Logos</a><a href="#types">Dream types</a><a href="studio.html">Studio ↗</a></nav>
 <noscript><p class="panel">Cards are drawn in the browser. Turn on JavaScript to see them.</p></noscript>
 <section id="library"><h2>Cards</h2>${editionTabs.replace('</div>','</div><div class="chips" role="group" aria-label="Finish">'+['Framed','Foil','Full art','Full-art foil'].map((n,i)=>`<button data-finish="${n}" aria-pressed="${!i}">${n}</button>`).join('')+'</div>')}</section>
-<section id="templates"><h2>Templates</h2><p>Pick a dream type, era, realm or text length. The suit tab, name and minimum Aura sit in the same place on every Somni card.</p>
+<section id="templates"><h2>Templates</h2><p>Pick a dream type, era, realm or text length. The suit scroll, name and minimum Aura sit in the same place on every Somni card.</p>
 <div class="chips" role="group" aria-label="Dream type">${Object.keys(palette.natures).map((n,i)=>`<button data-type="${n}" aria-pressed="${!i}" style="--t:${palette.natures[n]}">${n}</button>`).join('')}</div>
 <div class="chips" role="group" aria-label="Era">${eras.map((e,i)=>`<button data-era="${e.name}" aria-pressed="${!i}">${e.name}</button>`).join('')}</div>
 <div class="chips" role="group" aria-label="Realm">${['Somnia','Earth','Both'].map(n=>`<button data-realm="${n}" aria-pressed="${n==='Both'}">${n==='Both'?'Both realms':n}</button>`).join('')}</div>

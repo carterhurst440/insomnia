@@ -458,7 +458,7 @@ function draw(cv,i,d,art,frame=false){
  // Basic, Genesis and Zeitgeist. Framed: art in a square window on the type's color, facts in rows, words in a box.
  // Full art: the same header, rows and box sit straight on the art. Lettering is dark on pale art and ivory on dark art.
  function somniCard(){
-  const {left:x,top,right:r,bottom,row:rh,box}=FRAME.window,w=r-x,full=!basic&&d.framed===false,NX=226,IV='#fff6e6',INK='#17131c'
+  const {left:x,top,right:r,bottom,row:rh,box}=FRAME.window,w=r-x,full=!basic&&d.framed===false,NX=240,IV='#fff6e6',INK='#17131c'
   const fd=n=>'bold '+n+'px '+FONT.display,fb=(n,q='bold ')=>q+n+'px '+FONT.body,flat=type?FLAT[type]:'#ddd3c0',deep=type?DEEP[type]:'#3b3340',lab=full?null:mixed(flat,'#ffffff',.3)
   const trigger=z&&/^trigger$/i.test(second),story=!trigger&&!second
   const born=[d.born,d.through].filter(Boolean).join(' – '),realm={Both:'Somnia and Earth'}[d.realm]||d.realm
@@ -506,13 +506,25 @@ function draw(cv,i,d,art,frame=false){
    if(full){c.save();c.lineJoin='round';const g=k===INK?'#ffffff':'#0b0812';c.shadowColor=g;c.shadowBlur=9;c.strokeStyle=g+(k===INK?'66':'c0');c.lineWidth=k===INK?3.5:5.5;c.strokeText(t,X,Y);c.restore()}
    c.save();c.globalAlpha=full?1:alpha;c.fillStyle=k;c.fillText(t,X,Y);c.restore()}
   const gold=(t,X,Y,f)=>{c.save();c.font=f;c.textAlign='left';c.lineJoin='round';c.strokeStyle='#2a1705';c.lineWidth=7;c.shadowColor='#0009';c.shadowBlur=6;c.strokeText(t,X,Y);c.shadowColor='transparent';c.fillStyle='#ffce5c';c.fillText(t,X,Y);c.restore()}
-  // suit tab: square, in line with the left edge of the art window
-  c.save();c.shadowColor='#0009';c.shadowBlur=16;c.shadowOffsetY=3;c.fillStyle=type?TYPES[type].color:'#7d7588';c.beginPath();c.rect(77,-20,128,208);c.fill();c.shadowColor='transparent';c.strokeStyle='#fff6e6';c.lineWidth=5;c.stroke();c.restore();icon(c,type,141,110,.98)
+  // suit scroll: hangs from the border in the type's color and rolls up at the bottom, showing the paper's ivory back
+  {const col=type?TYPES[type].color:'#7d7588',L=80,R=202,e=172,ry=15,cy=e+ry-3,A=L-9,B=R+9
+   c.save();c.shadowColor='#000a';c.shadowBlur=14;c.shadowOffsetY=4;c.fillStyle=col;c.fillRect(L,-20,R-L,e+26);c.shadowColor='transparent'
+   c.fillStyle='#fff6e6';c.fillRect(L,-20,5,e+20);c.fillRect(R-5,-20,5,e+20)
+   let g=c.createLinearGradient(0,31,0,62);g.addColorStop(0,'#0006');g.addColorStop(1,'#0000');c.fillStyle=g;c.fillRect(L,31,R-L,31) // shade under the border
+   g=c.createLinearGradient(0,e-24,0,e);g.addColorStop(0,'#0000');g.addColorStop(1,'#0006');c.fillStyle=g;c.fillRect(L,e-24,R-L,24) // shade above the roll
+   const base='#f3e6cb',dark='#a98d63',lite='#fffdf4'
+   c.shadowColor='#000b';c.shadowBlur=12;c.shadowOffsetY=6
+   g=c.createLinearGradient(0,cy-ry,0,cy+ry);[[0,dark],[.16,base],[.36,lite],[.62,base],[1,dark]].forEach(q=>g.addColorStop(...q));c.fillStyle=g
+   c.beginPath();c.moveTo(A,cy-ry);c.lineTo(B,cy-ry);c.ellipse(B,cy,8,ry,0,-p/2,p/2);c.lineTo(A,cy+ry);c.ellipse(A,cy,8,ry,0,p/2,p*1.5);c.closePath();c.fill();c.shadowColor='transparent'
+   c.strokeStyle='#2a1a0c99';c.lineWidth=2;c.stroke()
+   // the open end of the roll, with its spiral
+   c.fillStyle=dark;c.beginPath();c.ellipse(B,cy,8,ry,0,0,7);c.fill();c.stroke();c.strokeStyle=lite;c.lineWidth=2.2;c.beginPath();for(let n=0;n<=44;n++){const q=n/44*p*3.6-p/2,k=1-n/44*.86;c.lineTo(B+7*k*Math.cos(q),cy+(ry-2)*k*Math.sin(q))}c.stroke()
+   c.restore();icon(c,type,141,104,.94)}
   if(!frame){
-   const nameRoom=(stake?540:690)-(z?100:0);let n=78;do c.font=fd(n--);while(n>30&&c.measureText(name).width>nameRoom);n++
+   const nameRoom=(stake?526:676)-(z?100:0);let n=78;do c.font=fd(n--);while(n>30&&c.measureText(name).width>nameRoom);n++
    put(name,NX,128,fd(n),'left',head);c.font=fd(n);if(z&&name)gold('Z',NX+c.measureText(name).width+16,129,'italic bold 84px '+FONT.display)
    const epithet=d.sub||(i?meta:'')
-   if(i===0&&meta){let k=1,P=yearParts(50,44,27);for(;k>.5;k-=.03)if(P.reduce((m,[t,v])=>(c.font=fd(v*k),m+c.measureText(t).width+11),0)<=(stake?560:690))break
+   if(i===0&&meta){let k=1,P=yearParts(50,44,27);for(;k>.5;k-=.03)if(P.reduce((m,[t,v])=>(c.font=fd(v*k),m+c.measureText(t).width+11),0)<=(stake?546:676))break
     let X=NX+2;for(const [t,v] of P){gold(t,X,186,fd(v*k));c.font=fd(v*k);X+=c.measureText(t).width+11}}
    else if(epithet&&!full)put(epithet,NX+2,180,fb(31,'italic '),'left',head,.85)
    if(stake){put(stake,r,132,fd(62),'right',head);c.letterSpacing='2px';put('MIN AURA',r+2,180,fd(22),'right',head,.85);c.letterSpacing='0px'}
