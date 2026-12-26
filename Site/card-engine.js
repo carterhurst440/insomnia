@@ -24,8 +24,8 @@ const FLAT=lock({Daydream:'#9AD8FF',Lucid:'#8FE6CF',Hallucination:'#FFA6D2',Nigh
 // Darker version of each type color, for lettering on the flat color.
 const DEEP=lock({Daydream:'#0E5C99',Lucid:'#05665A',Hallucination:'#A3155F',Nightmare:'#9E1414',Fantasy:'#5C1FA6',Slumber:'#2A3588',Wonder:'#8A4F00',Dread:'#47540C'})
 
-// Background of a framed Somni card: one solid color per type, no pattern and no gradient, with ivory lettering on it.
-const BODY=lock({Daydream:'#155c9f',Lucid:'#07695f',Hallucination:'#93206a',Nightmare:'#961d1d',Fantasy:'#5d2ca2',Slumber:'#2c3990',Wonder:'#a35602',Dread:'#4b5a12'})
+// Background of a framed Somni card: one dusty color per type under the wash() paper texture. No pattern and no gradient. Ivory lettering sits on it.
+const BODY=lock({Daydream:'#3d6b98',Lucid:'#2f7369',Hallucination:'#87416f',Nightmare:'#8e3a35',Fantasy:'#66478f',Slumber:'#444f8c',Wonder:'#94641f',Dread:'#5c6637'})
 
 const kinds=['Genesis','Zeitgeist','Basic','Human','Era','Region','Catalyst']
 const colors=['#754c73','#eeb967','#275689','#b43e29','#99531e','#14655b','#a3166e']
@@ -103,6 +103,25 @@ function grain(dark){
  c.fillStyle=dark?'#fff2cc18':'#50260f10'
  for(let j=0,seed=191;j<17500;j++){seed=seed*16807%2147483647;const x=W*seed/2147483647;seed=seed*16807%2147483647;c.fillRect(x,H*seed/2147483647,1+j%3,1.4)}
  return grains[dark]=g
+}
+// Mottled paper for the card behind the art: soft watercolor clouds, faint brush drag and fine tooth.
+// Built from light and dark only, so it works over any color. The same on every card, so it is drawn once and reused.
+let washSheet
+function wash(){
+ if(washSheet)return washSheet
+ const W=FRAME.width,H=FRAME.height,w=250,h=350,small=document.createElement('canvas'),g=document.createElement('canvas'),q=small.getContext('2d'),c=g.getContext('2d')
+ small.width=w;small.height=h;g.width=W;g.height=H
+ let seed=4177;const R=()=>(seed=seed*16807%2147483647)/2147483647,ease=t=>t*t*(3-2*t)
+ const field=(nx,ny)=>{const v=Array.from({length:(nx+2)*(ny+2)},R);return (x,y)=>{const a=x/w*nx,b=y/h*ny,i=a|0,j=b|0,u=ease(a-i),t=ease(b-j),k=j*(nx+2)+i;return ((v[k]*(1-u)+v[k+1]*u)*(1-t)+(v[k+nx+2]*(1-u)+v[k+nx+3]*u)*t)*2-1}}
+ const big=field(3,4),mid=field(7,10),low=field(16,22),fine=field(42,58),speck=field(110,154),drag=field(9,120),warp=field(5,7)
+ const px=q.createImageData(w,h)
+ for(let y=0;y<h;y++)for(let x=0;x<w;x++){
+  const X=Math.max(0,Math.min(w-1,x+warp(x,y)*16)),Y=Math.max(0,Math.min(h-1,y+warp(y*w/h,x*h/w)*16)),m=mid(X,Y)
+  const v=big(x,y)*.34+m*.34+low(X,Y)*.24+fine(x,y)*.15+speck(x,y)*.09+drag(X,Y)*.12+Math.max(0,1-Math.abs(m-.12)*16)*.12
+  const k=(y*w+x)*4;px.data[k]=px.data[k+1]=px.data[k+2]=v>0?255:0;px.data[k+3]=Math.min(255,Math.abs(v)*(v>0?74:88))}
+ q.putImageData(px,0,0);c.imageSmoothingQuality='high';c.drawImage(small,0,0,W,H)
+ for(let n=0;n<52000;n++){c.fillStyle=n%2?'#ffffff12':'#00000016';c.fillRect(W*R(),H*R(),1+2*R(),1+R())}
+ return washSheet=g
 }
 // Textured silver holo for the Genesis border: brushed silver, a soft rainbow, then fine etched lines and glints.
 // The same on every card, so it is drawn once and reused.
@@ -467,7 +486,7 @@ function draw(cv,i,d,art,frame=false){
      u.globalCompositeOperation='destination-in';const g=u.createLinearGradient(0,rowTop-120,0,rowTop-40);g.addColorStop(0,'#0000');g.addColorStop(1,'#000');u.fillStyle=g;u.fillRect(0,0,W,H);c.drawImage(o,0,0)}
     if(d.holo)foil(c,0,0,W,H)}
   }else{
-   rect(0,0,W,H,type?BODY[type]:'#403a4a')
+   rect(0,0,W,H,type?BODY[type]:'#57505f');c.drawImage(wash(),0,0)
    c.fillStyle='#00000070';c.fillRect(x-7,top-7,w+14,bot-top+14)
    c.save();c.beginPath();c.rect(x,top,w,bot-top);c.clip();const h=bot-top
    const fill=(a,zoom=1,X=.5,Y=.5,contain)=>{const k=Math[contain?'min':'max'](w/a.width,h/a.height)*zoom,aw=a.width*k,ah=a.height*k,run=n=>contain?Math.max(800,Math.abs(n)):Math.abs(n);c.drawImage(a,x+(w-aw)/2+(.5-X)*run(aw-w),top+(h-ah)/2+(.5-Y)*run(ah-h),aw,ah)}
