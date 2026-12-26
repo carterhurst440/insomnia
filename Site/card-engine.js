@@ -414,7 +414,7 @@ function draw(cv,i,d,art,frame=false){
     c.save();c.beginPath();c.rect(0,0,W,145);c.rect(0,969-lift,W,H);c.clip();c.drawImage(grain(true),0,0);c.restore();if(extra)dust()}
   }
   // Aura
-  const light=boxed&&!flat?'#fff5dc':head,was=edged;if(boxed&&!flat)edged=true
+  const onArt=boxed&&!flat||d.ink,light=onArt?'#fff5dc':head,was=edged;if(onArt)edged=true // dark lettering suits a pale lower third, but the number sits on the art at the top
   if(stake){txt(stake,869,110,66,128,light,'center');caps('Min Aura',869,150,24,151,light,'center')}
   edged=was
   // name plate: a bar in the type color that comes out from behind the type tab and fades into the art after the name
