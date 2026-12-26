@@ -41,7 +41,7 @@ const FRAME=lock({
  first:{art:[0,0,1000,1400]},
  // Used by Novelty, Mythic and Distorted.
  plate:{left:212,name:118,size:76,room:540,type:170,title:1068,text:1124,origin:1096,end:1290,footer:1343},
- window:{left:84,top:222,right:916,bottom:950,box:1296}, // bottom is for blank frames. On a card the window fills the space above the attacks
+ window:{left:84,top:222,right:916,bottom:872,box:1296}, // the window ends here on every framed card. It only rises further when the words need more room
  zeit:{art:[24,146,952,864],panel:1002,rules:[1094,1211],footer:1296},
  tall:{art:[24,24,952,1352],panel:1002,rules:[1094,1211],footer:1296}
 })
@@ -250,7 +250,7 @@ function stage(c,i,v,art,frame){
 /* i: template index in kinds. d: {v:[name,type,meta,move,effect,more,second,aura,serial],mode,zoom,x,y,framed}
    framed: true gives the standard card, false gives full art. A Basic is always standard. If it is missing, a Genesis is full art and a Zeitgeist is standard.
    holo: true gives a foil finish: the art on a framed card, the whole picture on full art.
-   sub: the epithet, if title is something else. dice: how many dice each attack throws, such as [2,1]. Leave it out until the counts are set. quiet: true softens busy full art behind the words.
+   sub: the epithet, if title is something else. dice: how many dice each attack throws, such as [2,1]. Leave it out until the counts are set.
    flat: true when the art is a cut-out character. It stands on scene, or the type pattern. Basic only.
    era: Ancient, Primitive or Modern. realm: Somnia, Earth or Both.
    special: novelty or mythic, Zeitgeist only. distorted draws the Distorted card: from is the old type, title is the year.
@@ -463,27 +463,24 @@ function draw(cv,i,d,art,frame=false){
   const trigger=z&&/^trigger$/i.test(second)
   // Panels below the art: attacks with the dice you throw, a Genesis origin in italics, a Zeitgeist's trigger.
   const D=d.dice||[],room=w-44,gap=full?0:10,most=full?460:520
-  let L=30,LH,blocks,textH
+  let L=full?30:33,LH,blocks,textH
   for(;;L--){
    LH=L+8;blocks=[]
-   const attack=(title,text,n=0)=>{if(title||text){const lines=wrap('',text,L,'normal',room);blocks.push({title,n:Math.min(6,Math.max(0,n|0)),lines,h:(title?82:28)+lines.length*LH})}}
+   const attack=(title,text,n=0)=>{if(title||text){const lines=wrap('',text,L,full?'bold':'normal',room);blocks.push({title,n:Math.min(6,Math.max(0,n|0)),lines,h:(title?82:28)+lines.length*LH})}}
    const strip=(kind,lines)=>blocks.push({kind,lines,h:lines.length*LH+28})
-   if(origin){if(effect)strip('story',balance('',effect,L,'italic',room));attack(second,more,D[0])}
-   else{attack(move,effect,D[0]);if(trigger)strip('trigger',wrap('Trigger',more,L,'normal',room));else attack(second,more,D[1])}
+   if(origin){if(effect)strip('story',balance('',effect,L,full?'italic bold':'italic',room));attack(second,more,D[0])}
+   else{attack(move,effect,D[0]);if(trigger)strip('trigger',wrap('Trigger',more,L,full?'bold':'normal',room));else attack(second,more,D[1])}
    textH=blocks.reduce((n,q)=>n+q.h,0)+gap*Math.max(0,blocks.length-1)
    if(textH<=most||L<=25)break}
-  const fits=textH<=most,rowTop=box-textH,bot=frame?bottom:rowTop-20
+  const fits=textH<=most,rowTop=full?box-textH:Math.min(bottom+20,box-textH),bot=full?bottom:rowTop-20
+  if(!full&&blocks.length){const spare=(box-rowTop-textH)/blocks.length;blocks.forEach(q=>{q.h+=spare;q.pad=spare/2})}
   let head=IV,low=IV
   c.save()
   if(full){
    if(show){if((d.zoom||1)<1)c.drawImage(art,0,0,W,H);paint()
-    const light=(X,Y,A,B)=>{const px=c.getImageData(X,Y,A,B).data;let n=0,t=0;for(let k=0;k<px.length;k+=164){t+=.2126*px[k]+.7152*px[k+1]+.0722*px[k+2];n++}return t/n}
+    const light=(X,Y,A,B)=>{const px=c.getImageData(X,Y,A,B).data;let n=0,t=0,u=0;for(let k=0;k<px.length;k+=164){const v=.2126*px[k]+.7152*px[k+1]+.0722*px[k+2];t+=v;u+=v*v;n++}t/=n;return Math.sqrt(u/n-t*t)>46?0:t} // busy art counts as dark, so it gets ivory letters
     if(light(210,60,500,130)>158)head=INK
-    if(!d.quiet&&light(80,rowTop-50,840,box-rowTop+50)>138)low=INK
-    if(d.quiet){ // softens busy art behind the words, in the art's own colors
-     const o=document.createElement('canvas'),m=document.createElement('canvas');o.width=W;o.height=H;m.width=25;m.height=35;m.getContext('2d').drawImage(cv,0,0,25,35)
-     const u=o.getContext('2d');u.imageSmoothingQuality='high';u.drawImage(m,0,0,W,H);const px=m.getContext('2d').getImageData(0,24,25,9).data,avg=[0,1,2].map(k=>{let t=0;for(let n=k;n<px.length;n+=4)t+=px[n];return t/225}),dim=52/Math.max(52,.2126*avg[0]+.7152*avg[1]+.0722*avg[2]);u.fillStyle='rgb('+avg.map(k=>Math.round(k*dim))+')';u.globalAlpha=.8;u.fillRect(0,0,W,H);u.globalAlpha=1
-     u.globalCompositeOperation='destination-in';const g=u.createLinearGradient(0,rowTop-120,0,rowTop-40);g.addColorStop(0,'#0000');g.addColorStop(1,'#000');u.fillStyle=g;u.fillRect(0,0,W,H);c.drawImage(o,0,0)}
+    if(light(80,rowTop-50,840,box-rowTop+50)>138)low=INK
     if(d.holo)foil(c,0,0,W,H)}
   }else{
    rect(0,0,W,H,type?BODY[type]:'#57505f');c.drawImage(wash(),0,0)
@@ -503,7 +500,7 @@ function draw(cv,i,d,art,frame=false){
   c.restore()
   // On full art each letter carries a thin edge of the opposite tone.
   const put=(t,X,Y,f,al,k,alpha=1)=>{c.font=f;c.textAlign=al
-   if(full){c.save();c.lineJoin='round';const g=k===INK?'#ffffff':'#0b0812';c.shadowColor=g;c.shadowBlur=9;c.strokeStyle=g+(k===INK?'66':'c0');c.lineWidth=k===INK?3.5:5.5;c.strokeText(t,X,Y);c.restore()}
+   if(full){c.save();c.lineJoin='round';const g=k===INK?'#ffffff':'#0b0812';c.shadowColor=g;c.shadowBlur=k===INK?8:5;c.strokeStyle=g+(k===INK?'70':'ee');c.lineWidth=k===INK?3.5:6;c.strokeText(t,X,Y);if(k!==INK)c.strokeText(t,X,Y);c.restore()}
    c.save();c.globalAlpha=full?1:alpha;c.fillStyle=k;c.fillText(t,X,Y);c.restore()}
   const gold=(t,X,Y,f)=>{c.save();c.font=f;c.textAlign='left';c.lineJoin='round';c.strokeStyle='#2a1705';c.lineWidth=7;c.shadowColor='#0009';c.shadowBlur=6;c.strokeText(t,X,Y);c.shadowColor='transparent';c.fillStyle='#ffce5c';c.fillText(t,X,Y);c.restore()}
   // suit banner: loose cloth hanging from the border, with the suit, the era and, once it is set, the realm
@@ -530,14 +527,14 @@ function draw(cv,i,d,art,frame=false){
    if(stake){put(stake,r,132,fd(62),'right',head);c.letterSpacing='2px';put('MIN AURA',r+2,180,fd(22),'right',head,.85);c.letterSpacing='0px'}
    const die=(X,Y,z,n,tilt)=>{c.save();c.translate(X,Y);c.rotate(tilt);c.shadowColor='#000a';c.shadowBlur=7;c.shadowOffsetY=4;const g=c.createLinearGradient(-z/2,-z/2,z/2,z/2);g.addColorStop(0,'#fffdf5');g.addColorStop(1,'#dccdb0');c.fillStyle=g;c.beginPath();c.roundRect(-z/2,-z/2,z,z,z*.22);c.fill();c.shadowColor='transparent';c.strokeStyle='#00000055';c.lineWidth=1.5;c.stroke()
     c.fillStyle=type?DEEP[type]:'#222';const o=z*.25,P={1:[[0,0]],2:[[-1,-1],[1,1]],3:[[-1,-1],[0,0],[1,1]],4:[[-1,-1],[1,-1],[-1,1],[1,1]],5:[[-1,-1],[1,-1],[0,0],[-1,1],[1,1]],6:[[-1,-1],[1,-1],[-1,0],[1,0],[-1,1],[1,1]]}[n];for(const [u,v] of P){c.beginPath();c.arc(u*o,v*o,z*.095,0,7);c.fill()}c.restore()}
-   if(full&&epithet)put(epithet,x,rowTop-16,fb(31,'italic '),'left',low) // on full art it sits lower, clear of the character's face
+   if(full&&epithet)put(epithet,x,rowTop-16,fb(31,'italic bold '),'left',low) // on full art it sits lower, clear of the character's face
    let y=rowTop
    blocks.forEach((q,j)=>{
     if(!full){rect(x-7,y,w+14,q.h,'#0000003a')}else rect(x-7,y,w+14,j?1.6:4,low)
-    let ty=y+44
+    const y0=y;y+=q.pad||0;let ty=y+44
     if(!q.kind&&q.title){let n=40;while(n>24&&(c.font=fd(n),c.measureText(q.title).width>w-50-q.n*56))n--;put(q.title,x+14,y+50,fd(n),'left',full?low:IV);const z=46;for(let k=0;k<q.n;k++)die(r-14-z/2-(q.n-1-k)*56,y+37,z,[5,3,6,2,4,1][(k+j*2)%6],[-.13,.1,-.06,.16,-.1,.07][(k+j)%6]);ty=y+96}
     for(const line of q.lines){let X=q.kind==='story'?500-(line.reduce((n,k)=>n+k[1],0)+(line.length-1)*L*.26)/2:x+14;for(const [word,len,f] of line){put(word,X,ty-3,f,'left',full?low:f.startsWith('bold')?lab:IV,q.kind?1:.92);X+=len+L*.26}ty+=LH}
-    y+=q.h+gap})
+    y=y0+q.h+gap})
   }
   put('I N S O M N I A',70,FRAME.plate.footer,fd(22),'left',full?low:IV,.7);if(!frame)put(serial,930,FRAME.plate.footer,fd(22),'right',full?low:IV,.7)
   border();editionTag()

@@ -61,7 +61,6 @@ for(const o of cardSet){
  if(o.template==='distorted'&&(!o.fullArt||!engine.TYPES[o.from]||o.from===o.type||!o.somni))fail(at+': a Distorted card is full art, and needs somni plus an old type (from) that is not its new type')
  if(o.scene&&(!o.character||!fs.existsSync(o.scene)))fail(at+': scene is background art for a character Basic, and the file must exist')
  if(o.dice&&!(Array.isArray(o.dice)&&o.dice.every(n=>Number.isInteger(n)&&n>0&&n<7)))fail(at+': dice must be a list of whole numbers from 1 to 6')
- if(o.quiet&&!o.fullArt)fail(at+': quiet is for full art only')
  if(o.window&&!o.fullArt)fail(at+': window is for cards that also have full art. Use crop')
  if(o.bigYear&&!(o.fullArt&&o.template==='genesis'))fail(at+': bigYear is for full-art Genesis cards only')
  if(!engine.TYPES[o.type])fail(at+' needs exactly one dream type')

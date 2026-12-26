@@ -38,7 +38,7 @@ $('#export').disabled=(!art&&ix<4)||!ok;$('#overlay').disabled=!ok;$('#adjust').
 }
 function select(i){
 ix=i;let d=get(i);document.querySelectorAll('nav button').forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)))
-$('#mode').value=d.mode||'contain';const full=i===0?!d.framed:i===1&&d.framed===false;$('#layout').hidden=i>1||!!(i===1&&d.special);$('#holoLabel').hidden=i>2||!!(i===1&&d.special);$('#holo').value=d.holo?'1':'';$('#specialLabel').hidden=i!==1;$('#eraLabel').hidden=$('#realmLabel').hidden=i>2;$('#special').value=d.special||'';$('#era').value=d.era||'';$('#realm').value=d.realm||'';$('#framed').value=full?'':'1';$('#flatLabel').hidden=i!==2;$('#flat').value=d.flat?'1':'';$('#tip').textContent=i<2&&full?'Full art · 1000 × 1400 px. Keep the top left corner and the bottom third calm behind the words.':i<3&&!(i===1&&d.special)?'Framed art fills a window about 832 × 700 px. A picture a little wider than it is tall works best.':i===3?'Art fills an 820 × 764 px window. Plain or neutral backgrounds with one strong color work best.':i>3?'No art needed. If you add some, it replaces the scenery behind the symbol.':'Drop art on the preview or choose a file.'
+$('#mode').value=d.mode||'contain';const full=i===0?!d.framed:i===1&&d.framed===false;$('#layout').hidden=i>1||!!(i===1&&d.special);$('#holoLabel').hidden=i>2||!!(i===1&&d.special);$('#holo').value=d.holo?'1':'';$('#specialLabel').hidden=i!==1;$('#eraLabel').hidden=$('#realmLabel').hidden=i>2;$('#special').value=d.special||'';$('#era').value=d.era||'';$('#realm').value=d.realm||'';$('#framed').value=full?'':'1';$('#flatLabel').hidden=i!==2;$('#flat').value=d.flat?'1':'';$('#tip').textContent=i<2&&full?'Full art · 1000 × 1400 px. Keep the top left corner and the bottom third calm behind the words.':i<3&&!(i===1&&d.special)?'Framed art fills a window about 832 × 650 px. A picture a little wider than it is tall works best.':i===3?'Art fills an 820 × 764 px window. Plain or neutral backgrounds with one strong color work best.':i>3?'No art needed. If you add some, it replaces the scenery behind the symbol.':'Drop art on the preview or choose a file.'
 $('#editor').replaceChildren();$('#adjust').replaceChildren()
 for(let k of ['zoom','x','y']){let a=document.createElement('input'),l=document.createElement('label');l.textContent=({zoom:'Zoom',x:'Horizontal',y:'Vertical'})[k];a.type='range';a.min=k==='zoom'?.4:0;a.max=k==='zoom'?3:1;a.step=.01;a.value=d[k]??(k==='zoom'?1:.5);a.oninput=()=>{d[k]=+a.value;refresh()};l.append(a);$('#adjust').append(l)}
 for(let j of i>3?[0,1,2]:[0,1,...(i<3?[7]:[]),2,3,4,6,5,8]){
@@ -54,7 +54,7 @@ kinds.forEach((n,i)=>{let b=document.createElement('button');b.textContent=n;b.o
 function download(blob,ext){let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='Insomnia-'+kinds[ix].replace(' ','-')+'-'+(get(ix).v[0]||'Blank').replace(/[^a-z0-9]+/gi,'-')+ext;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000)}
 for(let id of ['export','overlay','frame'])$('#'+id).onclick=()=>{const out=document.createElement('canvas');draw(out,ix,get(ix),id==='export'?arts[ix]:null,id==='frame');out.toBlob(b=>download(b,'-'+id+'.png'))}
 async function picture(src){if(!/^data:image\/(png|jpeg|webp);base64,/i.test(src))throw Error();let a=new Image();a.src=src;await a.decode();return a}
-function upload(f){if(!f)return;let i=ix,r=new FileReader();r.onload=async()=>{try{arts[i]=await picture(r.result);Object.assign(get(i),{img:r.result,demo:false,lineArt:false,quiet:false,mode:get(i).mode||'contain',x:.5,y:.5,zoom:1});select(i)}catch{alert('Choose a PNG, JPEG or WebP image.')}};r.readAsDataURL(f)}
+function upload(f){if(!f)return;let i=ix,r=new FileReader();r.onload=async()=>{try{arts[i]=await picture(r.result);Object.assign(get(i),{img:r.result,demo:false,lineArt:false,mode:get(i).mode||'contain',x:.5,y:.5,zoom:1});select(i)}catch{alert('Choose a PNG, JPEG or WebP image.')}};r.readAsDataURL(f)}
 $('#upload').onchange=e=>{upload(e.target.files[0]);e.target.value=''}
 cv.ondragover=e=>e.preventDefault();cv.ondrop=e=>{e.preventDefault();upload(e.dataTransfer.files[0])}
 $('#remove').onclick=()=>{delete get(ix).img;arts[ix]=null;select(ix)}
@@ -67,7 +67,7 @@ $('#holo').onchange=e=>{get(ix).holo=!!e.target.value;refresh()}
 $('#flat').onchange=e=>{get(ix).flat=!!e.target.value;refresh()}
 $('#framed').onchange=e=>{get(ix).framed=!!e.target.value;select(ix)}
 $('#mode').onchange=e=>{get(ix).mode=e.target.value;refresh()}
-async function sample(i){let img=images[i]?await picture(images[i]):null;arts[i]=img;drafts[i]={...fresh(i),v:[...examples[i]],img:images[i],demo:i===2,lineArt:i===3,quiet:i===0,sub:i===0?'The Sky Swimmer':'',era:i<3?'Ancient':''};if(i===ix)select(i)}
+async function sample(i){let img=images[i]?await picture(images[i]):null;arts[i]=img;drafts[i]={...fresh(i),v:[...examples[i]],img:images[i],demo:i===2,lineArt:i===3,sub:i===0?'The Sky Swimmer':'',era:i<3?'Ancient':''};if(i===ix)select(i)}
 $('#sample').onclick=()=>{if(confirm('Replace the current card with the example?'))sample(ix)}
 select(0)
 CardEngine.fonts().then(refresh)

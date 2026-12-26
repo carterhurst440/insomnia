@@ -10,7 +10,6 @@
    alternate true for a cut-out Basic whose Somni also has a painted one. Kept as alternate art
    bigYear   true for a special Genesis whose art has the year in giant letters behind the character. It still has the gold year under the name. Rare: only for chosen Somni
    dice      how many dice each attack throws, 1 to 6, such as [2,1]. Only the first counts on a Genesis or Zeitgeist. Leave it out until the counts are set
-   quiet     true to soften busy full art behind the words. Only for art that cannot be read otherwise
    special   novelty | mythic, for zeitgeist cards only
    from      distorted only: the old type. title is the year, ability2 is Event, text2 is what changed. The Distortion must be recorded in canon.js
    somni     character id from cast.js. Only needed when two identities share a name, such as Aster and Aster D
@@ -22,7 +21,7 @@ const cardSet=[
  {id:'skip-genesis-waterspout',template:'genesis',fullArt:true,status:'locked',name:'Skip',type:'Daydream',aura:10,serial:'GN  ·  016',title:'Prehistory',
   ability:'Make Believe',text:'As long as Skip believes it, the air carries him like water.',
   ability2:'Origin',text2:'The sea climbed into the clouds. One fish never came back down.',
-  art:'cards/skip-genesis-waterspout.webp',crop:{fit:'cover'},window:{y:.45},quiet:true},
+  art:'cards/skip-genesis-waterspout.webp',crop:{fit:'cover'},window:{y:.45}},
  {id:'skip-basic-character',alternate:true,template:'basic',status:'draft',name:'Skip',type:'Daydream',aura:10,serial:'BA  ·  016',title:'The Sky Swimmer',
   ability:'Make Believe',text:'As long as Skip believes it, the air carries him like water.',
   ability2:'Sky Dive',text2:'Skip dives beneath a wave and rises out of a cloud.',
@@ -38,7 +37,7 @@ const cardSet=[
  {id:'andor-genesis',template:'genesis',fullArt:true,status:'draft',name:'Andor',type:'Hallucination',aura:'',serial:'GN  ·  026',title:'18,000 BCE',
   ability:'Double Sight',text:'The moth tracks light while the owl follows movement in shadow.',
   ability2:'Origin',text2:'Two people saw the same wings. One saw a moth. The other saw an owl.',
-  art:'cards/andor-genesis.webp',crop:{fit:'cover',zoom:1.1,y:.4125},window:{y:.12},quiet:true},
+  art:'cards/andor-genesis.webp',crop:{fit:'cover',zoom:1.1,y:.4125},window:{y:.12}},
  {id:'andor-basic-character',alternate:true,template:'basic',status:'draft',name:'Andor',type:'Hallucination',aura:'',serial:'BA  ·  026',title:'The Moth and the Owl',
   ability:'Double Sight',text:'The moth tracks light while the owl follows movement in shadow.',
   ability2:'Silent Strike',text2:'Andor flutters toward a flash and strikes silently at the hand that cast it.',
@@ -82,7 +81,7 @@ const cardSet=[
  {id:'pursuit-genesis',template:'genesis',fullArt:true,status:'draft',name:'Pursuit',type:'Dread',aura:'',serial:'GN  ·  025',title:'26,000 BCE',
   ability:'Keep Pace',text:'The faster a rival runs, the faster Pursuit becomes. When they stop, he stops.',
   ability2:'Origin',text2:'Someone fled a thing they never saw.',
-  art:'cards/pursuit-genesis.webp',crop:{fit:'cover'},window:{y:.3},quiet:true},
+  art:'cards/pursuit-genesis.webp',crop:{fit:'cover'},window:{y:.3}},
  {id:'pursuit-basic-character',alternate:true,template:'basic',status:'draft',name:'Pursuit',type:'Dread',aura:'',serial:'BA  ·  025',title:'The Thing Behind You',
   ability:'Keep Pace',text:'The faster a rival runs, the faster Pursuit becomes. When they stop, he stops.',
   ability2:'No Harm Done',text2:'When Pursuit catches a rival, he simply stops.',
