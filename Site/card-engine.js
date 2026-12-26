@@ -36,11 +36,10 @@ const FRAME=lock({
  text:{x:70,width:858,size:39,min:33,leading:10,lines:2,maxGrow:196},
  label:{y:1018,size:30},
  rim:{width:31,radius:46,corner:70},
- basic:{art:[24,24,952,932],panel:956,rules:[1094,1211],footer:1296},
  first:{art:[0,0,1000,1400]},
  // Shared by Basic, Genesis and Zeitgeist, so name and type never move.
  plate:{left:212,name:118,size:76,room:540,type:170,year:58,title:1068,text:1124,origin:1096,end:1290,footer:1343},
- window:{left:70,top:206,right:930,bottom:1006,line:9,room:[900,850]},
+ window:{left:70,top:206,right:930,bottom:1006,line:9,room:[800,740]},
  zeit:{art:[24,146,952,864],panel:1002,rules:[1094,1211],footer:1296},
  tall:{art:[24,24,952,1352],panel:1002,rules:[1094,1211],footer:1296},
  dark:{art:[0,146,1000,864],panel:1002,rules:[1094,1211],footer:1310}
@@ -122,8 +121,21 @@ function holoSilver(){
  c.fillStyle='#fff';for(let n=0;n<1500;n++){c.globalAlpha=.45+.5*R();const x=W*R(),y=H*R(),q=1.2+2.6*R()*R();c.beginPath();c.moveTo(x,y-q*2);c.lineTo(x+q*.6,y);c.lineTo(x,y+q*2);c.lineTo(x-q*.6,y);c.fill()}
  return holoSheet=g
 }
+// Holo finish for the art window only: soft rainbow bands, a bright sweep, fine lines and glints.
+function foil(c,X,Y,w,h){
+ const hue=['#ff5fa8','#ffb347','#fff36b','#5dffa6','#53c8ff','#8f7dff','#ff6bf0']
+ c.save();c.translate(X,Y)
+ let g=c.createLinearGradient(0,0,w,h);for(let n=0;n<=21;n++)g.addColorStop(n/21,hue[n%7])
+ c.globalCompositeOperation='overlay';c.globalAlpha=.34;c.fillStyle=g;c.fillRect(0,0,w,h)
+ c.globalCompositeOperation='screen';c.globalAlpha=.14;c.fillRect(0,0,w,h)
+ g=c.createLinearGradient(0,h*.1,w,h*.75);for(const [a,k] of [[0,'00'],[.2,'00'],[.29,'70'],[.35,'10'],[.42,'48'],[.5,'00'],[.72,'00'],[.8,'50'],[.88,'00'],[1,'00']])g.addColorStop(a,'#ffffff'+k)
+ c.globalAlpha=1;c.globalCompositeOperation='soft-light';c.fillStyle=g;c.fillRect(0,0,w,h);c.globalCompositeOperation='screen';c.globalAlpha=.45;c.fillRect(0,0,w,h)
+ c.globalCompositeOperation='overlay';c.globalAlpha=.3;c.strokeStyle='#fff';c.lineWidth=1.6;c.beginPath();for(let k=-h;k<w+h;k+=9){c.moveTo(k,0);c.lineTo(k+h*.55,h)}c.stroke()
+ let seed=977;const R=()=>(seed=seed*16807%2147483647)/2147483647
+ c.globalCompositeOperation='screen';for(let n=0;n<240;n++){const x=w*R(),y=h*R(),q=R(),s=2+13*q*q*q*q;c.globalAlpha=.35+.6*R();c.fillStyle=n%3?'#fff':hue[n%7];c.beginPath();for(let j=0;j<8;j++){const r=j%2?s*.2:s;c.lineTo(x+r*Math.sin(Math.PI*j/4),y+r*Math.cos(Math.PI*j/4))}c.fill()}
+ c.restore()}
 const EDGE='#0d0a10'
-const GOLD='#ffd676',GOLD_ON_WHITE='#80590f' // Genesis lettering is all gold. The deeper gold is for the white section
+const GOLD='#ffd676' // names, and all lettering on a full-art Genesis
 
 // Borders name the edition: white Basic, textured silver holo Genesis (holoSilver), gold Zeitgeist.
 const RIM=lock({
@@ -153,16 +165,12 @@ const ERA=lock({
  Modern:{shape:'square',fill:['#2b3c68','#0d1428'],ink:'#d9f1ff',line:'#7fc4e8', // lightning
   d:'M60 2 L16 57 H45 L36 98 L84 40 H54Z'}
 })
-// Lettering on a colored panel: ivory, or near-black where ivory would be hard to read.
-function inkOn(hex){
- const [r,g,b]=[1,3,5].map(n=>{const v=parseInt(hex.slice(n,n+2),16)/255;return v<=.04045?v/12.92:((v+.055)/1.055)**2.4})
- return 1.05/(.2126*r+.7152*g+.0722*b+.05)<3.4?'#1b1620':'#fffaf0'
-}
 const typeOf=nature=>{const n=(nature||'').split('/')[0].trim().toLowerCase();return Object.keys(TYPES).find(k=>k.toLowerCase()===n)}
 
 /* i: template index in kinds. d: {v:[name,type,meta,move,effect,more,second,aura,serial],mode,zoom,x,y,framed}
-   framed: false gives full art on a Genesis or Zeitgeist card. Genesis is full art unless framed is true.
-   flat: true puts a cut-out character on the flat color of its type. Basic only.
+   framed: true gives the standard card, false gives full art. A Basic is always standard. If it is missing, a Genesis is full art and a Zeitgeist is standard.
+   holo: true gives the art on a standard card a holo finish.
+   flat: true when the art is a cut-out character. It stands on scene, or the type pattern. Basic only.
    era: Ancient, Primitive or Modern. realm: Somnia, Earth or Both.
    special: novelty or mythic, Zeitgeist only. distorted draws the Distorted card: from is the old type, title is the year.
    through: the year this identity ended in a Distortion.
@@ -172,28 +180,29 @@ function draw(cv,i,d,art,frame=false){
  const W=FRAME.width,H=FRAME.height,T=FRAME.text
  cv.width=W;cv.height=H
  const c=cv.getContext('2d'),p=Math.PI,z=i===1,basic=i===2
- const first=i===0&&!d.framed,white=i===0&&!first,boxed=basic||white,tall=z&&d.framed===false // boxed: art window above a solid text panel
- const F=first?FRAME.first:boxed?FRAME.basic:tall?FRAME.tall:z?FRAME.zeit:FRAME.dark
+ const std=basic||i===0&&!!d.framed||z&&d.framed!==false&&!d.special // the standard card: art held inside a square window
+ const first=i===0&&!std,tall=z&&d.framed===false,inked=d.ink&&!std
+ const F=first?FRAME.first:tall?FRAME.tall:z?FRAME.zeit:FRAME.dark
  const v=frame?['',d.v[1]||'']:d.v
  let [name='',typed='',meta='',move='',effect='',more='',second='',stake='',serial='']=v
  const broken=z&&d.special==='distorted'&&!!typeOf(d.from),BONE='#f6efe2'
- const origin=(first&&/^origin$/i.test(second))||(broken&&/^event$/i.test(second))
+ const origin=(i===0&&/^origin$/i.test(second))||(broken&&/^event$/i.test(second))
  if(origin)[move,effect,second,more]=['',more,move,effect]
- if(first&&d.through&&meta)meta+=' – '+d.through // a Genesis shows the whole lifespan
+ if(i===0&&d.through&&meta)meta+=' – '+d.through // a Genesis shows the whole lifespan
  const nature=i<3?typed.split('/')[0].trim():typed // canon: one type per Somni
  const type=i<3?typeOf(nature):undefined
- const flat=basic&&d.flat&&type?FLAT[type]:null
+ const flat=std?type?FLAT[type]:'#ddd3c0':null,figure=basic&&d.flat // figure: the art is a cut-out character, so the window needs a background
  const extra=z?SPECIAL[d.special]:null,was0=broken?typeOf(d.from):null,oldC=was0?TYPES[was0].color:'#888',oldL=was0?FLAT[was0]:'#ccc',newC=type?TYPES[type].color:'#888',newL=type?FLAT[type]:'#ccc'
  const blend=list=>{const g=c.createLinearGradient(60,0,940,0);list.forEach((k,n)=>g.addColorStop(n/(list.length-1),k));return g}
- const paper=extra?extra.paper:z?'#0b0a0d':white?'#ffffff':basic&&type?TYPES[type].color:'#fff0d7'
- const ink=first?GOLD:white?GOLD_ON_WHITE:z?'#fff0d7':flat?'#17131c':basic?inkOn(paper):'#211d22'
- const accent=first?GOLD:white?GOLD_ON_WHITE:extra?blend(extra.accent):basic||tall?ink:colors[i] // full-art Zeitgeist is ivory, so gold lettering means Genesis
+ const paper=extra?extra.paper:z?'#0b0a0d':'#fff0d7'
+ const ink=std?'#17131c':first?GOLD:z?'#fff0d7':'#211d22'
+ const accent=first?GOLD:extra?blend(extra.accent):std||tall?ink:colors[i] // full-art Zeitgeist is ivory, so gold lettering means Genesis
  const rim=basic?RIM.white:z?RIM[extra?d.special:'gold']:RIM.silver
 
  function rect(x,y,w,h,f){c.fillStyle=f;c.fillRect(x,y,w,h)}
  // Long words get a smaller size instead of being squeezed.
  // Full art has no tint. Each letter carries its own dark edge instead, so the art keeps its color.
- let edged=(first||tall)&&!d.ink // lettering sits straight on the art
+ let edged=(first||tall)&&!inked // lettering sits straight on the art
  function edge(t,x,y,s){
   if(!edged)return
   c.save();c.lineJoin='round';c.strokeStyle=EDGE;c.lineWidth=Math.max(5,s*.085);c.shadowColor=EDGE;c.shadowBlur=10;c.shadowOffsetX=0;c.shadowOffsetY=2
@@ -306,8 +315,8 @@ function draw(cv,i,d,art,frame=false){
  // Art goes down first and is never touched by the template.
  function paint(){
   const [ax,ay,aw,ah]=F.art,w=art.width,h=art.height,fit=d.mode==='contain'
-  const k=(fit?Math.min(aw/w,(first||boxed||tall?ah:815)/h):Math.max(aw/w,ah/h))*(d.zoom||1),a=w*k,b=h*k
-  const cy=first||boxed||tall?ay+ah/2:575
+  const k=(fit?Math.min(aw/w,(first||tall?ah:815)/h):Math.max(aw/w,ah/h))*(d.zoom||1),a=w*k,b=h*k
+  const cy=first||tall?ay+ah/2:575
   c.drawImage(art,(W-a)/2+(.5-(d.x??.5))*Math.max(800,first?a-aw:Math.abs(aw-a)),cy-b/2+(.5-(d.y??.5))*Math.max(800,first?b-ah:Math.abs(ah-b)),a,b)
  }
  const show=art&&!frame
@@ -368,10 +377,24 @@ function draw(cv,i,d,art,frame=false){
   stroke([500-430,m,500-e,m],oldL,4);stroke([500+e,m,500+430,m],newL,4);star(500-e,m,12,oldL);star(500+e,m,12,newL)
  }
 
+ // The year split into words and numbers with their sizes. A range has two large years.
+ function yearParts(large,words,small){
+  const [,pre,num,suf]=/^(\D*)([\d,]+)\s*(.*)$/.exec(meta)||[0,'',meta,''],big=/\d/.test(num)?large:words
+  return [[pre.trim(),small],[num,big],...(/ – /.test(' '+suf+' ')?[[suf.split('–')[0].trim(),small],['–',big*.6],[suf.split('–')[1].trim(),big]]:[[suf,small]])].filter(q=>q[0]).map(([w,z])=>[w.toUpperCase(),z])
+ }
+ // Standard Genesis: the year on a gold-edged plaque across the bottom of the window.
+ function yearPlaque(y,fill){
+  let k=1,wide,parts=yearParts(62,50,27);const face=z=>'bold '+z*k+'px '+FONT.display
+  for(;;k-=.03){wide=12*(parts.length-1);for(const [w,z] of parts){c.font=face(z);wide+=c.measureText(w).width}if(wide<=640||k<.4)break}
+  const a=456-wide/2,b=544+wide/2,t=y-46,u=y+36,m=(t+u)/2
+  c.save();c.shadowColor='#0008';c.shadowBlur=12;c.shadowOffsetY=4;c.fillStyle=fill;c.beginPath();[[a,t],[b,t],[b+30,m],[b,u],[a,u],[a-30,m]].forEach(q=>c.lineTo(...q));c.closePath();c.fill()
+  c.shadowColor='transparent';c.strokeStyle=GOLD;c.lineWidth=4;c.stroke();c.restore()
+  let x=500-wide/2;c.textAlign='left';c.fillStyle=GOLD;for(const [w,z] of parts){c.font=face(z);c.fillText(w,x,y+16);x+=c.measureText(w).width+12}
+ }
+
  // Genesis headline: the year in large gold numbers above the origin, with a fine line on each side. y is the baseline.
  function yearLine(y){
-  const [,pre,num,suf]=/^(\D*)([\d,]+)\s*(.*)$/.exec(meta)||[0,'',meta,''],big=/\d/.test(num)?92:74,small=37,gap=13
-  const parts=[[pre.trim(),small],[num,big],...(/ – /.test(' '+suf+' ')?[[suf.split('–')[0].trim(),small],['–',big*.6],[suf.split('–')[1].trim(),big]]:[[suf,small]])].filter(q=>q[0]).map(([w,z])=>[w.toUpperCase(),z]),face=z=>'bold '+z+'px '+FONT.display
+  const gap=13,parts=yearParts(92,74,37),face=z=>'bold '+z+'px '+FONT.display
   let k=1,wide
   for(;;k-=.02){wide=gap*k*(parts.length-1);for(const [w,z] of parts){c.font=face(z*k);wide+=c.measureText(w).width}if(wide<=740||k<.4)break}
   const run=f=>{let x=500-wide/2;c.textAlign='left';for(const [w,z] of parts){c.font=face(z*k);f(w,x);x+=c.measureText(w).width+gap*k}}
@@ -383,7 +406,7 @@ function draw(cv,i,d,art,frame=false){
 
  if(i<3){ // Basic, Genesis and Zeitgeist share everything except background, border and text color
   const B=FRAME.plate,strong=type?TYPES[type].color:'#651137',deep=type?DEEP[type]:'#651137'
-  const head=flat||d.ink?deep:first?GOLD:accent,body=d.ink?'#17131c':ink,soft=flat||d.ink?'#17131cb0':ink // ink: dark lettering for full art with a pale lower third
+  const head=std||inked?deep:first?GOLD:accent,body=inked?'#17131c':ink,soft=std||inked?'#17131cb0':ink // ink: dark lettering for full art with a pale lower third
   // Text shrinks a little to fit. Only very long text rises above its usual line.
   const titled=!broken&&!origin&&meta&&meta.trim()!==move.trim(),start=titled?B.text:B.origin+(origin?0:8); // a title that only repeats the ability name is left out
   let s=38,rows,need
@@ -392,29 +415,34 @@ function draw(cv,i,d,art,frame=false){
    need=start+(rows.flat().length-1)*(s+9)+(rows.length-1)*14-B.end
    if(need<=0||s<=31)break
   }
-  const lift=Math.min(T.maxGrow,Math.max(d.low||broken?-70:0,need)) // low: short text sits lower, clear of the character's feet
-  if(flat){
-   // A square window holds the background: the card's own scene, or the type pattern until it has one. The character stands in front and may cross the frame.
-   const {left:X,top:Y,right:X2,bottom,line,room}=FRAME.window,Y2=bottom-lift,pane=(o=0)=>{c.beginPath();c.roundRect(X-o,Y-o,X2-X+2*o,Y2-Y+2*o,5+o*.4)}
+  const lift=Math.min(T.maxGrow,Math.max(d.low&&!std||broken?-70:0,need)) // low: short text sits lower, clear of the character's feet
+  if(std){
+   // The art stays inside a square window. A cut-out character stands in front of its own scene, or the type pattern until it has one.
+   const {left:X,top:Y,right:X2,bottom,line,room}=FRAME.window,Y2=bottom-lift,w=X2-X,h=Y2-Y,pane=(o=0)=>{c.beginPath();c.roundRect(X-o,Y-o,w+2*o,h+2*o,5+Math.max(0,o)*.4)}
+   const fill=(a,zoom=1,x=.5,y=.5,contain)=>{const k=Math[contain?'min':'max'](w/a.width,h/a.height)*zoom,aw=a.width*k,ah=a.height*k,run=n=>contain?Math.max(800,Math.abs(n)):Math.abs(n)
+    c.drawImage(a,X+(w-aw)/2+(.5-x)*run(aw-w),Y+(h-ah)/2+(.5-y)*run(ah-h),aw,ah)}
    rect(0,0,W,H,tint(flat));edged=false
    c.save();c.shadowColor=deep+'66';c.shadowBlur=22;c.shadowOffsetY=7;c.fillStyle=strong;pane(line);c.fill();c.restore()
    c.save();pane();c.clip()
-   if(d.scene&&!frame){const k=Math.max((X2-X)/d.scene.width,(Y2-Y)/d.scene.height),w=d.scene.width*k,h=d.scene.height*k;c.drawImage(d.scene,(X+X2-w)/2,(Y+Y2-h)/2,w,h)}
-   else{rect(X,Y,X2-X,Y2-Y,flat);c.fillStyle=c.strokeStyle=shade(flat,deep);PATTERN[type](c)}
-   const g=c.createLinearGradient(0,Y,0,Y+60);g.addColorStop(0,deep+'40');g.addColorStop(1,deep+'00');c.fillStyle=g;c.fillRect(X,Y,X2-X,60);c.restore()
-   if(show){const [sx,sy,sw,sh]=bounds(art),k=Math.min(room[0]/sw,(room[1]-lift)/sh)*(d.zoom||1),w=sw*k,h=sh*k,stand=Y2-2-h/2
-    c.save();c.beginPath();c.rect(0,0,W,Y2);c.clip();c.shadowColor='#0006';c.shadowBlur=16;c.shadowOffsetY=8
-    c.drawImage(art,sx,sy,sw,sh,500-w/2+(.5-(d.x??.5))*800,(h>(room[1]-lift)*.8?stand:Math.min(stand,Y+(Y2-Y)*.53))-h/2+(.5-(d.y??.5))*800,w,h);c.restore()}
-  }else if(boxed){
-   const [x,y,w,h]=F.art;rect(0,0,W,H,paper);c.save();c.beginPath();c.rect(x,y,w,h);c.clip();c.clearRect(0,0,W,H);if(show){rect(0,0,W,H,paper);paint()}c.restore()
-   if(lift)rect(0,F.panel-lift,W,lift+1,paper);edged=false
+   if(!show&&!(figure&&!frame))c.clearRect(X,Y,w,h) // a frame or overlay export keeps the window open
+   else{
+    rect(X,Y,w,h,flat)
+    if(figure&&d.scene)fill(d.scene)
+    else if(type&&(figure||d.mode==='contain')){c.fillStyle=c.strokeStyle=shade(flat,deep);PATTERN[type](c)}
+    if(show&&figure){const [sx,sy,sw,sh]=bounds(art),k=Math.min(room[0]/sw,(room[1]-lift)/sh)*(d.zoom||1),fw=sw*k,fh=sh*k
+     c.shadowColor='#0006';c.shadowBlur=16;c.shadowOffsetY=8;c.drawImage(art,sx,sy,sw,sh,500-fw/2+(.5-(d.x??.5))*800,Y+h*.5-fh/2+(.5-(d.y??.5))*800,fw,fh);c.shadowColor='transparent'}
+    else if(show)fill(art,d.zoom,d.x,d.y,d.mode==='contain')
+    if(d.holo)foil(c,X,Y,w,h)}
+   c.restore()
+   c.save();pane(-5);c.strokeStyle='#ffffff90';c.lineWidth=2;c.stroke();c.restore()
+   if(i===0&&meta)yearPlaque(Y2,deep)
   }else{
    if(show){rect(0,0,W,H,first?'#321532':paper);paint()}
    if(!first&&!tall){rect(0,0,W,146,paper);fade(146,96,'ff','00');fade(850-lift,120,'00','ff');rect(0,969-lift,W,H,paper)
     c.save();c.beginPath();c.rect(0,0,W,145);c.rect(0,969-lift,W,H);c.clip();c.drawImage(grain(true),0,0);c.restore();if(extra)dust()}
   }
   // Aura
-  const onArt=boxed&&!flat||d.ink,light=onArt?'#fff5dc':head,was=edged;if(onArt)edged=true // dark lettering suits a pale lower third, but the number sits on the art at the top
+  const light=inked?'#fff5dc':head,was=edged;if(inked)edged=true // dark lettering suits a pale lower third, but the number sits on the art at the top
   if(stake){txt(stake,869,110,66,128,light,'center');caps('Min Aura',869,150,24,151,light,'center')}
   edged=was
   // name plate: a bar in the type color that comes out from behind the type tab and fades into the art after the name
@@ -435,7 +463,7 @@ function draw(cv,i,d,art,frame=false){
    const chip=(x,w,fill)=>{c.save();c.shadowColor='#0007';c.shadowOffsetY=3;c.shadowBlur=5;c.fillStyle=fill;c.beginPath();c.moveTo(x+1,B.type-30);c.lineTo(x+w,B.type-30);c.lineTo(x+w-3,B.type+11);c.lineTo(x-1,B.type+12);c.closePath();c.fill();c.restore()}
    c.font='bold 27px '+FONT.display;const cx0=B.left+14+c.measureText(label).width+46
    if(broken&&!frame){const ol=was0.toUpperCase().split('').join('\u200a'),ow=c.measureText(ol).width;chip(cx0,ow+36,'#1a181f');txt(ol,cx0+18,B.type,27,500,oldL);c.strokeStyle=BONE;c.lineWidth=4;c.beginPath();c.moveTo(cx0+8,B.type-6);c.lineTo(cx0+ow+28,B.type-13);c.stroke()}
-   if(d.through&&!first&&!frame){ // this identity ended in a Distortion
+   if(d.through&&i!==0&&!frame){ // this identity ended in a Distortion
     const tl='THROUGH '+d.through,tw=c.measureText(tl).width;chip(cx0,tw+36,'#1a181f');txt(tl,cx0+18,B.type,27,500,'#fff3dc')}
    if(mark){
     const x=B.left+20+named+16,g=c.createLinearGradient(0,y-68,0,y+4);[[0,'#ffffff'],[.42,'#ffe9a8'],[.5,'#e09a2c'],[.62,'#ffd35e'],[1,'#fff6d8']].forEach(q=>g.addColorStop(...q))
@@ -448,7 +476,7 @@ function draw(cv,i,d,art,frame=false){
   c.save();if(name||frame){c.shadowColor='#0008';c.shadowBlur=12}c.fillStyle=strong;c.beginPath();c.moveTo(60,0);c.lineTo(182,0);c.lineTo(182,108);c.arc(121,108,61,0,p);c.fill();c.restore()
   if(broken){c.save();c.beginPath();c.moveTo(60,0);c.lineTo(182,0);c.lineTo(182,108);c.arc(121,108,61,0,p);c.closePath();c.clip();const j=[[150,0],[128,34],[140,44],[100,92],[112,104],[60,166]];c.beginPath();c.moveTo(50,0);j.forEach(q=>c.lineTo(...q));c.lineTo(50,170);c.closePath();c.fillStyle=oldC;c.fill();c.beginPath();j.forEach(q=>c.lineTo(...q));c.strokeStyle='#0c0b10';c.lineWidth=7;c.stroke();c.strokeStyle=BONE;c.lineWidth=2.5;c.stroke();c.restore()}
   icon(c,type,121,97);eraTag(121,169);realmTag(121,169)
-  if(titled)txt(meta,500,B.title-lift,33,800,flat||boxed?body:head,'center',s=>'italic '+s+'px '+FONT.body)
+  if(titled)txt(meta,500,B.title-lift,33,800,std?body:head,'center',s=>'italic '+s+'px '+FONT.body)
   if(broken&&meta)brokenYear(start-lift-60)
   if(first&&meta)yearLine(start-lift-B.year)
   let y=start-lift
@@ -474,8 +502,8 @@ function draw(cv,i,d,art,frame=false){
   if(i===5){circle(14,-18,9,paper);stroke([-35,18,-12,-15,10,15,21,0,35,18,-35,18],paper,5);stroke([-19,29,19,29],paper,4)}
   c.restore()}
  eraTag(121,169);realmTag(121,169)
- const st=i<3&&stake!=='',limit=st?548:660,top=white?GOLD:boxed?'#fff5dc':ink,cool=basic?'#dfe6ea':white?GOLD:accent
- txt(name,217,boxed?111:106,boxed?80:90,limit,top)
+ const st=i<3&&stake!=='',limit=st?548:660,top=ink,cool=accent
+ txt(name,217,106,90,limit,top)
  caps(nature,221,157,31,limit,cool)
  if(st){txt(stake,869,100,62,128,cool,'center');caps('Min Aura',869,142,24,151,top,'center')}
  else{star(906,89,23,cool);star(935,66,8,cool)}
