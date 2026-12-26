@@ -68,7 +68,7 @@ $('#holo').onchange=e=>{get(ix).holo=!!e.target.value;refresh()}
 $('#flat').onchange=e=>{get(ix).flat=!!e.target.value;refresh()}
 $('#framed').onchange=e=>{get(ix).framed=!!e.target.value;select(ix)}
 $('#mode').onchange=e=>{get(ix).mode=e.target.value;refresh()}
-async function sample(i){let img=images[i]?await picture(images[i]):null;arts[i]=img;drafts[i]={...fresh(i),v:[...examples[i]],img:images[i],demo:i===2,lineArt:i===3,sub:i===0?'The Sky Swimmer':'',era:i<3?'Ancient':''};if(i===ix)select(i)}
+async function sample(i){let img=images[i]?await picture(images[i]):null;arts[i]=img;drafts[i]={...fresh(i),v:[...examples[i]],img:images[i],demo:i===2,lineArt:i===3,power:[[3,4],[7,6],[3,4]][i],sub:i===0?'The Sky Swimmer':'',era:i<3?'Ancient':''};if(i===ix)select(i)}
 $('#sample').onclick=()=>{if(confirm('Replace the current card with the example?'))sample(ix)}
 select(0)
 CardEngine.fonts().then(refresh)
