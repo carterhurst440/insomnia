@@ -25,7 +25,7 @@ const FLAT=lock({Daydream:'#9AD8FF',Lucid:'#8FE6CF',Hallucination:'#FFA6D2',Nigh
 const DEEP=lock({Daydream:'#0E5C99',Lucid:'#05665A',Hallucination:'#A3155F',Nightmare:'#9E1414',Fantasy:'#5C1FA6',Slumber:'#2A3588',Wonder:'#8A4F00',Dread:'#47540C'})
 
 // Background of a framed Somni card: one dusty color per type under the wash() paper texture. No pattern and no gradient. Ivory lettering sits on it.
-const BODY=lock({Daydream:'#3d6b98',Lucid:'#2f7369',Hallucination:'#87416f',Nightmare:'#8e3a35',Fantasy:'#66478f',Slumber:'#444f8c',Wonder:'#94641f',Dread:'#5c6637'})
+const BODY=lock({Daydream:'#527ba3',Lucid:'#46827a',Hallucination:'#94567f',Nightmare:'#9a504b',Fantasy:'#775b9b',Slumber:'#596299',Wonder:'#a07538',Dread:'#6e774d'})
 
 const kinds=['Genesis','Zeitgeist','Basic','Human','Era','Region','Catalyst']
 const colors=['#754c73','#eeb967','#275689','#b43e29','#99531e','#14655b','#a3166e']
@@ -484,7 +484,7 @@ function draw(cv,i,d,art,frame=false){
     if(light(80,rowTop-50,840,box-rowTop+50)>138)low=INK
     if(d.holo)foil(c,0,0,W,H)}
   }else{
-   rect(0,0,W,H,type?BODY[type]:'#57505f');c.drawImage(wash(),0,0)
+   rect(0,0,W,H,type?BODY[type]:'#57505f');c.save();c.globalAlpha=.6;c.drawImage(wash(),0,0);c.restore()
    c.fillStyle='#00000070';c.fillRect(x-7,top-7,w+14,bot-top+14)
    c.save();c.beginPath();c.rect(x,top,w,bot-top);c.clip();const h=bot-top
    const fill=(a,zoom=1,X=.5,Y=.5,contain)=>{const k=Math[contain?'min':'max'](w/a.width,h/a.height)*zoom,aw=a.width*k,ah=a.height*k,run=n=>contain?Math.max(800,Math.abs(n)):Math.abs(n);c.drawImage(a,x+(w-aw)/2+(.5-X)*run(aw-w),top+(h-ah)/2+(.5-Y)*run(ah-h),aw,ah)}
@@ -524,7 +524,7 @@ function draw(cv,i,d,art,frame=false){
    const epithet=[nature,d.sub||(i?meta:''),d.through&&'through '+d.through].filter(Boolean).join('  ·  ')
    if(i===0&&meta){let k=1,P=yearParts(50,44,27);for(;k>.5;k-=.03)if(P.reduce((m,[t,v])=>(c.font=fd(v*k),m+c.measureText(t).width+11),0)<=room2)break
     let X=NX+2;for(const [t,v] of P){gold(t,X,186,fd(v*k));c.font=fd(v*k);X+=c.measureText(t).width+11}}
-   else if(epithet&&!full){let n=31;while(n>20&&(c.font=fb(n,'italic '),c.measureText(epithet).width>room2))n--;put(epithet,NX+2,180,fb(n,'italic '),'left',head,.85)}
+   else if(epithet&&!full){let n=31;while(n>20&&(c.font=fb(n,'italic '),c.measureText(epithet).width>room2))n--;put(epithet,NX+2,180,fb(n,'italic '),'left',head)}
    // stats box: attack and defense, with the minimum Aura on a darker strip below. It only shows the numbers a card has
    if(fight||stake){
     const R=r+7,wide=fight?248:162,L=R-wide
@@ -550,7 +550,7 @@ function draw(cv,i,d,art,frame=false){
     for(const line of q.lines){let X=q.kind==='story'?500-(line.reduce((n,k)=>n+k[1],0)+(line.length-1)*L*.26)/2:x+14;for(const [word,len,f] of line){put(word,X,ty-3,f,'left',full?low:f.startsWith('bold')?lab:IV,q.kind?1:.92);X+=len+L*.26}ty+=LH}
     y=y0+q.h+gap})
   }
-  put('I N S O M N I A',70,FRAME.plate.footer,fd(22),'left',full?low:IV,.7);if(!frame)put(serial,930,FRAME.plate.footer,fd(22),'right',full?low:IV,.7)
+  put('I N S O M N I A',70,FRAME.plate.footer,fd(22),'left',full?low:IV,.85);if(!frame)put(serial,930,FRAME.plate.footer,fd(22),'right',full?low:IV,.85)
   border();editionTag()
   return fits
  }
