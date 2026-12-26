@@ -60,7 +60,7 @@ for(const o of cardSet){
  if(o.special&&(o.template!=='zeitgeist'||!engine.SPECIAL[o.special]))fail(at+': special must be novelty or mythic on a zeitgeist card')
  if(o.template==='distorted'&&(!o.fullArt||!engine.TYPES[o.from]||o.from===o.type||!o.somni))fail(at+': a Distorted card is full art, and needs somni plus an old type (from) that is not its new type')
  if(o.scene&&(!o.character||!fs.existsSync(o.scene)))fail(at+': scene is background art for a character Basic, and the file must exist')
- if((o.low||o.ink)&&!o.fullArt)fail(at+': low and ink are for full art only')
+ if(o.quiet&&!o.fullArt)fail(at+': quiet is for full art only')
  if(o.window&&!o.fullArt)fail(at+': window is for cards that also have full art. Use crop')
  if(o.bigYear&&!(o.fullArt&&o.template==='genesis'))fail(at+': bigYear is for full-art Genesis cards only')
  if(!engine.TYPES[o.type])fail(at+' needs exactly one dream type')

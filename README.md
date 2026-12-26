@@ -78,16 +78,15 @@ Cards are never redrawn as whole images. Each one is three layers: the art, a lo
 
 - `Site/card-engine.js` draws every frame, for both the Cards tab and the Studio. Its `FRAME` values (borders, text positions, footer) and `TYPES` values (icons and colors) are locked. Change them only to change the design of every card.
 - A Zeitgeist has a gold **Z** after its name (Mire Z), a Mythic has **ZM** (Mire ZM) and a Novelty has **ZN** (Mire ZN). A Distorted Somni has a split **D** (Aster D). The template adds the letters, so `name` stays the plain name.
-- The name sits at the top left beside the type symbol, so it can be read in a fanned hand. A bar in the type color runs out from behind the type tab and fades into the art after the name. It is the same on every type. The minimum Aura is always at the top right. The name plate, type tab, era badge, realm badge and Aura are identical on every Basic, Genesis and Zeitgeist. They are drawn once, by the same code, from `FRAME.plate`.
-- Every Somni uses one standard card. It comes in a flat or holo finish, and on a holo only the art shines. Full art is the rare version. Standard art fills an 860 × 800 px window, so pictures close to square work best. Each edition has its own border:
+- A Somni card has a suit tab in the top left corner: the dream type's white symbol on its color. The name is beside it and the minimum Aura is always at the top right. Facts sit in rows (Type, Genesis, Era, Realm, Trigger) and the words in one box. A small symbol in the Era row matches the Era cards. One function, `somniCard()`, draws every Basic, Genesis and Zeitgeist. `BODY` holds the background colors, with the type's `PATTERN` faintly on top.
+- Each edition has its own border. Every card comes framed or as a foil. Full art is rare, and full-art foil is rarest. Framed art fills a window about 832 × 614 px, a little taller when there are fewer rows.
 
 | Card | Border | Layout |
 | --- | --- | --- |
-| Basic, standard | White | The standard card: art inside a square window, words below on a pale tint of the type color |
-| Genesis, standard | Textured silver holo | The standard card, with the year on a gold-edged plaque across the bottom of the window |
-| Zeitgeist, standard | Gold | The standard card |
-| Genesis, full art (`fullArt: true`) | Textured silver holo | Rare. No tint, all gold lettering. The year is the headline, in large gold numbers. The origin follows in italics, then the ability. A special Genesis (`bigYear: true`) has the year in giant letters behind the character, as part of the art, along with the usual gold line. Keep these rarest of all |
-| Zeitgeist, full art (`fullArt: true`) | Gold | Rare. The art runs behind ivory text |
+| Basic | White | Framed: art in a square window on the color of its dream type |
+| Genesis | Textured silver holo | Framed, with the year in gold under the name |
+| Zeitgeist | Gold | Framed, with a gold Z after the name and the trigger in its own row |
+| Full art (`fullArt: true`), Genesis and Zeitgeist | Same as the edition | The art fills the card, with the same header, rows and box straight on it. No tint. The engine picks dark lettering for pale art and ivory for dark art. `quiet: true` softens art too busy to read over. A special Genesis (`bigYear: true`) has the year in giant letters behind the character, as part of the art. Keep these rarest of all |
 | Novelty (`special: 'novelty'`) | Iridescent, with star studs | Zeitgeist layout with pastel lettering and star dust |
 | Mythic (`special: 'mythic'`) | Midnight blue and gold, with star studs | Zeitgeist layout on a night sky |
 | Distorted (`template: 'distorted'`) | Black, fractured. Old type color runs into the new one | Full art. The year of the Distortion is the headline, split between both colors, then what changed in italics |
@@ -96,7 +95,7 @@ Cards that are not Somni look nothing like them:
 
 | Card | Look |
 | --- | --- |
-| Era, Region (`template: 'era'`, `'region'`) | One giant symbol, one big word and one small line. No frame. The symbol is the matching badge on a Somni card |
+| Era, Region (`template: 'era'`, `'region'`) | One giant symbol, one big word and one small line. No frame. It matches the Era or Realm row on a Somni card |
 | Catalyst (`'catalyst'`) | The same style, with a giant Z. The rule is a draft |
 | Human (`'human'`) | A printed sports card in neutral stone and charcoal with the white Basic border. The name sits on a plain bar that is part of the frame. Set `lineArt: true` for a drawing on plain paper |
 
@@ -106,15 +105,15 @@ The border tells the edition. The bottom of the border rises into a tag, in one 
 
 Record a Distortion in `Site/canon.js` and every card of the earlier identity shows the year it ended: the full lifespan on a Genesis, a THROUGH label on the rest.
 
-Every card also carries an era badge just below its type tab: a stone with a flame for Ancient (before 1 CE), a coin with a castle tower for Primitive (1 to 1599), a square with a lightning bolt for Modern (1600 on). The badge comes from the Genesis year in `chronology.js`, so it never needs to be typed.
+The Era row on every Somni card has a small symbol: a stone with a flame for Ancient (before 1 CE), a coin with a castle tower for Primitive (1 to 1599), a square with a lightning bolt for Modern (1600 on). The badge comes from the Genesis year in `chronology.js`, so it never needs to be typed.
 
-Below it, a realm badge shows where the Somni can exist: Somnia (moon), Earth (globe) or both (split). Set it once per Somni in `realms` in `chronology.js`. Without an entry, no badge appears. The game rule behind it is still open.
+A Realm row shows where the Somni can exist: Somnia, Earth or both. Set it once per Somni in `realms` in `chronology.js`. Without an entry, there is no row. The game rule behind it is still open.
 
 - `Site/cards.js` lists the cards as data: template, name, dream type, Aura, text and art file.
 - `Site/fonts/` holds the card fonts, so a card looks the same on every device.
 - Longer text shrinks slightly first. Very long text then starts higher, by up to 196 px, and past that the Cards tab shows a warning. The name never moves.
 
-**Editions:** the Cards tab groups cards as Basic, Zeitgeist and Genesis, with a switch for Flat, Holo and Full art. One record in `Site/cards.js` covers every finish. `window` sets how a full-art picture is cropped inside the standard square window. A Basic can use a transparent cut-out of the character instead of a painted scene (`character: true`). It stands in front of its own background (`scene`), or its type's locked pattern (`PATTERN`) until there is one: Daydream wisps, Lucid grid, Hallucination warped rings, Nightmare closing jaws, Fantasy diamonds, Slumber quilt and moons, Wonder sunburst, Dread sinking lines. When a Somni has a painted Basic too, the cut-out is kept as alternate art (`alternate: true`).
+**Editions:** the Cards tab groups cards as Basic, Zeitgeist and Genesis, with a switch for Framed, Foil, Full art and Full-art foil. One record in `Site/cards.js` covers every finish. `window` sets how a full-art picture is cropped inside the framed window. A Basic can use a transparent cut-out of the character instead of a painted scene (`character: true`). It stands in front of its own background (`scene`), or its type's locked pattern (`PATTERN`) until there is one: Daydream wisps, Lucid grid, Hallucination warped rings, Nightmare closing jaws, Fantasy diamonds, Slumber quilt and moons, Wonder sunburst, Dread sinking lines. When a Somni has a painted Basic too, the cut-out is kept as alternate art (`alternate: true`).
 
 **To add a card:** save the art, without text or borders, in `Site/cards/`, then add a record to `cards.js`. Use `status: 'draft'` until it is approved. The build stops if a dream type, template or art file is wrong.
 

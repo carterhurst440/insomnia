@@ -2,15 +2,14 @@
    To add a card: put its art in cards/ and add a record here. Art never includes text or borders.
    template  basic | genesis | zeitgeist | distorted for Somni, or human | era | region | catalyst
    lineArt   human only: true when the art is a drawing on plain paper, so the sunburst shows through
-   Every Somni card has the standard layout, in a flat or holo finish: the art sits inside a square window.
+   Every Somni card has the standard layout, framed or as a foil: the art sits inside a square window.
    fullArt   true when the art is also printed as a rare full-art Genesis or Zeitgeist
    window    zoom, x and y (0 to 1) of full-art pictures inside the standard square window
    character true when a Basic's art is a transparent cut-out of the character instead of a painted scene
    scene     background art behind a cut-out character, without the character. The type pattern stands in until there is one
    alternate true for a cut-out Basic whose Somni also has a painted one. Kept as alternate art
-   bigYear   true for a special Genesis whose art has the year in giant letters behind the character. It still has the gold year line. Rare: only for chosen Somni
-   low       true to set short text lower on full art, clear of the character's feet
-   ink       true for dark lettering, when full art is pale behind the text
+   bigYear   true for a special Genesis whose art has the year in giant letters behind the character. It still has the gold year under the name. Rare: only for chosen Somni
+   quiet     true to soften busy full art behind the words. Only for art that cannot be read otherwise
    special   novelty | mythic, for zeitgeist cards only
    from      distorted only: the old type. title is the year, ability2 is Event, text2 is what changed. The Distortion must be recorded in canon.js
    somni     character id from cast.js. Only needed when two identities share a name, such as Aster and Aster D
@@ -22,7 +21,7 @@ const cardSet=[
  {id:'skip-genesis-waterspout',template:'genesis',fullArt:true,status:'locked',name:'Skip',type:'Daydream',aura:10,serial:'GN  ·  016',title:'Prehistory',
   ability:'Make Believe',text:'As long as Skip believes it, the air carries him like water.',
   ability2:'Origin',text2:'The sea climbed into the clouds. One fish never came back down.',
-  art:'cards/skip-genesis-waterspout.webp',crop:{fit:'cover'}},
+  art:'cards/skip-genesis-waterspout.webp',crop:{fit:'cover'},window:{y:.45},quiet:true},
  {id:'skip-basic-character',alternate:true,template:'basic',status:'draft',name:'Skip',type:'Daydream',aura:10,serial:'BA  ·  016',title:'The Sky Swimmer',
   ability:'Make Believe',text:'As long as Skip believes it, the air carries him like water.',
   ability2:'Sky Dive',text2:'Skip dives beneath a wave and rises out of a cloud.',
@@ -38,7 +37,7 @@ const cardSet=[
  {id:'andor-genesis',template:'genesis',fullArt:true,status:'draft',name:'Andor',type:'Hallucination',aura:'',serial:'GN  ·  026',title:'18,000 BCE',
   ability:'Double Sight',text:'The moth tracks light while the owl follows movement in shadow.',
   ability2:'Origin',text2:'Two people saw the same wings. One saw a moth. The other saw an owl.',
-  art:'cards/andor-genesis.webp',crop:{fit:'cover',zoom:1.1,y:.4125},window:{y:.12}},
+  art:'cards/andor-genesis.webp',crop:{fit:'cover',zoom:1.1,y:.4125},window:{y:.12},quiet:true},
  {id:'andor-basic-character',alternate:true,template:'basic',status:'draft',name:'Andor',type:'Hallucination',aura:'',serial:'BA  ·  026',title:'The Moth and the Owl',
   ability:'Double Sight',text:'The moth tracks light while the owl follows movement in shadow.',
   ability2:'Silent Strike',text2:'Andor flutters toward a flash and strikes silently at the hand that cast it.',
@@ -58,11 +57,11 @@ const cardSet=[
  {id:'mire-basic-moonlight',template:'basic',status:'draft',name:'Mire',type:'Dread',aura:'',serial:'BA  ·  024',title:'The Hold',
   ability:'Stay Awhile',text:'Mire takes hold of a rival at the moment they most need to move.',
   ability2:'Instigate',text2:'Mire starts a chase simply because he finds it entertaining.',
-  art:'cards/mire-basic-moonlight.webp',crop:{fit:'cover',zoom:1.035}},
+  art:'cards/mire-basic-moonlight.webp',crop:{fit:'cover',zoom:1.035,y:.4}},
  {id:'mire-basic-terraces',template:'basic',status:'draft',name:'Mire',type:'Dread',aura:'',serial:'BA  ·  024',title:'The Hold',
   ability:'Stay Awhile',text:'Mire takes hold of a rival at the moment they most need to move.',
   ability2:'Instigate',text2:'Mire starts a chase simply because he finds it entertaining.',
-  art:'cards/mire-basic-terraces.webp',crop:{fit:'cover'}},
+  art:'cards/mire-basic-terraces.webp',crop:{fit:'cover',y:.4}},
  {id:'mire-zeitgeist-rocking-chair',template:'zeitgeist',fullArt:true,status:'draft',name:'Mire',type:'Dread',aura:'',serial:'ZG  ·  024',
   ability:'Standstill',text:'Mire rises to his full height. Nobody goes anywhere until he sits back down.',
   ability2:'Trigger',text2:'A whole city freezes at the moment it needs to run.',
@@ -78,11 +77,11 @@ const cardSet=[
  {id:'lurch-genesis',template:'genesis',fullArt:true,status:'draft',name:'Lurch',type:'Dread',aura:'',serial:'GN  ·  031',title:'Circa 300,000 BCE',
   ability:'Let Go',text:'Lurch hooks a string to a rival, lifts them gently, then opens his fingers.',
   ability2:'Origin',text2:'Someone fell in a dream, and wondered who had been holding them.',
-  art:'cards/lurch-genesis.webp',crop:{fit:'cover',zoom:1.045,x:.472},window:{y:.04}},
+  art:'cards/lurch-genesis.webp',crop:{fit:'cover',zoom:1.045,x:.472},window:{y:.02}},
  {id:'pursuit-genesis',template:'genesis',fullArt:true,status:'draft',name:'Pursuit',type:'Dread',aura:'',serial:'GN  ·  025',title:'26,000 BCE',
   ability:'Keep Pace',text:'The faster a rival runs, the faster Pursuit becomes. When they stop, he stops.',
   ability2:'Origin',text2:'Someone fled a thing they never saw.',
-  art:'cards/pursuit-genesis.webp',crop:{fit:'cover'},window:{y:.3}},
+  art:'cards/pursuit-genesis.webp',crop:{fit:'cover'},window:{y:.3},quiet:true},
  {id:'pursuit-basic-character',alternate:true,template:'basic',status:'draft',name:'Pursuit',type:'Dread',aura:'',serial:'BA  ·  025',title:'The Thing Behind You',
   ability:'Keep Pace',text:'The faster a rival runs, the faster Pursuit becomes. When they stop, he stops.',
   ability2:'No Harm Done',text2:'When Pursuit catches a rival, he simply stops.',
@@ -90,7 +89,7 @@ const cardSet=[
  {id:'pursuit-basic-poppies',template:'basic',status:'draft',name:'Pursuit',type:'Dread',aura:'',serial:'BA  ·  025',title:'The Thing Behind You',
   ability:'Keep Pace',text:'The faster a rival runs, the faster Pursuit becomes. When they stop, he stops.',
   ability2:'No Harm Done',text2:'When Pursuit catches a rival, he simply stops.',
-  art:'cards/pursuit-basic-poppies.webp',crop:{fit:'cover',y:.4}},
+  art:'cards/pursuit-basic-poppies.webp',crop:{fit:'cover',y:.3}},
  {id:'pursuit-zeitgeist-dive',template:'zeitgeist',status:'draft',name:'Pursuit',type:'Dread',aura:'',serial:'ZG  ·  025',
   ability:'Nowhere to Run',text:'Pursuit’s front legs open into wings, and distance stops meaning anything.',
   ability2:'Trigger',text2:'A city looks over its shoulder at once.',
@@ -102,7 +101,7 @@ const cardSet=[
  {id:'pursuit-zeitgeist-bridge',template:'zeitgeist',status:'draft',name:'Pursuit',type:'Dread',aura:'',serial:'ZG  ·  025',
   ability:'Nowhere to Run',text:'Pursuit’s front legs open into wings, and distance stops meaning anything.',
   ability2:'Trigger',text2:'A city looks over its shoulder at once.',
-  art:'cards/pursuit-zeitgeist-bridge.webp',crop:{fit:'cover',y:.275}},
+  art:'cards/pursuit-zeitgeist-bridge.webp',crop:{fit:'cover',y:.25}},
  {id:'pursuit-zeitgeist-ice',template:'zeitgeist',fullArt:true,status:'draft',name:'Pursuit',type:'Dread',aura:'',serial:'ZG  ·  025',
   ability:'Nowhere to Run',text:'Pursuit’s front legs open into wings, and distance stops meaning anything.',
   ability2:'Trigger',text2:'A city looks over its shoulder at once.',
@@ -114,7 +113,7 @@ const cardSet=[
  {id:'gullet-basic-dancer',template:'basic',status:'draft',name:'Gullet',type:'Nightmare',aura:'',serial:'BA  ·  019',title:'The Thing Beneath',
   ability:'Devour',text:'Gullet eats living shadows. Their owners grow lighter with every mouthful.',
   ability2:'Gentle Appetite',text2:'Gullet never harms the one who cast the shadow.',
-  art:'cards/gullet-basic-dancer.webp',crop:{fit:'cover',y:.25}},
+  art:'cards/gullet-basic-dancer.webp',crop:{fit:'cover',y:.1}},
  {id:'gullet-zeitgeist-eclipse',template:'zeitgeist',fullArt:true,status:'draft',name:'Gullet',type:'Nightmare',aura:'',serial:'ZG  ·  019',
   ability:'Hellmouth',text:'The ground opens, and every shadow standing over Gullet falls in.',
   ability2:'Trigger',text2:'The midday sun goes dark.',
@@ -135,14 +134,14 @@ const cardSet=[
   ability:'Homeward',text:'His ears become a canopy of stars, and he carries home all who sleep beneath it.',
   ability2:'Trigger',text2:'Thousands sleep under strange skies.',
   art:'cards/tuck-zeitgeist-homeward.webp',crop:{fit:'cover'},window:{y:.22}},
- {id:'aster-genesis',template:'genesis',fullArt:true,bigYear:true,low:true,status:'draft',name:'Aster',type:'Wonder',aura:'',serial:'GN  ·  033',title:'1,500 BC',
+ {id:'aster-genesis',template:'genesis',fullArt:true,bigYear:true,status:'draft',name:'Aster',type:'Wonder',aura:'',serial:'GN  ·  033',title:'1,500 BC',
   ability:'Fixed Star',text:'Aster’s star never moves. Allies who follow it cannot be lost or led astray.',
   ability2:'Origin',text2:'“The heavens know the way.”',
-  art:'cards/aster-genesis.webp',crop:{fit:'cover'},window:{y:.3}},
- {id:'aster-zeitgeist',template:'zeitgeist',fullArt:true,low:true,ink:true,status:'draft',name:'Aster',type:'Wonder',aura:'',serial:'ZG  ·  033',
+  art:'cards/aster-genesis.webp',crop:{fit:'cover',zoom:.97,y:.54},window:{y:.13}},
+ {id:'aster-zeitgeist',template:'zeitgeist',fullArt:true,status:'draft',name:'Aster',type:'Wonder',aura:'',serial:'ZG  ·  033',
   ability:'Follow the Star',text:'Every lost ally sees the star, and returns to the fight.',
   ability2:'Trigger',text2:'A whole fleet looks up at once.',
-  art:'cards/aster-zeitgeist.webp',crop:{fit:'cover'},window:{y:.2}},
+  art:'cards/aster-zeitgeist.webp',crop:{fit:'cover',zoom:.94,y:.51},window:{y:.2}},
  // Everything that is not a Somni. Era, Region and Catalyst use name, type, title (the small line) and serial. Art is optional and replaces the scenery.
  {id:'era-ancient',template:'era',status:'locked',name:'Ancient',type:'Ancient',serial:'ER  ·  001',title:'Before 1 CE'},
  {id:'era-primitive',template:'era',status:'locked',name:'Primitive',type:'Primitive',serial:'ER  ·  002',title:'1 – 1599 CE'},
