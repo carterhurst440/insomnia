@@ -31,7 +31,7 @@ const kinds=['Genesis','Zeitgeist','Basic','Human','Era','Region','Catalyst']
 const colors=['#754c73','#eeb967','#275689','#b43e29','#99531e','#14655b','#a3166e']
 
 // Bundled fonts only. Device fonts such as Arial would change the card from phone to phone.
-const FONT=lock({display:'Fraunces,Georgia,serif',body:'Lora,Georgia,serif'})
+const FONT=lock({year:'Archivo Year',display:'Fraunces,Georgia,serif',body:'Lora,Georgia,serif'})
 
 // Locked geometry in pixels on the 1000 x 1400 card.
 const FRAME=lock({
@@ -123,6 +123,56 @@ function wash(){
  for(let n=0;n<52000;n++){c.fillStyle=n%2?'#ffffff12':'#00000016';c.fillRect(W*R(),H*R(),1+2*R(),1+R())}
  return washSheet=g
 }
+// The standard Genesis picture: the core form in front of its year in giant letters, printed as one worn poster.
+// Everything shares one ink and one paper, so black turns into a dark shade of the background and white into paper.
+const POSTER=lock({Daydream:[134,158,176],Lucid:[132,164,152],Hallucination:[176,142,158],Nightmare:[186,140,124],Fantasy:[164,148,180],Slumber:[142,148,178],Wonder:[190,162,110],Dread:[145,154,136]})
+let posterSheet
+function posterPaper(){ // the paper grain, and a map of where ink wears off. Drawn once and reused
+ if(posterSheet)return posterSheet
+ const W=FRAME.width,H=FRAME.height,g=document.createElement('canvas'),q=g.getContext('2d');g.width=W;g.height=H
+ let seed=77;const R=()=>(seed=seed*16807%2147483647)/2147483647
+ const noise=(nx,ny)=>{const v=Array.from({length:(nx+2)*(ny+2)},R);return (x,y)=>{const a=x/W*nx,b=y/H*ny,i=a|0,j=b|0,k=j*(nx+2)+i;let u=a-i,t=b-j;u=u*u*(3-2*u);t=t*t*(3-2*t);return (v[k]*(1-u)+v[k+1]*u)*(1-t)+(v[k+nx+2]*(1-u)+v[k+nx+3]*u)*t}}
+ const patch=noise(9,13),mid=noise(60,84),fibre=noise(60,560),fine=noise(420,588),px=q.createImageData(W,H),wear=new Uint8Array(W*H)
+ for(let k=0,i=0;k<W*H;k++,i+=4){
+  const x=k%W,y=k/W|0,f=fine(x,y),h=patch(x,y),v=(fibre(x,y)-.5)*.55+(f-.5)*.5+(R()-.5)*.55+(h-.5)*.35
+  px.data[i]=px.data[i+1]=px.data[i+2]=v>0?255:0;px.data[i+3]=Math.min(255,Math.abs(v)*(v>0?36:46))
+  wear[k]=mid(x,y)*.5+f*.62+h*.34>1.105?1:R()<.0012?2:0}
+ q.putImageData(px,0,0)
+ for(let n=0;n<1500;n++){q.strokeStyle=`rgba(255,252,240,${.1+R()*.3})`;q.lineWidth=.6+R();const x=R()*W,y=R()*H,a=R()*6.3,l=1+R()*R()*11;q.beginPath();q.moveTo(x,y);q.lineTo(x+Math.cos(a)*l,y+Math.sin(a)*l);q.stroke()}
+ for(let n=0;n<350;n++){q.fillStyle=`rgba(20,20,10,${.1+R()*.25})`;q.fillRect(R()*W,R()*H,1+R()*1.6,1+R()*1.6)}
+ return posterSheet={grain:g,wear}
+}
+function posterLines(year){ // '18,000 BCE' becomes 18000 over BCE
+ const t=year.split(' – ')[0].replace(/^circa\s+/i,'').trim().toUpperCase(),m=/([\d,]+)\s*(.*)/.exec(t)
+ return (m?[m[1].replace(/,/g,''),m[2]]:t==='PREHISTORY'?['PRE','HISTORY']:t.split(/\s+/)).filter(Boolean)
+}
+function poster(type,year,art,float,zoom=1){
+ const W=FRAME.width,H=FRAME.height,mk=()=>{const a=document.createElement('canvas');a.width=W;a.height=H;return a},{grain,wear}=posterPaper()
+ const bg=POSTER[type]||[150,146,138],ink=bg.map(v=>v*.2),pap=bg.map((v,j)=>v*.18+[222,219,213][j]*.82),rgb=k=>`rgb(${k.map(Math.round)})`
+ const o=mk(),c=o.getContext('2d'),base=968;c.fillStyle=rgb(bg);c.fillRect(0,0,W,H)
+ const face=n=>n+'px '+FONT.year,T=posterLines(year).map(t=>{c.font=face(400);let m=c.measureText(t);const f=400*880/(m.actualBoundingBoxRight+m.actualBoundingBoxLeft);c.font=face(f);m=c.measureText(t);return {t,f,h:m.actualBoundingBoxAscent+m.actualBoundingBoxDescent,d:m.actualBoundingBoxDescent,l:m.actualBoundingBoxLeft}})
+ const tall=T.reduce((n,q)=>n+q.h,0)+16*Math.max(0,T.length-1),sq=Math.min(1,755/Math.max(1,tall))
+ c.save();c.translate(0,base-tall*sq);c.scale(1,sq);c.fillStyle=rgb(pap);let y=0;for(const q of T){y+=q.h;c.font=face(q.f);c.fillText(q.t,60+q.l,y-q.d);y+=16}c.restore()
+ if(art){
+  const a=mk(),u=a.getContext('2d',{willReadFrequently:true}),[sx,sy,sw,sh]=bounds(art),k=Math.min(870/sw,760/sh)*zoom,w=sw*k,h=sh*k
+  const foot=!float?base+4:h<500?600+h/2:962 // a long flier hangs in the middle, a tall one ends where the others stand
+  u.imageSmoothingQuality='high';u.drawImage(art,sx,sy,sw,sh,500-w/2,foot-h,w,h)
+  const D=u.getImageData(0,0,W,H),p=D.data
+  for(let i=0,m=0;i<p.length;i+=4,m++)if(p[i+3]){
+   const lum=.3*p[i]+.59*p[i+1]+.11*p[i+2]
+   for(let j=0;j<3;j++)p[i+j]=(ink[j]+(lum*.3+p[i+j]*.7)/255*(pap[j]+14-ink[j]))*(.9+bg[j]/1700)
+   if(wear[m]===1&&lum<200)p[i+3]*=.5;else if(wear[m]===2)p[i+3]*=.3}
+  u.putImageData(D,0,0);c.drawImage(a,0,0)}
+ if(!float){ // a rough line of ink to stand on
+  let seed=311;const R=()=>(seed=seed*16807%2147483647)/2147483647,x0=66,x1=934,at=x=>{const t=(x-x0)/(x1-x0);return Math.min(1,Math.min(t,1-t)*6)},b=base+4
+  c.fillStyle=rgb(ink);c.beginPath();c.moveTo(x0,b);for(let x=x0;x<=x1;x+=3)c.lineTo(x,b-(2.2+R()*2.4)*at(x));for(let x=x1;x>=x0;x-=3)c.lineTo(x,b+(5+R()*3)*at(x));c.fill()
+  for(let j=0;j<60;j++)c.fillRect(x0-14+R()*(x1-x0+28),b-4+R()*13,1+R()*4,1+R()*1.6)}
+ c.drawImage(grain,0,0)
+ return o
+}
+// Small print at the bottom of every card. Fill in the company and the set once and every card follows. Empty ones are left out.
+const PRINT=lock({game:'INSOMNIA',mark:'™',year:2026,company:'',set:''})
+
 // Textured silver holo for the Genesis border: brushed silver, a soft rainbow, then fine etched lines and glints.
 // The same on every card, so it is drawn once and reused.
 let holoSheet
@@ -244,15 +294,18 @@ function stage(c,i,v,art,frame){
   z=41;do c.font='italic '+--z+'px '+FONT.body;while(z>20&&c.measureText(sub).width>820);c.fillText(sub,X,1303)}
  c.font='bold 34px '+FONT.display;c.letterSpacing='14px';c.fillText(kinds[i].toUpperCase(),X+7,100);c.letterSpacing='0px'
  const g2=rnd(5);for(let n=0;n<26000;n++){c.fillStyle=n%2?'#ffffff12':'#0000001c';c.fillRect(W*g2(),H*g2(),2,2)}
+ c.font='bold 18px '+FONT.body;c.globalAlpha=.8;c.textAlign='left';c.fillText([PRINT.game+PRINT.mark,'©',PRINT.year,PRINT.company].filter(Boolean).join(' '),66,1345);c.textAlign='right';if(!frame)c.fillText([PRINT.set,v[8]].filter(Boolean).join('  ·  '),934,1345)
  c.strokeStyle=k.line;c.globalAlpha=.75;c.lineWidth=4;c.beginPath();c.roundRect(30,30,W-60,H-60,46);c.stroke();c.restore()
  return true}
 
 /* i: template index in kinds. d: {v:[name,type,meta,move,effect,more,second,aura,serial],mode,zoom,x,y,framed}
-   framed: false gives a full-art Zeitgeist. A Basic is always framed and a Genesis is always full art.
+   framed: false gives a full-art Zeitgeist. A Basic is always framed.
+   A Genesis fills the card: flat: true stands a cut-out character in front of its year, otherwise the art is a painted scene.
+   float: true when that character flies, so it gets no ground line. backdrop: true draws the year without a character.
    holo: true gives a foil finish: the art on a framed card, the whole picture on full art.
    sub: the epithet, if title is something else. power: attack and defense, such as [3,4]. Leave it out until the numbers are set.
    dice: how many dice each attack throws, such as [2,1]. Leave it out until the counts are set.
-   flat: true when the art is a cut-out character. It stands on scene, or the type pattern. Basic only.
+   flat: true when the art is a cut-out character. On a Basic it stands on scene, or the type pattern.
    era: Ancient, Primitive or Modern. realm: Somnia, Earth or Both.
    special: novelty or mythic, Zeitgeist only. distorted draws the Distorted card: from is the old type, title is the year.
    through: the year this identity ended in a Distortion.
@@ -431,6 +484,15 @@ function draw(cv,i,d,art,frame=false){
   c.beginPath();c.roundRect(0,0,W,H,corner);c.rect(0,0,W,H);c.clip('evenodd');c.clearRect(0,0,W,H);c.restore()
  }
 
+ // Small print: game and copyright on the left, set and collector number on the right. Each side has room for about 20 letters.
+ function smallPrint(put){
+  const Y=FRAME.plate.footer-15,big='bold 25px '+FONT.display,small='bold 18px '+FONT.body
+  put(PRINT.game,70,Y,big,'left');c.font=big;put(PRINT.mark,72+c.measureText(PRINT.game).width,Y-7,'bold 15px '+FONT.display,'left')
+  put(['©',PRINT.year,PRINT.company].filter(Boolean).join(' '),70,Y+24,small,'left')
+  if(PRINT.set)put(PRINT.set,930,Y,'bold 23px '+FONT.display,'right')
+  if(serial&&!frame)put(serial,930,Y+24,small,'right')
+ }
+
  // Edition tag lettering. The tag itself is part of the border.
  function editionTag(){
   const deep=type?DEEP[type]:'#3b3340'
@@ -475,10 +537,12 @@ function draw(cv,i,d,art,frame=false){
    if(textH<=most||L<=25)break}
   const fits=textH<=most,rowTop=full?box-textH:Math.min(bottom+20,box-textH),bot=full?bottom:rowTop-20
   if(!full&&blocks.length){const spare=(box-rowTop-textH)/blocks.length;blocks.forEach(q=>{q.h+=spare;q.pad=spare/2})}
+  const print=i===0&&d.flat&&!frame&&(art||d.backdrop)
   let head=IV,low=IV
   c.save()
   if(full){
-   if(show){if((d.zoom||1)<1)c.drawImage(art,0,0,W,H);paint()
+   if(print){c.drawImage(poster(type,meta,art,d.float,d.zoom),0,0);head=low=INK;if(d.holo)foil(c,0,0,W,H)}
+   else if(show){if((d.zoom||1)<1)c.drawImage(art,0,0,W,H);paint()
     const light=(X,Y,A,B)=>{const px=c.getImageData(X,Y,A,B).data;let n=0,t=0,u=0;for(let k=0;k<px.length;k+=164){const v=.2126*px[k]+.7152*px[k+1]+.0722*px[k+2];t+=v;u+=v*v;n++}t/=n;return Math.sqrt(u/n-t*t)>46?0:t} // busy art counts as dark, so it gets ivory letters
     if(light(210,60,500,130)>158)head=INK
     if(light(80,rowTop-50,840,box-rowTop+50)>138)low=INK
@@ -550,7 +614,7 @@ function draw(cv,i,d,art,frame=false){
     for(const line of q.lines){let X=q.kind==='story'?500-(line.reduce((n,k)=>n+k[1],0)+(line.length-1)*L*.26)/2:x+14;for(const [word,len,f] of line){put(word,X,ty-3,f,'left',full?low:f.startsWith('bold')?lab:IV,q.kind?1:.92);X+=len+L*.26}ty+=LH}
     y=y0+q.h+gap})
   }
-  put('I N S O M N I A',70,FRAME.plate.footer,fd(22),'left',full?low:IV,.85);if(!frame)put(serial,930,FRAME.plate.footer,fd(22),'right',full?low:IV,.85)
+  smallPrint((t,X,Y,f,al)=>put(t,X,Y,f,al,full?low:IV,.9))
   border();editionTag()
   return fits
  }
@@ -612,7 +676,7 @@ function draw(cv,i,d,art,frame=false){
    let x=500-(line.reduce((n,k)=>n+k[1],0)+(line.length-1)*s*.26)/2
    for(const [word,len,f] of line){c.font=f;c.textAlign='left';c.fillStyle=f.startsWith('bold')?head:body;edge(word,x,y,s);c.fillText(word,x,y);x+=len+s*.26}
    y+=s+9}y+=14}
-  caps('I N S O M N I A',70,B.footer,22,225,soft);caps(serial,930,B.footer,22,190,soft,'right')
+  smallPrint((t,X,Y,f,al)=>{const z=+/(\d+)px/.exec(f)[1];txt(t,X,Y,z,240,soft,al,()=>f)})
   edged=false
   border()
   editionTag()
@@ -640,12 +704,12 @@ function draw(cv,i,d,art,frame=false){
  let ty=meta?1112:1070
  for(const g of rows){for(const line of g){let tx=500-(line.reduce((n,k)=>n+k[1],0)+(line.length-1)*q*.26)/2
    for(const [word,len,f] of line){c.font=f;c.textAlign='left';c.fillStyle=f.startsWith('bold')?'#5b4f41':f.startsWith('italic')?'#6b6359':'#24211e';c.fillText(word,tx,ty);tx+=len+q*.26}ty+=q+10}ty+=16}
- caps('I N S O M N I A',70,FRAME.plate.footer,22,225,'#8a8176');caps(serial,930,FRAME.plate.footer,22,190,'#8a8176','right')
+ smallPrint((t,X,Y,f,al)=>{c.font=f;c.textAlign=al;c.fillStyle='#776e62';c.fillText(t,X,Y)})
  border();editionTag()
  return end<=1290
 }
 
-const fonts=()=>Promise.all(['bold 40px Fraunces','bold 39px Lora','39px Lora','italic 39px Lora'].map(f=>document.fonts.load(f)))
+const fonts=()=>Promise.all(['bold 40px Fraunces','bold 39px Lora','39px Lora','italic 39px Lora','40px '+FONT.year].map(f=>document.fonts.load(f)))
 const picture=async src=>{const a=new Image();a.src=src;await a.decode();return a}
 // Card record from cards.js to the value list draw() expects.
 const values=o=>[o.name,o.type,o.title,o.ability,o.text,o.text2,o.ability2,o.aura,o.serial].map(x=>String(x??''))

@@ -79,14 +79,14 @@ Cards are never redrawn as whole images. Each one is three layers: the art, a lo
 - `Site/card-engine.js` draws every frame, for both the Cards tab and the Studio. Its `FRAME` values (borders, text positions, footer) and `TYPES` values (icons and colors) are locked. Change them only to change the design of every card.
 - A Zeitgeist has a gold **Z** after its name (Mire Z), a Mythic has **ZM** (Mire ZM) and a Novelty has **ZN** (Mire ZN). A Distorted Somni has a split **D** (Aster D). The template adds the letters, so `name` stays the plain name.
 - A Somni card has a suit banner in the top left corner: loose cloth hanging from the border in the dream type's color. It carries the suit symbol, the era symbol and, once it is set, the realm symbol. The name is beside it. The stats box is always at the top right: a sword with the attack, a shield with the defense (`power: [3,4]`) and the minimum Aura (`aura`) on a darker strip below. It shows only the numbers a card has. The numbers on the cards now are placeholders: attack plus defense is 7 at 10 Aura, 9 at 15, 13 at 30 and 15 at 35. They will be replaced once the fight rules are set. Below the art each attack has its own panel, with room on the right. How attack and defense play out is still open. Dice counts (`dice: [2,1]`) are supported but parked. A Genesis also has its origin in italics and a Zeitgeist its trigger. One function, `somniCard()`, draws every Basic, Genesis and Zeitgeist. `BODY` holds the background colors: one bold color per type, with no pattern and no gradient. `wash()` adds the mottled paper texture, the same on every card.
-- Each edition has its own border. A Basic is always framed and a Genesis is always full art. A Zeitgeist is framed, with full art as the rare version. Any of them can be a foil. Framed art fills a window about 832 × 650 px. It gets shorter only when the words need more room.
+- Each edition has its own border. A Basic is always framed. A Genesis fills the card with its character in front of its year. A Zeitgeist is framed. Full art is the rare version of a Genesis or Zeitgeist. Any of them can be a foil. Framed art fills a window about 832 × 650 px. It gets shorter only when the words need more room.
 
 | Card | Border | Layout |
 | --- | --- | --- |
 | Basic | White | Framed: art in a square window on the color of its dream type |
-| Genesis (`fullArt: true`, required) | Textured silver holo | Always full art, with the year in gold under the name |
+| Genesis (`character: true`, required) | Textured silver holo | `poster()` stands the cut-out core form in front of its year in giant letters, printed like one worn poster in a faded shade of its type (`POSTER`). The year comes from `title`. Add `float: true` if the character flies, so it gets no ground line. The year is also in gold under the name |
 | Zeitgeist | Gold | Framed, with a gold Z after the name and the trigger in its own strip |
-| Full art: every Genesis, and a Zeitgeist with `fullArt: true` | Same as the edition | The art fills the card, with the same header and attacks straight on it. No tint. The engine picks dark lettering for pale, calm art and ivory for dark or busy art. Nothing sits behind the words: no blur, no tint. A special Genesis (`bigYear: true`) has the year in giant letters behind the character, as part of the art. Keep these rarest of all |
+| Full art: a Genesis with a `painted` scene, and a Zeitgeist with `fullArt: true` | Same as the edition | The art fills the card, with the same header and attacks straight on it. No tint. The engine picks dark lettering for pale, calm art and ivory for dark or busy art. Nothing sits behind the words: no blur, no tint. |
 | Novelty (`special: 'novelty'`) | Iridescent, with star studs | Zeitgeist layout with pastel lettering and star dust |
 | Mythic (`special: 'mythic'`) | Midnight blue and gold, with star studs | Zeitgeist layout on a night sky |
 | Distorted (`template: 'distorted'`) | Black, fractured. Old type color runs into the new one | Full art. The year of the Distortion is the headline, split between both colors, then what changed in italics |
@@ -101,6 +101,8 @@ Cards that are not Somni look nothing like them:
 
 The engine draws the scenery on Era, Region and Catalyst cards. Add `art` to a card to replace it. Two pictures for possible special versions are in `Examples/Art`.
 
+Small print sits in the bottom corners: INSOMNIA™ and © year on the left, set name and collector number on the right. `PRINT` in `card-engine.js` holds the year, company and set name for every card. Company and set are empty until they are chosen. Collector numbers follow the order of `cards.js`.
+
 The border tells the edition. The bottom of the border rises into a tag, in one continuous piece, that names it: Basic, Genesis, Zeitgeist, Novelty, Mythic or Distorted.
 
 Record a Distortion in `Site/canon.js` and every card of the earlier identity shows the year it ended: the full lifespan on a Genesis, a THROUGH label on the rest.
@@ -110,7 +112,7 @@ The banner on every Somni card has an era symbol: a stone with a flame for Ancie
 A realm symbol below it shows where the Somni can exist: Somnia, Earth or both. Set it once per Somni in `realms` in `chronology.js`. Without an entry, there is no symbol. The game rule behind it is still open.
 
 - `Site/cards.js` lists the cards as data: template, name, dream type, Aura, text and art file.
-- `Site/fonts/` holds the card fonts, so a card looks the same on every device.
+- `Site/fonts/` holds the card fonts (Fraunces, Lora, and Archivo for the giant years), so a card looks the same on every device.
 - Longer text shrinks slightly first. Very long text then starts higher, by up to 196 px, and past that the Cards tab shows a warning. The name never moves.
 
 **Editions:** the Cards tab groups cards as Basic, Zeitgeist and Genesis, with a switch for the finishes each one is printed in. One record in `Site/cards.js` covers every finish. `window` sets how a full-art Zeitgeist picture is cropped inside the framed window. A Basic can use a transparent cut-out of the character instead of a painted scene (`character: true`). It stands in front of its own background (`scene`), or its type's locked pattern (`PATTERN`) until there is one: Daydream wisps, Lucid grid, Hallucination warped rings, Nightmare closing jaws, Fantasy diamonds, Slumber quilt and moons, Wonder sunburst, Dread sinking lines. When a Somni has a painted Basic too, the cut-out is kept as alternate art (`alternate: true`).
