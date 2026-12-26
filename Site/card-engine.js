@@ -506,8 +506,8 @@ function draw(cv,i,d,art,frame=false){
    if(full){c.save();c.lineJoin='round';const g=k===INK?'#ffffff':'#0b0812';c.shadowColor=g;c.shadowBlur=9;c.strokeStyle=g+(k===INK?'66':'c0');c.lineWidth=k===INK?3.5:5.5;c.strokeText(t,X,Y);c.restore()}
    c.save();c.globalAlpha=full?1:alpha;c.fillStyle=k;c.fillText(t,X,Y);c.restore()}
   const gold=(t,X,Y,f)=>{c.save();c.font=f;c.textAlign='left';c.lineJoin='round';c.strokeStyle='#2a1705';c.lineWidth=7;c.shadowColor='#0009';c.shadowBlur=6;c.strokeText(t,X,Y);c.shadowColor='transparent';c.fillStyle='#ffce5c';c.fillText(t,X,Y);c.restore()}
-  // suit tab
-  c.save();c.shadowColor='#0009';c.shadowBlur=16;c.shadowOffsetY=3;c.fillStyle=type?TYPES[type].color:'#7d7588';c.beginPath();c.moveTo(70,0);c.lineTo(202,0);c.lineTo(202,126);c.arc(136,126,66,0,p);c.closePath();c.fill();c.shadowColor='transparent';c.strokeStyle='#fff6e6';c.lineWidth=5;c.stroke();c.restore();icon(c,type,136,110,.98)
+  // suit tab: square, in line with the left edge of the art window
+  c.save();c.shadowColor='#0009';c.shadowBlur=16;c.shadowOffsetY=3;c.fillStyle=type?TYPES[type].color:'#7d7588';c.beginPath();c.rect(77,-20,128,208);c.fill();c.shadowColor='transparent';c.strokeStyle='#fff6e6';c.lineWidth=5;c.stroke();c.restore();icon(c,type,141,110,.98)
   if(!frame){
    const nameRoom=(stake?540:690)-(z?100:0);let n=78;do c.font=fd(n--);while(n>30&&c.measureText(name).width>nameRoom);n++
    put(name,NX,128,fd(n),'left',head);c.font=fd(n);if(z&&name)gold('Z',NX+c.measureText(name).width+16,129,'italic bold 84px '+FONT.display)
