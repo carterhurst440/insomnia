@@ -1,7 +1,8 @@
 /* Every card in the set. This is data only. The frame, border, fonts and icons come from card-engine.js.
    To add a card: put its art in cards/ and add a record here. Art never includes text or borders.
-   template  basic | genesis | zeitgeist | distorted
-   Every card has the standard layout, in a flat or holo finish: the art sits inside a square window.
+   template  basic | genesis | zeitgeist | distorted for Somni, or human | era | region | catalyst
+   lineArt   human only: true when the art is a drawing on plain paper, so the sunburst shows through
+   Every Somni card has the standard layout, in a flat or holo finish: the art sits inside a square window.
    fullArt   true when the art is also printed as a rare full-art Genesis or Zeitgeist
    window    zoom, x and y (0 to 1) of full-art pictures inside the standard square window
    character true when a Basic's art is a transparent cut-out of the character instead of a painted scene
@@ -141,6 +142,16 @@ const cardSet=[
  {id:'aster-zeitgeist',template:'zeitgeist',fullArt:true,low:true,ink:true,status:'draft',name:'Aster',type:'Wonder',aura:'',serial:'ZG  ·  033',
   ability:'Follow the Star',text:'Every lost ally sees the star, and returns to the fight.',
   ability2:'Trigger',text2:'A whole fleet looks up at once.',
-  art:'cards/aster-zeitgeist.webp',crop:{fit:'cover'},window:{y:.2}}
+  art:'cards/aster-zeitgeist.webp',crop:{fit:'cover'},window:{y:.2}},
+ // Everything that is not a Somni. Era, Region and Catalyst use name, type, title (the small line) and serial. Art is optional and replaces the scenery.
+ {id:'era-ancient',template:'era',status:'locked',name:'Ancient',type:'Ancient',serial:'ER  ·  001',title:'Before 1 CE'},
+ {id:'era-primitive',template:'era',status:'locked',name:'Primitive',type:'Primitive',serial:'ER  ·  002',title:'1 – 1599 CE'},
+ {id:'era-modern',template:'era',status:'locked',name:'Modern',type:'Modern',serial:'ER  ·  003',title:'1600 CE to now'},
+ {id:'region-somnia',template:'region',status:'locked',name:'Somnia',type:'Somnia',serial:'RE  ·  001',title:'The dream realm'},
+ {id:'region-earth',template:'region',status:'locked',name:'Earth',type:'Earth',serial:'RE  ·  002',title:'The waking world'},
+ {id:'catalyst-all-eyes-up',template:'catalyst',status:'draft',name:'All Eyes Up',type:'Event',serial:'CA  ·  001',title:'Aster becomes Aster Z'},
+ {id:'human-iris-vale',template:'human',status:'draft',name:'Iris Vale',type:'Coach',serial:'HU  ·  001',title:'North Pier Club',
+  ability:'Read the Room',text:'Iris hears a shift in the crowd before a Somni transforms.',text2:'“I stopped timing the fighters. Now I time the silence.”',
+  lineArt:true,art:'cards/iris-vale.webp',crop:{fit:'cover',zoom:1.06,y:.47}}
 ]
 if(typeof module!=='undefined')module.exports=cardSet

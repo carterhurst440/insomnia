@@ -8,7 +8,7 @@ Every night, sleeping humans lend part of their consciousness to **Somnia**, a w
 
 - **INSOMNIA** is the franchise. **Somni** names both the beings and the trading card game.
 - **Dream types:** Daydream, Lucid, Hallucination, Nightmare, Fantasy, Slumber, Wonder, Dread.
-- **Card editions with templates:** Genesis, Zeitgeist, Basic, Human, Century, Realm.
+- **Card editions with templates:** Genesis, Zeitgeist, Basic and Distorted for Somni, plus Human, Era, Region and Catalyst.
 - **Story cast:** Andor, Banner, Dimple, Grudge, Hitch, Mirage, Murrow, Ovation, Plumb, Skip, Vesper.
 
 ## What is in the site
@@ -91,6 +91,16 @@ Cards are never redrawn as whole images. Each one is three layers: the art, a lo
 | Novelty (`special: 'novelty'`) | Iridescent, with star studs | Zeitgeist layout with pastel lettering and star dust |
 | Mythic (`special: 'mythic'`) | Midnight blue and gold, with star studs | Zeitgeist layout on a night sky |
 | Distorted (`template: 'distorted'`) | Black, fractured. Old type color runs into the new one | Full art. The year of the Distortion is the headline, split between both colors, then what changed in italics |
+
+Cards that are not Somni look nothing like them:
+
+| Card | Look |
+| --- | --- |
+| Era, Region (`template: 'era'`, `'region'`) | One giant symbol, one big word and one small line. No frame. The symbol is the matching badge on a Somni card |
+| Catalyst (`'catalyst'`) | The same style, with a giant Z. The rule is a draft |
+| Human (`'human'`) | A printed sports card in neutral stone and charcoal with the white Basic border. The name sits on a plain bar that is part of the frame. Set `lineArt: true` for a drawing on plain paper |
+
+The engine draws the scenery on Era, Region and Catalyst cards. Add `art` to a card to replace it. Two pictures for possible special versions are in `Examples/Art`.
 
 The border tells the edition. The bottom of the border rises into a tag, in one continuous piece, that names it: Basic, Genesis, Zeitgeist, Novelty, Mythic or Distorted.
 

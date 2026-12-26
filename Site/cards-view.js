@@ -5,7 +5,9 @@
   Short:['Moves like water.',''],
   Standard:['One or two lines explain what this ability does in a battle.','A second line covers the origin, trigger or extra attack.'],
   Long:['A longer ability takes up more lines here. The label and panel rise together to make room, and the footer stays exactly where it was on every other card.','The second paragraph can grow as well, so a detailed trigger or origin story still fits inside the same frame without smaller lettering.']}
- const labels={basic:['Attack','The Epithet','BA  ·  000'],'genesis':['Origin','Year','GN  ·  000'],zeitgeist:['Trigger','','ZG  ·  000'],distorted:['Event','Year','DS  ·  000']}
+ const labels={basic:['Attack','The Epithet','BA  ·  000'],'genesis':['Origin','Year','GN  ·  000'],zeitgeist:['Trigger','','ZG  ·  000'],distorted:['Event','Year','DS  ·  000'],human:['','Club','HU  ·  000']}
+ // Era and Region follow the choices above. Both realms shows Somnia.
+ const world={era:()=>[choice.era,choice.era,'Years'],region:()=>{const r=choice.realm==='Earth'?'Earth':'Somnia';return [r,r,'What it is']},catalyst:()=>['Name','Event','Who becomes Z']}
  function sampleArt(){ // plain stand-in art, so the frame is easy to read
   const a=document.createElement('canvas');a.width=1000;a.height=1400;const c=a.getContext('2d'),g=c.createLinearGradient(0,0,0,1400)
   g.addColorStop(0,'#26365c');g.addColorStop(.7,'#5c7199');g.addColorStop(1,'#8393b0');c.fillStyle=g;c.fillRect(0,0,1000,1400)
@@ -14,10 +16,11 @@
  let blank
  async function job(btn){
   if(btn.dataset.card){
-   const o=cardSet.find(x=>x.id===btn.dataset.card),full=o.template==='distorted'||choice.finish==='Full art'&&o.fullArt,{fit,...crop}=full?o.crop||{}:{fit:o.crop?.fit,...(o.window||(o.fullArt?{}:o.crop))}
-   return [E.index(o.template),{v:E.values(o),mode:fit,framed:!full,holo:!full&&choice.finish==='Holo',flat:o.character,era:btn.dataset.tag,realm:btn.dataset.place,special:o.template==='distorted'?'distorted':o.special,from:o.from,through:btn.dataset.through,scene:o.scene?await E.picture(o.scene):null,low:o.low,ink:o.ink,...crop},await E.picture(o.art),'Insomnia-'+o.id+(full?'-full-art':choice.finish==='Holo'?'-holo':'')]}
+   const o=cardSet.find(x=>x.id===btn.dataset.card),somni=E.index(o.template)<3,full=o.template==='distorted'||choice.finish==='Full art'&&o.fullArt,{fit,...crop}=full?o.crop||{}:{fit:o.crop?.fit,...(o.window||(o.fullArt?{}:o.crop))}
+   return [E.index(o.template),{v:E.values(o),mode:fit,framed:!full,holo:!full&&somni&&choice.finish==='Holo',flat:o.character,era:btn.dataset.tag,realm:btn.dataset.place,special:o.template==='distorted'?'distorted':o.special,from:o.from,through:btn.dataset.through,scene:o.scene?await E.picture(o.scene):null,low:o.low,lineArt:o.lineArt,ink:o.ink,...crop},o.art?await E.picture(o.art):null,'Insomnia-'+o.id+(full?'-full-art':somni&&choice.finish==='Holo'?'-holo':'')]}
+  if(world[btn.dataset.template])return [E.index(btn.dataset.template),{v:[...world[btn.dataset.template](),'','','','','','']},null,'Insomnia-template-'+btn.dataset.template]
   const [,id,variant]=btn.dataset.template.match(/^(.*?)(?:-(full|holo|novelty|mythic))?$/),framed=variant!=='full'&&id!=='distorted',[second,title,serial]=labels[id],[text,text2]=words[choice.length]
-  return [E.index(id),{v:['Name',choice.type,title,'Ability',text,text2,text2?second:'','10',serial],mode:'cover',framed,holo:variant==='holo',era:choice.era,realm:choice.realm,special:id==='distorted'?id:E.SPECIAL[variant]?variant:'',from:choice.type==='Wonder'?'Daydream':'Wonder'},blank||=sampleArt(),'Insomnia-template-'+btn.dataset.template]}
+  return [E.index(id),{v:['Name',id==='human'?'Role':choice.type,title,'Ability',text,text2,text2?second:'','10',serial],mode:'cover',framed,holo:variant==='holo',era:choice.era,realm:choice.realm,lineArt:false,special:id==='distorted'?id:E.SPECIAL[variant]?variant:'',from:choice.type==='Wonder'?'Daydream':'Wonder'},blank||=sampleArt(),'Insomnia-template-'+btn.dataset.template]}
  let queue=E.fonts()
  const waiting=new Set()
  function render(btn){
@@ -39,7 +42,8 @@
   large.src=link.href=b.dataset.url;large.alt=label;large.className='';large.style.background='';link.download=b.dataset.name
   viewer.querySelector('strong').textContent=label;viewer.showModal()}})
  const tabs=[...all('[role=tab]')],panel=t=>document.getElementById(t.getAttribute('aria-controls'))
- const pick=(t,focus)=>{tabs.forEach(x=>{const on=x===t;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;panel(x).hidden=!on});if(focus)t.focus();try{sessionStorage.setItem('edition',t.id)}catch{}}
+ const finishes=document.querySelector('[data-finish]').parentNode // only Somni cards come in finishes
+ const pick=(t,focus)=>{tabs.forEach(x=>{const on=x===t;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;panel(x).hidden=!on});finishes.hidden=!panel(t).hasAttribute('data-finishes');if(focus)t.focus();try{sessionStorage.setItem('edition',t.id)}catch{}}
  tabs.forEach((t,n)=>{t.onclick=()=>pick(t);t.onkeydown=e=>{const step={ArrowRight:1,ArrowLeft:-1}[e.key];if(step)pick(tabs[(n+step+tabs.length)%tabs.length],true)}})
  try{const last=document.getElementById(sessionStorage.getItem('edition'));if(last)pick(last)}catch{}
  // Finish switch: any card can be flat or holo. Full art shows only the cards that have it.
@@ -47,7 +51,7 @@
   choice.finish=b.dataset.finish
   all('[data-finish]').forEach(x=>x.setAttribute('aria-pressed',x===b))
   const open=f=>!f.hidden
-  all('#library figure').forEach(f=>f.hidden=choice.finish==='Full art'&&!f.hasAttribute('data-full'))
+  all('#library [data-finishes] figure').forEach(f=>f.hidden=choice.finish==='Full art'&&!f.hasAttribute('data-full'))
   all('#library .chapter').forEach(d=>d.hidden=![...d.querySelectorAll('figure')].some(open))
   tabs.forEach(t=>{const n=[...panel(t).querySelectorAll('figure')].filter(f=>open(f)&&!f.closest('.chapter')).length;t.querySelector('small').textContent=n;panel(t).querySelector('.none').hidden=n>0})
   all('[data-card]').forEach(t=>{seen.unobserve(t);seen.observe(t)})}) // redraws each card as it comes into view

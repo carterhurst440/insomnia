@@ -12,6 +12,7 @@ const crownHistory={
  banner:'Has never held the Crown.'
 }
 const person=id=>{const o=cast.find(x=>x.id===id);if(!o)throw Error('Canon check: unknown Somni '+id);return o}
+const somniCard=o=>['basic','genesis','zeitgeist','distorted'].includes(o.template)
 const cardOwner=o=>cast.find(x=>o.somni?x.id===o.somni:x.name===o.name) // somni: only needed when two identities share a name
 const related=(list,id)=>list.filter(p=>p.includes(id)).map(p=>p.find(x=>x!==id))
 const personLink=id=>mainIds.includes(id)?`<a href="#somni/${id}">${person(id).name}</a>`:person(id).name
@@ -40,6 +41,7 @@ const personLink=id=>mainIds.includes(id)?`<a href="#somni/${id}">${person(id).n
   if(distortions.filter(x=>x.from===d.from).length>1)fail(person(d.from).name+' can have only one successor')
  }
  for(const o of cardSet){
+  if(!somniCard(o))continue
   const s=cardOwner(o)
   if(!s)fail('card '+o.id+' has no character')
   if(natures[s.nature]!==o.type)fail('card '+o.id+' must be '+natures[s.nature]+', the type of '+s.name)
@@ -61,7 +63,7 @@ function relations(o){
 function fullRecord(o){
  const c=classifications[o.id]||{},forms=records(o.id),draft=c.proposal?' (proposed)':'',none='None recorded'
  const before=distortions.find(d=>d.to===o.id),after=distortions.find(d=>d.from===o.id),event=before||after
- const adapted=cardSet.filter(x=>cardOwner(x)===o).length+o.cards.length
+ const adapted=cardSet.filter(x=>somniCard(x)&&cardOwner(x)===o).length+o.cards.length
  const rows=[
   ['Somni ID',somniId(o)],['Name',o.name],['Epithet',o.title],['Type',natures[o.nature]],
   ['Genesis',dateOf(o.id).label],['Origin',origins.find(x=>x.id===o.id)?.dream||o.dream],

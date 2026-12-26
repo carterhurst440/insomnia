@@ -47,6 +47,13 @@ for(const o of cardSet){
  const at=o.id||o.name||'unnamed card'
  if(!o.id||ids.has(o.id))fail(at+' needs a unique id')
  ids.add(o.id)
+ if(!['locked','draft'].includes(o.status))fail(at+' needs status locked or draft')
+ const other={human:null,catalyst:null,era:Object.keys(engine.ERA),region:['Somnia','Earth']}
+ if(o.template in other){ // not a Somni
+  for(const k of ['name','type','title','serial',...(o.template==='human'?['ability','text','art']:[])])if(!o[k])fail(at+' is missing '+k)
+  if(other[o.template]&&!other[o.template].includes(o.type))fail(at+' type must be '+other[o.template].join(', '))
+  if(o.art&&!fs.existsSync(o.art))fail(at+' art not found: '+o.art)
+  continue}
  if(!['basic','genesis','zeitgeist','distorted'].includes(o.template))fail(at+' has unknown template '+o.template)
  if(o.fullArt&&o.template==='basic')fail(at+': only Genesis and Zeitgeist cards can be full art')
  if(o.template!=='basic'&&(o.character||o.alternate))fail(at+': character and alternate are for Basic cards only')
@@ -56,7 +63,6 @@ for(const o of cardSet){
  if((o.low||o.ink)&&!o.fullArt)fail(at+': low and ink are for full art only')
  if(o.window&&!o.fullArt)fail(at+': window is for cards that also have full art. Use crop')
  if(o.bigYear&&!(o.fullArt&&o.template==='genesis'))fail(at+': bigYear is for full-art Genesis cards only')
- if(!['locked','draft'].includes(o.status))fail(at+' needs status locked or draft')
  if(!engine.TYPES[o.type])fail(at+' needs exactly one dream type')
  for(const k of ['name','serial','ability','text',...(o.template==='zeitgeist'?[]:['title'])])if(!o[k])fail(at+' is missing '+k)
  if(o.template==='zeitgeist'&&o.title)fail(at+' has a title. A Zeitgeist keeps the Somni’s own name')

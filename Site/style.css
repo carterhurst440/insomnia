@@ -137,7 +137,8 @@ header>div{height:auto;flex-wrap:wrap}
 
 /* Tab bar: one row that scrolls sideways */
 nav[aria-label=Project]{display:flex;justify-content:flex-start;gap:4px;width:auto;max-width:100%;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
-nav[aria-label=Project]::-webkit-scrollbar,.chips::-webkit-scrollbar{display:none}
+nav[aria-label=Project]::-webkit-scrollbar,.chips::-webkit-scrollbar,.tabs::-webkit-scrollbar{display:none}
+.chips[hidden]{display:none}
 nav[aria-label=Project] a{flex:none;padding:15px 15px 12px;font-size:14px;letter-spacing:.08em;white-space:nowrap;color:#cbd1dc;border-bottom:3px solid transparent}
 nav[aria-label=Project] a:hover{color:#fff0d6}
 nav[aria-label=Project] a[aria-current]{color:var(--gold);border-color:currentColor}
@@ -189,8 +190,8 @@ section[id]{scroll-margin-top:16px}
 .facts>div:nth-child(n+3){border-left:0;margin-top:14px;padding-left:9px}
 
 /* Edition tabs on the Cards page */
-.tabs{display:flex;border-bottom:2px solid #dcd7ca;margin:6px 0 20px}
-.tabs button{flex:1 1 auto;width:auto;margin:0 0 -2px;padding:14px 6px;background:none;border:0;border-bottom:4px solid transparent;border-radius:0;color:#576577;font:600 16px system-ui;letter-spacing:0;white-space:nowrap}
+.tabs{display:flex;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;border-bottom:2px solid #dcd7ca;margin:6px 0 20px}
+.tabs button{flex:1 1 auto;width:auto;margin:0;padding:14px 8px;background:none;border:0;border-bottom:4px solid transparent;border-radius:0;color:#576577;font:600 16px system-ui;letter-spacing:0;white-space:nowrap}
 .tabs button[aria-selected=true]{color:var(--ink);border-color:#eda743}
 .tabs small{font-weight:600;color:#576577}
 #library details{margin-top:28px}#library details .cardgrid{padding:16px}

@@ -192,9 +192,11 @@ A Distortion card is required to replace an active Somni with its historically e
 * The predecessor cannot be restored during that match.
 * The successor becomes eligible for its own Zeitgeist conditions.
 
-Century cards
+Era cards
 
-Century cards establish the historical era of play and determine applicable historical conditions, including:
+(Amended December 25, 2026. Previously Century cards.)
+
+Era cards establish the era of play: Ancient, Primitive or Modern. Only Somni born by that era may enter. An Era card determines applicable historical conditions, including:
 
 * Whether a Somni has been conceived.
 * Which historical identity exists.
@@ -202,7 +204,21 @@ Century cards establish the historical era of play and determine applicable hist
 * Whether a Distortion event has occurred.
 * Whether an applicable Somni has achieved Mythic status.
 
-The precise interaction between Century changes and in-match Distortion events remains open for mechanical development.
+The precise interaction between Era changes and in-match Distortion events remains open for mechanical development. So does the treatment of events that fall partway through an era.
+
+Region cards
+
+(Added December 25, 2026.)
+
+Region cards establish where a battle takes place: Somnia or Earth. Only Somni who can exist in that realm may enter.
+
+Catalyst cards (draft)
+
+A Catalyst card represents the event that triggers a Somni’s Zeitgeist. Timing and duration remain open.
+
+Human cards
+
+Human cards represent people who support a player’s Somni, such as coaches, trainers, managers and strategists. A Human is never a Somni and has no dream type.
 
 13. Character Directory Requirements
 
