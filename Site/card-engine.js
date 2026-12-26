@@ -175,7 +175,7 @@ const STATS='numbers'
 // Gold foil for the giant year
 function yearGold(c,h){const g=c.createLinearGradient(50,0,684,h);[[0,'#b9812f'],[.16,'#f0cd7c'],[.3,'#c98f38'],[.46,'#fbe6a6'],[.58,'#d9a448'],[.74,'#a86f26'],[.88,'#eec673'],[1,'#b57c2d']].forEach(q=>g.addColorStop(...q));return g}
 // Small print at the bottom of every card. Fill in the company and the set once and every card follows. Empty ones are left out.
-const PRINT=lock({game:'INSOMNIA',mark:'™',year:2026,company:'',set:''})
+const PRINT=lock({game:'INSOMNIA',mark:'™',year:2026,company:'',set:'Set One'})
 
 // Textured silver holo for the Genesis border: brushed silver, a soft rainbow, then fine etched lines and glints.
 // The same on every card, so it is drawn once and reused.
@@ -298,7 +298,9 @@ function stage(c,i,v,art,frame){
   z=41;do c.font='italic '+--z+'px '+FONT.body;while(z>20&&c.measureText(sub).width>820);c.fillText(sub,X,1303)}
  c.font='bold 34px '+FONT.display;c.letterSpacing='14px';c.fillText(kinds[i].toUpperCase(),X+7,100);c.letterSpacing='0px'
  const g2=rnd(5);for(let n=0;n<26000;n++){c.fillStyle=n%2?'#ffffff12':'#0000001c';c.fillRect(W*g2(),H*g2(),2,2)}
- c.font='bold 18px '+FONT.body;c.globalAlpha=.8;c.textAlign='left';c.fillText([PRINT.game+PRINT.mark,'©',PRINT.year,PRINT.company].filter(Boolean).join(' '),66,1345);c.textAlign='right';if(!frame)c.fillText([PRINT.set,v[8]].filter(Boolean).join('  ·  '),934,1345)
+ c.fillStyle=k.line;c.globalAlpha=.85;c.textAlign='left';c.font='bold 25px '+FONT.display;c.fillText(PRINT.game,66,1322);{const w=c.measureText(PRINT.game).width;c.font='bold 15px '+FONT.display;c.fillText(PRINT.mark,68+w,1315)}
+ c.font='bold 18px '+FONT.body;c.fillText(['©',PRINT.year,PRINT.company].filter(Boolean).join(' '),66,1346);c.textAlign='right';if(!frame&&v[8])c.fillText(v[8],934,1346)
+ if(PRINT.set){c.font='bold 23px '+FONT.display;c.fillText(PRINT.set,934,1322)}
  c.strokeStyle=k.line;c.globalAlpha=.75;c.lineWidth=4;c.beginPath();c.roundRect(30,30,W-60,H-60,46);c.stroke();c.restore()
  return true}
 

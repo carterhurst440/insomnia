@@ -101,7 +101,7 @@ Cards that are not Somni look nothing like them:
 
 The engine draws the scenery on Era, Region and Catalyst cards. Add `art` to a card to replace it. Two pictures for possible special versions are in `Examples/Art`.
 
-Small print sits in the bottom corners: INSOMNIA™ and © year on the left, set name and collector number on the right. `PRINT` in `card-engine.js` holds the year, company and set name for every card. Company and set are empty until they are chosen. Collector numbers follow the order of `cards.js`.
+Small print sits in the bottom corners: INSOMNIA™ and © year on the left, set name and collector number on the right. `PRINT` in `card-engine.js` holds the year, company and set name for every card. The set name sits above the collector number. `Set One` is a working title. Company is empty until it is chosen. Collector numbers follow the order of `cards.js`.
 
 The border tells the edition. The bottom of the border rises into a tag, in one continuous piece, that names it: Basic, Genesis, Zeitgeist, Novelty, Mythic or Distorted.
 
