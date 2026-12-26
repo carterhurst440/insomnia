@@ -46,7 +46,8 @@ let label=document.createElement('label'),field=document.createElement((i===4||i
 if(field.tagName==='SELECT')for(let n of i===4?['Ancient','Primitive','Modern']:['Somnia','Earth'])field.add(new Option(n,n))
 if(j===1&&i<3)field.setAttribute('list','types');label.textContent=fields[i][j];field.value=d.v[j]||'';field.maxLength=[34,36,43,44,165,165,44,5,18][j]
 field.oninput=()=>{d.v[j]=field.value;refresh()};label.append(field);$('#editor').append(label)}
-if(i<3&&!(i===1&&d.special)){const extra=(text,value,set,tag)=>{let label=document.createElement('label'),field=document.createElement('input');label.textContent=text;field.value=value;field.maxLength=40;if(tag){field.type='number';field.min=0;field.max=6}field.oninput=()=>{set(field.value);refresh()};label.append(field);$('#editor').append(label)}
+if(i<3&&!(i===1&&d.special)){const extra=(text,value,set,tag)=>{let label=document.createElement('label'),field=document.createElement('input');label.textContent=text;field.value=value;field.maxLength=40;if(tag){field.type='number';field.min=0;field.max=tag===true?6:tag}field.oninput=()=>{set(field.value);refresh()};label.append(field);$('#editor').append(label)}
+['Attack','Defense'].forEach((t,n)=>extra(t,d.power?.[n]??'',x=>{d.power=[...(d.power||['',''])];d.power[n]=x===''?'':Math.max(0,Math.min(99,Math.round(+x)||0))},99))
 if(i===0)extra('Epithet',d.sub||'',x=>d.sub=x)
 for(let n=0;n<(i===2?2:1);n++)extra(i===2?['Dice, first attack','Dice, second attack'][n]:'Dice',d.dice?.[n]??'',x=>{d.dice=[...(d.dice||[0,0])];d.dice[n]=Math.max(0,Math.min(6,+x||0))},true)}
 refresh()}

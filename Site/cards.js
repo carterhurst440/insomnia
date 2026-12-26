@@ -9,6 +9,7 @@
    scene     background art behind a cut-out character, without the character. The type pattern stands in until there is one
    alternate true for a cut-out Basic whose Somni also has a painted one. Kept as alternate art
    bigYear   true for a special Genesis whose art has the year in giant letters behind the character. It still has the gold year under the name. Rare: only for chosen Somni
+   power     attack and defense in low numbers, such as [3,4]. Leave it out until the numbers are set. aura is the minimum Aura
    dice      how many dice each attack throws, 1 to 6, such as [2,1]. Only the first counts on a Genesis or Zeitgeist. Leave it out until the counts are set
    special   novelty | mythic, for zeitgeist cards only
    from      distorted only: the old type. title is the year, ability2 is Event, text2 is what changed. The Distortion must be recorded in canon.js
