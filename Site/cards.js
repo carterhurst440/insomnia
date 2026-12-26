@@ -162,7 +162,7 @@ const cardSet=[
   ability:'Follow the Star',text:'Every lost ally sees the star, and returns to the fight.',
   ability2:'Trigger',text2:'A whole fleet looks up at once.',
   art:'cards/aster-zeitgeist.webp',crop:{fit:'cover',zoom:.94,y:.51},window:{y:.2}},
- {id:'aster-zeitgeist-lanterns',template:'zeitgeist',fullArt:true,status:'draft',name:'Aster',type:'Wonder',aura:'30',power:[6,7],
+ {id:'aster-zeitgeist-lanterns',template:'zeitgeist',fullArt:true,status:'locked',name:'Aster',type:'Wonder',aura:'30',power:[6,7],
   ability:'Follow the Star',text:'Every lost ally sees the star, and returns to the fight.',
   ability2:'Trigger',text2:'A whole city lights its lanterns at once.',
   art:'cards/aster-zeitgeist-lanterns.webp',crop:{fit:'cover'},window:{zoom:1.15,y:.232}},
