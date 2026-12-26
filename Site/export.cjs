@@ -63,6 +63,7 @@ for(const o of cardSet){
  if(o.power&&!(Array.isArray(o.power)&&o.power.length===2&&o.power.every(n=>Number.isInteger(n)&&n>=0&&n<100)))fail(at+': power must be [attack, defense] in whole numbers')
  if(o.dice&&!(Array.isArray(o.dice)&&o.dice.every(n=>Number.isInteger(n)&&n>0&&n<7)))fail(at+': dice must be a list of whole numbers from 1 to 6')
  if(o.template==='genesis'&&(!o.character||o.fullArt))fail(at+': a Genesis needs a cut-out character (character: true). A painted scene goes in painted')
+ if(o.poster&&(o.template!=='genesis'||!fs.existsSync(o.poster)))fail(at+': poster is for Genesis cards, and its art must exist')
  if(o.painted&&(o.template!=='genesis'||!fs.existsSync(o.painted.art)))fail(at+': painted is for Genesis cards, and its art must exist')
  if(o.window&&!(o.fullArt&&o.template==='zeitgeist'))fail(at+': window is for Zeitgeists that also have full art. Use crop')
  if(!engine.TYPES[o.type])fail(at+' needs exactly one dream type')

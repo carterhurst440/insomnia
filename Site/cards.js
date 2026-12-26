@@ -4,7 +4,8 @@
    lineArt   human only: true when the art is a drawing on plain paper, so the sunburst shows through
    A Basic is framed: the art sits inside a square window. A Zeitgeist is framed too, unless it is the rare full art. A Genesis fills the card
    fullArt   Zeitgeist only: true when the art is also printed as a rare full art
-   painted   Genesis only: a painted scene, printed as the rare full art. art, plus optional zoom, x, y and title. The standard Genesis is always the cut-out character in front of its year
+   painted   Genesis only: a painted scene, printed as the rare full art. art, plus optional zoom, x, y and title. yearBehind: true when the scene has the year in it. The standard Genesis is always the cut-out character in front of its year
+   poster    Genesis only: a custom made picture with the year already in it, about 1000 x 1400. It replaces the automatic character in front of its year
    float     Genesis only: true when the character flies, so it gets no ground line
    window    Zeitgeist only: zoom, x and y (0 to 1) of a full-art picture inside the standard square window
    character true when the art is a transparent cut-out of the character instead of a painted scene. Always true on a Genesis
@@ -156,8 +157,8 @@ const cardSet=[
  {id:'aster-genesis',template:'genesis',status:'draft',name:'Aster',type:'Wonder',aura:'10',power:[2,5],title:'1,500 BCE',
   ability:'Fixed Star',text:'Aster’s star never moves. Allies who follow it cannot be lost or led astray.',
   ability2:'Origin',text2:'“The heavens know the way.”',
-  character:true,art:'cards/aster-basic-character.webp',
-  painted:{title:'1,500 BC',art:'cards/aster-genesis.webp',zoom:.97,y:.54}},
+  character:true,art:'cards/aster-basic-character.webp',poster:'cards/aster-genesis-poster.webp',
+  painted:{yearBehind:true,title:'1,500 BC',art:'cards/aster-genesis.webp',zoom:.97,y:.54}},
  {id:'aster-zeitgeist',template:'zeitgeist',fullArt:true,status:'draft',name:'Aster',type:'Wonder',aura:'30',power:[6,7],
   ability:'Follow the Star',text:'Every lost ally sees the star, and returns to the fight.',
   ability2:'Trigger',text2:'A whole fleet looks up at once.',

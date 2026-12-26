@@ -1,7 +1,7 @@
 // Cards tab. Runs at build time through export.cjs.
 const templateSet=[
  ['basic','Basic','White border. The art sits in a square window on the color of its dream type. Each attack has its own panel.'],
- ['genesis','Genesis','The character stands in front of its year, printed like a worn poster in a faded shade of its type. Textured silver holo border, and the year again in gold under the name. A painted scene is the rare full art.'],
+ ['genesis','Genesis','The character stands in front of its year, in gold foil on a faded shade of its type, or in a scene made just for it. Textured silver holo border. A painted scene is the rare full art.'],
  ['zeitgeist','Zeitgeist','Gold border and a Z after the name. The trigger has its own strip.'],
  ['basic-holo','Foil','Works on any Somni card. On a framed card only the art shines. On full art the whole picture does.'],
  ['zeitgeist-full','Zeitgeist · Full art','Rare. The same full-art layout with a gold border.'],

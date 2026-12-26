@@ -152,7 +152,7 @@ function poster(type,year,art,float,zoom=1){
  const o=mk(),c=o.getContext('2d'),base=968;c.fillStyle=rgb(bg);c.fillRect(0,0,W,H)
  const face=n=>n+'px '+FONT.year,T=posterLines(year).map(t=>{c.font=face(400);let m=c.measureText(t);const f=400*880/(m.actualBoundingBoxRight+m.actualBoundingBoxLeft);c.font=face(f);m=c.measureText(t);return {t,f,h:m.actualBoundingBoxAscent+m.actualBoundingBoxDescent,d:m.actualBoundingBoxDescent,l:m.actualBoundingBoxLeft}})
  const tall=T.reduce((n,q)=>n+q.h,0)+16*Math.max(0,T.length-1),sq=Math.min(1,755/Math.max(1,tall))
- c.save();c.translate(0,base-tall*sq);c.scale(1,sq);c.fillStyle=rgb(pap);let y=0;for(const q of T){y+=q.h;c.font=face(q.f);c.fillText(q.t,60+q.l,y-q.d);y+=16}c.restore()
+ c.save();c.translate(0,base-tall*sq);c.scale(1,sq);c.fillStyle=yearGold(c,tall);let y=0;for(const q of T){y+=q.h;c.font=face(q.f);c.fillText(q.t,60+q.l,y-q.d);y+=16}c.restore()
  if(art){
   const a=mk(),u=a.getContext('2d',{willReadFrequently:true}),[sx,sy,sw,sh]=bounds(art),k=Math.min(870/sw,760/sh)*zoom,w=sw*k,h=sh*k
   const foot=!float?base+4:h<500?600+h/2:962 // a long flier hangs in the middle, a tall one ends where the others stand
@@ -170,6 +170,10 @@ function poster(type,year,art,float,zoom=1){
  c.drawImage(grain,0,0)
  return o
 }
+// How the stats at the top right are drawn. Two approved designs: 'numbers' is in use, 'corner' is saved for later.
+const STATS='numbers'
+// Gold foil for the giant year
+function yearGold(c,h){const g=c.createLinearGradient(50,0,684,h);[[0,'#b9812f'],[.16,'#f0cd7c'],[.3,'#c98f38'],[.46,'#fbe6a6'],[.58,'#d9a448'],[.74,'#a86f26'],[.88,'#eec673'],[1,'#b57c2d']].forEach(q=>g.addColorStop(...q));return g}
 // Small print at the bottom of every card. Fill in the company and the set once and every card follows. Empty ones are left out.
 const PRINT=lock({game:'INSOMNIA',mark:'™',year:2026,company:'',set:''})
 
@@ -301,6 +305,7 @@ function stage(c,i,v,art,frame){
 /* i: template index in kinds. d: {v:[name,type,meta,move,effect,more,second,aura,serial],mode,zoom,x,y,framed}
    framed: false gives a full-art Zeitgeist. A Basic is always framed.
    A Genesis fills the card: flat: true stands a cut-out character in front of its year, otherwise the art is a painted scene.
+   yearBehind: true when a finished picture already has the year in it. The year under the name is then left out.
    float: true when that character flies, so it gets no ground line. backdrop: true draws the year without a character.
    holo: true gives a foil finish: the art on a framed card, the whole picture on full art.
    sub: the epithet, if title is something else. power: attack and defense, such as [3,4]. Leave it out until the numbers are set.
@@ -538,13 +543,15 @@ function draw(cv,i,d,art,frame=false){
   const fits=textH<=most,rowTop=full?box-textH:Math.min(bottom+20,box-textH),bot=full?bottom:rowTop-20
   if(!full&&blocks.length){const spare=(box-rowTop-textH)/blocks.length;blocks.forEach(q=>{q.h+=spare;q.pad=spare/2})}
   const print=i===0&&d.flat&&!frame&&(art||d.backdrop)
-  let head=IV,low=IV
+  const behind=print||i===0&&d.yearBehind // the giant year is in the picture, so it is not repeated under the name
+  let head=IV,low=IV,side=IV // name, attacks, stats
   c.save()
   if(full){
-   if(print){c.drawImage(poster(type,meta,art,d.float,d.zoom),0,0);head=low=INK;if(d.holo)foil(c,0,0,W,H)}
+   if(print){c.drawImage(poster(type,meta,art,d.float,d.zoom),0,0);head=low=side=INK;if(d.holo)foil(c,0,0,W,H)}
    else if(show){if((d.zoom||1)<1)c.drawImage(art,0,0,W,H);paint()
-    const light=(X,Y,A,B)=>{const px=c.getImageData(X,Y,A,B).data;let n=0,t=0,u=0;for(let k=0;k<px.length;k+=164){const v=.2126*px[k]+.7152*px[k+1]+.0722*px[k+2];t+=v;u+=v*v;n++}t/=n;return Math.sqrt(u/n-t*t)>46?0:t} // busy art counts as dark, so it gets ivory letters
+    const light=(X,Y,A,B,busy=46)=>{const px=c.getImageData(X,Y,A,B).data;let n=0,t=0,u=0;for(let k=0;k<px.length;k+=164){const v=.2126*px[k]+.7152*px[k+1]+.0722*px[k+2];t+=v;u+=v*v;n++}t/=n;return Math.sqrt(u/n-t*t)>busy?0:t} // busy art counts as dark, so it gets ivory letters
     if(light(210,60,500,130)>158)head=INK
+    if(light(664,56,262,130,30)>158)side=INK
     if(light(80,rowTop-50,840,box-rowTop+50)>138)low=INK
     if(d.holo)foil(c,0,0,W,H)}
   }else{
@@ -582,30 +589,36 @@ function draw(cv,i,d,art,frame=false){
    c.restore();icon(c,type,141,100,.94)
    marks.forEach((m,k)=>{const Y=200+k*78;c.fillStyle='#fff6e690';c.fillRect(L+20,Y-42,R-L-40,2)
     c.save();c.translate(141,Y);c.scale(.76,.76);if(m==='era'){c.translate(-121,-50);eraTag(121,0)}else{c.translate(-121,-46);realmTag(121,0,false)}c.restore()})}
+  // Attack, defense and minimum Aura at the top right. STATS picks the design: numbers (straight on the card) or corner (a fold of the border).
+  function stats(power,head){
+   const fight=power[0]&&power[1],sword=(X,Y,k,f,e)=>{c.save();c.translate(X,Y);c.rotate(p/4);c.scale(k,k);const q=new Path2D('M0-26 5-19 5 8-5 8-5-19Z M-13 9H13V14H-13Z M-3 14H3V24H-3Z');if(e){c.lineJoin='round';c.strokeStyle=e;c.lineWidth=7/k;c.stroke(q)}c.fillStyle=f;c.fill(q);c.beginPath();c.arc(0,26,4.5,0,7);c.fill();c.restore()}
+   const shield=(X,Y,k,f,e)=>{c.save();c.translate(X,Y);c.scale(k,k);const q=new Path2D('M0-24Q10-17 20-18 22 12 0 25-22 12-20-18-10-17 0-24Z');if(e){c.lineJoin='round';c.strokeStyle=e;c.lineWidth=7/k;c.stroke(q)}c.fillStyle=f;c.fill(q);c.restore()}
+   const wide=(t,n)=>{c.font=fd(n);return c.measureText(t).width}
+   if(STATS==='numbers'){
+    const e=full?head===INK?'#ffffff90':'#0b0812':null
+    if(fight){let n=82;while(n>40&&wide(power[0],n)+wide(power[1],n)>150)n--
+     let X=922;put(power[1],X,132,fd(n),'right',head);X-=wide(power[1],n)+32;shield(X,104,1,head,e);X-=44;put(power[0],X,132,fd(n),'right',head);X-=wide(power[0],n)+30;sword(X,104,1.05,'#ffce5c','#2a1705')}
+    if(stake){const y=fight?180:124,n=fight?34:64,a=wide(stake,n);gold(stake,921-a,y,fd(n));put('MIN AURA',909-a,y-1,fd(20),'right',head)}
+    return}
+   const g=c.createLinearGradient(0,0,W,H);rim.stops.forEach((k,n)=>g.addColorStop(n/(rim.stops.length-1),k))
+   const t=FRAME.rim.width,x0=636,b=164,edge=()=>{c.moveTo(x0-34,t);c.arcTo(x0,t,x0+34,b,14);c.arcTo(x0+38,b,x0+90,b,16);c.lineTo(W-t-16,b);c.arcTo(W-t,b,W-t,b+16,14);c.lineTo(W-t,b+18)}
+   c.save();c.beginPath();c.roundRect(4,4,W-8,H-8,FRAME.rim.corner-3);c.clip();c.beginPath();edge();c.lineTo(W,b+18);c.lineTo(W,0);c.lineTo(x0-34,0);c.closePath();c.clip();c.fillStyle=g;c.fillRect(500,0,500,220);if(i===0)c.drawImage(holoSilver(),0,0);c.restore()
+   c.beginPath();edge();c.strokeStyle=rim.line;c.lineWidth=3;c.stroke()
+   const k=basic?deep:z?'#2a1705':'#1b2026',Y=82,mid=(t,X,n,most)=>{while(n>14&&wide(t,n)>most)n--;c.font=fd(n);const m=c.measureText(t);c.textAlign='center';c.fillStyle=k;c.fillText(t,X,Y+(m.actualBoundingBoxAscent-m.actualBoundingBoxDescent)/2)}
+   if(fight){sword(706,Y,.92,k);mid(power[0],757,64,56);shield(832,Y,.95,k);mid(power[1],885,64,60)}
+   if(stake){c.fillStyle=k+'55';c.fillRect(690,116,230,2);c.fillStyle=k;const a=wide(stake,29);c.textAlign='left';c.fillText(stake,872-a/2+2,148);c.font=fd(19);c.letterSpacing='1.5px';c.textAlign='center';c.fillText('MIN AURA',806-a/2-4,146);c.letterSpacing='0px'}
+  }
   if(!frame){
    const power=(d.power||[]).map(x=>String(x??'').trim()),fight=power[0]&&power[1],room2=fight?404:stake?490:676,nameRoom=room2-(z?92:0);let n=78;do c.font=fd(n--);while(n>30&&c.measureText(name).width>nameRoom);n++
    put(name,NX,128,fd(n),'left',head);c.font=fd(n);if(z&&name)gold('Z',NX+c.measureText(name).width+16,129,'italic bold 84px '+FONT.display)
    const epithet=[nature,d.sub||(i?meta:''),d.through&&'through '+d.through].filter(Boolean).join('  ·  ')
-   if(i===0&&meta){let k=1,P=yearParts(50,44,27);for(;k>.5;k-=.03)if(P.reduce((m,[t,v])=>(c.font=fd(v*k),m+c.measureText(t).width+11),0)<=room2)break
+   if(i===0&&meta&&!behind){let k=1,P=yearParts(50,44,27);for(;k>.5;k-=.03)if(P.reduce((m,[t,v])=>(c.font=fd(v*k),m+c.measureText(t).width+11),0)<=room2)break
     let X=NX+2;for(const [t,v] of P){gold(t,X,186,fd(v*k));c.font=fd(v*k);X+=c.measureText(t).width+11}}
-   else if(epithet&&!full){let n=31;while(n>20&&(c.font=fb(n,'italic '),c.measureText(epithet).width>room2))n--;put(epithet,NX+2,180,fb(n,'italic '),'left',head)}
-   // stats box: attack and defense, with the minimum Aura on a darker strip below. It only shows the numbers a card has
-   if(fight||stake){
-    const R=r+7,wide=fight?248:162,L=R-wide
-    const tile=(y,h,strong)=>{c.save();if(full){c.shadowColor='#0009';c.shadowBlur=12}c.fillStyle=full?'#120e1a'+(strong?'e6':'cc'):strong?'#00000078':'#00000050';c.fillRect(L,y,wide,h);c.restore()}
-    const num=(t,X,Y,n,most)=>{do c.font=fd(n);while(c.measureText(t).width>most&&--n>16);c.textAlign='center';c.fillStyle=IV;c.fillText(t,X,Y)}
-    const label=(X,Y,n,al)=>{c.font=fd(n);c.letterSpacing='2px';c.textAlign=al;c.fillStyle='#fff6e6d0';c.fillText('MIN AURA',X+(al==='center'?1:0),Y);c.letterSpacing='0px'}
-    if(fight){
-     tile(56,stake?86:136)
-     const Y=stake?99:124
-     c.save();c.translate(L+36,Y);c.rotate(p/4);c.scale(1.05,1.05);c.fillStyle='#ffce5c';c.beginPath();[[0,-26],[5,-19],[5,8],[-5,8],[-5,-19]].forEach(q=>c.lineTo(...q));c.closePath();c.fill();c.fillRect(-13,9,26,5);c.fillRect(-3,14,6,10);c.beginPath();c.arc(0,26,4.5,0,7);c.fill();c.restore() // sword
-     c.save();c.translate(L+158,Y+1);c.scale(1.05,1.05);c.fillStyle=IV;c.beginPath();c.moveTo(0,-24);c.quadraticCurveTo(10,-17,20,-18);c.quadraticCurveTo(22,12,0,25);c.quadraticCurveTo(-22,12,-20,-18);c.quadraticCurveTo(-10,-17,0,-24);c.fill();c.restore() // shield
-     num(power[0],L+90,Y+24,66,56);num(power[1],L+212,Y+24,66,62)
-     if(stake){tile(142,50,true);label(L+20,175,22,'left');num(stake,L+212,179,36,62)}
-    }else{tile(56,136);num(stake,L+wide/2,132,66,wide-24);label(L+wide/2,170,20,'center')}}
+   else if(epithet&&(!full||behind)){let n=31;while(n>20&&(c.font=fb(n,full?'italic bold ':'italic '),c.measureText(epithet).width>room2))n--;put(epithet,NX+2,180,fb(n,full?'italic bold ':'italic '),'left',head)}
+   if(STATS==='numbers')stats(power,side)
    const die=(X,Y,z,n,tilt)=>{c.save();c.translate(X,Y);c.rotate(tilt);c.shadowColor='#000a';c.shadowBlur=7;c.shadowOffsetY=4;const g=c.createLinearGradient(-z/2,-z/2,z/2,z/2);g.addColorStop(0,'#fffdf5');g.addColorStop(1,'#dccdb0');c.fillStyle=g;c.beginPath();c.roundRect(-z/2,-z/2,z,z,z*.22);c.fill();c.shadowColor='transparent';c.strokeStyle='#00000055';c.lineWidth=1.5;c.stroke()
     c.fillStyle=type?DEEP[type]:'#222';const o=z*.25,P={1:[[0,0]],2:[[-1,-1],[1,1]],3:[[-1,-1],[0,0],[1,1]],4:[[-1,-1],[1,-1],[-1,1],[1,1]],5:[[-1,-1],[1,-1],[0,0],[-1,1],[1,1]],6:[[-1,-1],[1,-1],[-1,0],[1,0],[-1,1],[1,1]]}[n];for(const [u,v] of P){c.beginPath();c.arc(u*o,v*o,z*.095,0,7);c.fill()}c.restore()}
-   if(full&&epithet)put(epithet,x,rowTop-16,fb(31,'italic bold '),'left',low) // on full art it sits lower, clear of the character's face
+   if(full&&epithet&&!behind)put(epithet,x,rowTop-16,fb(31,'italic bold '),'left',low) // on full art it sits lower, clear of the character's face
    let y=rowTop
    blocks.forEach((q,j)=>{
     if(!full){rect(x-7,y,w+14,q.h,'#0000003a')}else rect(x-7,y,w+14,j?1.6:4,low)
@@ -615,7 +628,7 @@ function draw(cv,i,d,art,frame=false){
     y=y0+q.h+gap})
   }
   smallPrint((t,X,Y,f,al)=>put(t,X,Y,f,al,full?low:IV,.9))
-  border();editionTag()
+  border();editionTag();if(STATS==='corner'&&!frame)stats((d.power||[]).map(x=>String(x??'').trim()))
   return fits
  }
  if(somni)return somniCard()
