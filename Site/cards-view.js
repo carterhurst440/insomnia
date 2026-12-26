@@ -17,10 +17,10 @@
  async function job(btn){
   if(btn.dataset.card){
    const o=cardSet.find(x=>x.id===btn.dataset.card),somni=E.index(o.template)<3,foil=/foil/i.test(choice.finish),full=o.template==='distorted'||/^Full/.test(choice.finish)&&o.fullArt,{fit,...crop}=full?o.crop||{}:{fit:o.crop?.fit,...(o.window||(o.fullArt?{}:o.crop))}
-   return [E.index(o.template),{v:E.values(o),mode:fit,framed:!full,holo:somni&&foil,sub:btn.dataset.sub,born:btn.dataset.born,quiet:o.quiet,flat:o.character,era:btn.dataset.tag,realm:btn.dataset.place,special:o.template==='distorted'?'distorted':o.special,from:o.from,through:btn.dataset.through,scene:o.scene?await E.picture(o.scene):null,lineArt:o.lineArt,...crop},o.art?await E.picture(o.art):null,'Insomnia-'+o.id+(full?'-full-art':'')+(somni&&foil?'-foil':'')]}
+   return [E.index(o.template),{v:E.values(o),mode:fit,framed:!full,holo:somni&&foil,sub:btn.dataset.sub,dice:o.dice,quiet:o.quiet,flat:o.character,era:btn.dataset.tag,realm:btn.dataset.place,special:o.template==='distorted'?'distorted':o.special,from:o.from,through:btn.dataset.through,scene:o.scene?await E.picture(o.scene):null,lineArt:o.lineArt,...crop},o.art?await E.picture(o.art):null,'Insomnia-'+o.id+(full?'-full-art':'')+(somni&&foil?'-foil':'')]}
   if(world[btn.dataset.template])return [E.index(btn.dataset.template),{v:[...world[btn.dataset.template](),'','','','','','']},null,'Insomnia-template-'+btn.dataset.template]
   const [,id,variant]=btn.dataset.template.match(/^(.*?)(?:-(full|holo|novelty|mythic))?$/),framed=variant!=='full'&&id!=='distorted',[second,title,serial]=labels[id],[text,text2]=words[choice.length]
-  return [E.index(id),{v:['Name',id==='human'?'Role':choice.type,title,'Ability',text,text2,text2?second:'','10',serial],mode:'cover',framed,holo:variant==='holo',sub:'The Epithet',born:'1,500 BCE',era:choice.era,realm:choice.realm,lineArt:false,special:id==='distorted'?id:E.SPECIAL[variant]?variant:'',from:choice.type==='Wonder'?'Daydream':'Wonder'},blank||=sampleArt(),'Insomnia-template-'+btn.dataset.template]}
+  return [E.index(id),{v:['Name',id==='human'?'Role':choice.type,title,'Ability',text,text2,text2?second:'','10',serial],mode:'cover',framed,holo:variant==='holo',sub:'The Epithet',dice:[2,1],era:choice.era,realm:choice.realm,lineArt:false,special:id==='distorted'?id:E.SPECIAL[variant]?variant:'',from:choice.type==='Wonder'?'Daydream':'Wonder'},blank||=sampleArt(),'Insomnia-template-'+btn.dataset.template]}
  let queue=E.fonts()
  const waiting=new Set()
  function render(btn){

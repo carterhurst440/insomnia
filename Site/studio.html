@@ -38,7 +38,7 @@ $('#export').disabled=(!art&&ix<4)||!ok;$('#overlay').disabled=!ok;$('#adjust').
 }
 function select(i){
 ix=i;let d=get(i);document.querySelectorAll('nav button').forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)))
-$('#mode').value=d.mode||'contain';const full=i===0?!d.framed:i===1&&d.framed===false;$('#layout').hidden=i>1||!!(i===1&&d.special);$('#holoLabel').hidden=i>2||!!(i===1&&d.special);$('#holo').value=d.holo?'1':'';$('#specialLabel').hidden=i!==1;$('#eraLabel').hidden=$('#realmLabel').hidden=i>2;$('#special').value=d.special||'';$('#era').value=d.era||'';$('#realm').value=d.realm||'';$('#framed').value=full?'':'1';$('#flatLabel').hidden=i!==2;$('#flat').value=d.flat?'1':'';$('#tip').textContent=i<2&&full?'Full art · 1000 × 1400 px. Keep the top left corner and the bottom third calm behind the words.':i<3&&!(i===1&&d.special)?'Framed art fills a window about 832 × 614 px. A picture a little wider than it is tall works best.':i===3?'Art fills an 820 × 764 px window. Plain or neutral backgrounds with one strong color work best.':i>3?'No art needed. If you add some, it replaces the scenery behind the symbol.':'Drop art on the preview or choose a file.'
+$('#mode').value=d.mode||'contain';const full=i===0?!d.framed:i===1&&d.framed===false;$('#layout').hidden=i>1||!!(i===1&&d.special);$('#holoLabel').hidden=i>2||!!(i===1&&d.special);$('#holo').value=d.holo?'1':'';$('#specialLabel').hidden=i!==1;$('#eraLabel').hidden=$('#realmLabel').hidden=i>2;$('#special').value=d.special||'';$('#era').value=d.era||'';$('#realm').value=d.realm||'';$('#framed').value=full?'':'1';$('#flatLabel').hidden=i!==2;$('#flat').value=d.flat?'1':'';$('#tip').textContent=i<2&&full?'Full art · 1000 × 1400 px. Keep the top left corner and the bottom third calm behind the words.':i<3&&!(i===1&&d.special)?'Framed art fills a window about 832 × 700 px. A picture a little wider than it is tall works best.':i===3?'Art fills an 820 × 764 px window. Plain or neutral backgrounds with one strong color work best.':i>3?'No art needed. If you add some, it replaces the scenery behind the symbol.':'Drop art on the preview or choose a file.'
 $('#editor').replaceChildren();$('#adjust').replaceChildren()
 for(let k of ['zoom','x','y']){let a=document.createElement('input'),l=document.createElement('label');l.textContent=({zoom:'Zoom',x:'Horizontal',y:'Vertical'})[k];a.type='range';a.min=k==='zoom'?.4:0;a.max=k==='zoom'?3:1;a.step=.01;a.value=d[k]??(k==='zoom'?1:.5);a.oninput=()=>{d[k]=+a.value;refresh()};l.append(a);$('#adjust').append(l)}
 for(let j of i>3?[0,1,2]:[0,1,...(i<3?[7]:[]),2,3,4,6,5,8]){
@@ -46,8 +46,9 @@ let label=document.createElement('label'),field=document.createElement((i===4||i
 if(field.tagName==='SELECT')for(let n of i===4?['Ancient','Primitive','Modern']:['Somnia','Earth'])field.add(new Option(n,n))
 if(j===1&&i<3)field.setAttribute('list','types');label.textContent=fields[i][j];field.value=d.v[j]||'';field.maxLength=[34,36,43,44,165,165,44,5,18][j]
 field.oninput=()=>{d.v[j]=field.value;refresh()};label.append(field);$('#editor').append(label)}
-const own=i===0?['sub','Epithet (full art only)']:i===2?['born','Genesis year']:null
-if(own){let label=document.createElement('label'),field=document.createElement('input');label.textContent=own[1];field.value=d[own[0]]||'';field.maxLength=40;field.oninput=()=>{d[own[0]]=field.value;refresh()};label.append(field);$('#editor').append(label)}
+if(i<3&&!(i===1&&d.special)){const extra=(text,value,set,tag)=>{let label=document.createElement('label'),field=document.createElement('input');label.textContent=text;field.value=value;field.maxLength=40;if(tag){field.type='number';field.min=0;field.max=6}field.oninput=()=>{set(field.value);refresh()};label.append(field);$('#editor').append(label)}
+if(i===0)extra('Epithet',d.sub||'',x=>d.sub=x)
+for(let n=0;n<(i===2?2:1);n++)extra(i===2?['Dice, first attack','Dice, second attack'][n]:'Dice',d.dice?.[n]??'',x=>{d.dice=[...(d.dice||[0,0])];d.dice[n]=Math.max(0,Math.min(6,+x||0))},true)}
 refresh()}
 kinds.forEach((n,i)=>{let b=document.createElement('button');b.textContent=n;b.onclick=()=>select(i);$('nav').append(b)})
 function download(blob,ext){let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='Insomnia-'+kinds[ix].replace(' ','-')+'-'+(get(ix).v[0]||'Blank').replace(/[^a-z0-9]+/gi,'-')+ext;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000)}
@@ -66,7 +67,7 @@ $('#holo').onchange=e=>{get(ix).holo=!!e.target.value;refresh()}
 $('#flat').onchange=e=>{get(ix).flat=!!e.target.value;refresh()}
 $('#framed').onchange=e=>{get(ix).framed=!!e.target.value;select(ix)}
 $('#mode').onchange=e=>{get(ix).mode=e.target.value;refresh()}
-async function sample(i){let img=images[i]?await picture(images[i]):null;arts[i]=img;drafts[i]={...fresh(i),v:[...examples[i]],img:images[i],demo:i===2,lineArt:i===3,quiet:i===0,sub:i===0?'The Sky Swimmer':'',born:i===2?'Prehistory':'',era:i<3?'Ancient':''};if(i===ix)select(i)}
+async function sample(i){let img=images[i]?await picture(images[i]):null;arts[i]=img;drafts[i]={...fresh(i),v:[...examples[i]],img:images[i],demo:i===2,lineArt:i===3,quiet:i===0,sub:i===0?'The Sky Swimmer':'',era:i<3?'Ancient':''};if(i===ix)select(i)}
 $('#sample').onclick=()=>{if(confirm('Replace the current card with the example?'))sample(ix)}
 select(0)
 CardEngine.fonts().then(refresh)
