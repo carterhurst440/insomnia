@@ -24,8 +24,8 @@ const FLAT=lock({Daydream:'#9AD8FF',Lucid:'#8FE6CF',Hallucination:'#FFA6D2',Nigh
 // Darker version of each type color, for lettering on the flat color.
 const DEEP=lock({Daydream:'#0E5C99',Lucid:'#05665A',Hallucination:'#A3155F',Nightmare:'#9E1414',Fantasy:'#5C1FA6',Slumber:'#2A3588',Wonder:'#8A4F00',Dread:'#47540C'})
 
-// Background of a framed Somni card, top to bottom, with ivory lettering on it.
-const BODY=lock({Daydream:['#1c74bd','#0c3f7c'],Lucid:['#0b8a7a','#054c4a'],Hallucination:['#b92c80','#661257'],Nightmare:['#b82a22','#640d18'],Fantasy:['#7d3fc6','#3f187c'],Slumber:['#3c4bb8','#1c2264'],Wonder:['#a65a08','#5c2c06'],Dread:['#64761a','#2f3d10']})
+// Background of a framed Somni card: one solid color per type, no pattern and no gradient, with ivory lettering on it.
+const BODY=lock({Daydream:'#155c9f',Lucid:'#07695f',Hallucination:'#93206a',Nightmare:'#961d1d',Fantasy:'#5d2ca2',Slumber:'#2c3990',Wonder:'#a35602',Dread:'#4b5a12'})
 
 const kinds=['Genesis','Zeitgeist','Basic','Human','Era','Region','Catalyst']
 const colors=['#754c73','#eeb967','#275689','#b43e29','#99531e','#14655b','#a3166e']
@@ -467,9 +467,7 @@ function draw(cv,i,d,art,frame=false){
      u.globalCompositeOperation='destination-in';const g=u.createLinearGradient(0,rowTop-120,0,rowTop-40);g.addColorStop(0,'#0000');g.addColorStop(1,'#000');u.fillStyle=g;u.fillRect(0,0,W,H);c.drawImage(o,0,0)}
     if(d.holo)foil(c,0,0,W,H)}
   }else{
-   const [A,B]=type?BODY[type]:['#5a5364','#2a2633'],g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,A);g.addColorStop(1,B);rect(0,0,W,H,g)
-   if(type){const o=document.createElement('canvas');o.width=W;o.height=H;const u=o.getContext('2d');u.fillStyle=u.strokeStyle='#fff';PATTERN[type](u);c.save();c.globalAlpha=.055;c.drawImage(o,0,0);c.restore()}
-   c.save();c.globalAlpha=.5;c.drawImage(grain(true),0,0);c.restore()
+   rect(0,0,W,H,type?BODY[type]:'#403a4a')
    c.fillStyle='#00000070';c.fillRect(x-7,top-7,w+14,bot-top+14)
    c.save();c.beginPath();c.rect(x,top,w,bot-top);c.clip();const h=bot-top
    const fill=(a,zoom=1,X=.5,Y=.5,contain)=>{const k=Math[contain?'min':'max'](w/a.width,h/a.height)*zoom,aw=a.width*k,ah=a.height*k,run=n=>contain?Math.max(800,Math.abs(n)):Math.abs(n);c.drawImage(a,x+(w-aw)/2+(.5-X)*run(aw-w),top+(h-ah)/2+(.5-Y)*run(ah-h),aw,ah)}

@@ -78,7 +78,7 @@ Cards are never redrawn as whole images. Each one is three layers: the art, a lo
 
 - `Site/card-engine.js` draws every frame, for both the Cards tab and the Studio. Its `FRAME` values (borders, text positions, footer) and `TYPES` values (icons and colors) are locked. Change them only to change the design of every card.
 - A Zeitgeist has a gold **Z** after its name (Mire Z), a Mythic has **ZM** (Mire ZM) and a Novelty has **ZN** (Mire ZN). A Distorted Somni has a split **D** (Aster D). The template adds the letters, so `name` stays the plain name.
-- A Somni card has a suit tab in the top left corner: the dream type's white symbol on its color. The name is beside it and the minimum Aura is always at the top right. Facts sit in rows (Type, Genesis, Era, Realm, Trigger) and the words in one box. A small symbol in the Era row matches the Era cards. One function, `somniCard()`, draws every Basic, Genesis and Zeitgeist. `BODY` holds the background colors, with the type's `PATTERN` faintly on top.
+- A Somni card has a suit tab in the top left corner: the dream type's white symbol on its color. The name is beside it and the minimum Aura is always at the top right. Facts sit in rows (Type, Genesis, Era, Realm, Trigger) and the words in one box. A small symbol in the Era row matches the Era cards. One function, `somniCard()`, draws every Basic, Genesis and Zeitgeist. `BODY` holds the background colors: one solid color per type, with no pattern and no gradient.
 - Each edition has its own border. Every card comes framed or as a foil. Full art is rare, and full-art foil is rarest. Framed art fills a window about 832 × 614 px, a little taller when there are fewer rows.
 
 | Card | Border | Layout |
