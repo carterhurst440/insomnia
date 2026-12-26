@@ -9,7 +9,7 @@ Every night, sleeping humans lend part of their consciousness to **Somnia**, a w
 - **INSOMNIA** is the franchise. **Somni** names both the beings and the trading card game.
 - **Dream types:** Daydream, Lucid, Hallucination, Nightmare, Fantasy, Slumber, Wonder, Dread.
 - **Card editions with templates:** Genesis, Zeitgeist, Basic and Distorted for Somni, plus Human, Era, Region and Catalyst.
-- **Story cast:** Andor, Banner, Dimple, Grudge, Hitch, Mirage, Murrow, Ovation, Plumb, Skip, Vesper.
+- **Story cast:** Andor, Aster, Gullet, Lurch, Mire, Pursuit, Skip, Tuck. Everyone else is a character sketch in Ideas (`Site/roster.js`).
 
 ## What is in the site
 

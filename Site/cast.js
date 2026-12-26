@@ -455,9 +455,8 @@ cast.push({
  cards:[]
 })
 
-// Core form in design. Add its art as assets/aster.webp and remove noArt.
 cast.push({
- id:'aster',number:33,name:'Aster',title:'The Faraway Guide',nature:'W',noArt:true,
+ id:'aster',number:33,name:'Aster',title:'The Faraway Guide',nature:'W',
  dream:'Trusting the stars to lead you somewhere you have never been',
  fuel:'Every traveler who looks up',
  power:'Fixed Star • Aster’s star never moves. Allies who follow it cannot be lost or led astray.',

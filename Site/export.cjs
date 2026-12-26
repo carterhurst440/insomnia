@@ -77,7 +77,7 @@ const sections={lore:'ideas.html#lore'}
 const scripts={cards:'<script src="card-engine.js"></script>\n<script src="cards.js"></script>\n<script src="cards-view.js"></script>'}
 for(const [id,part] of Object.entries(parts)){
  const nav=id.split('/')[0]
- const page=read('template.html').replace('<!--content-->',()=>part)
+ const page=read('template.html').replace('<!--content-->',()=>part.replace(/<a href="#(somni\/[^"]+)">(.*?)<\/a>/g,(m,key,text)=>parts[key]?m:text)) // no link to a Somni outside the main cast
   .replace('<!--scripts-->',()=>scripts[id]||'')
   .replace('<link rel="stylesheet" href="style.css">',m=>id==='cards'?m+'\n<link rel="stylesheet" href="fonts.css">':m)
   .replace('<title>INSOMNIA</title>','<title>'+part.match(/<h1>(.*?)<\/h1>/)[1]+' · INSOMNIA</title>')
@@ -92,5 +92,7 @@ for(const [id,part] of Object.entries(parts)){
 }
 // Old address of the Lore tab.
 fs.writeFileSync('lore.html','<!doctype html><meta charset="utf-8"><title>Lore · INSOMNIA</title><meta http-equiv="refresh" content="0;url=ideas.html#lore"><a href="ideas.html#lore">Lore is now in Ideas</a>\n')
+// Somni that left the main cast live in Ideas. Their old pages point there.
+for(const id of ['banner','dimple','grudge','hitch','mirage','murrow','ovation','plumb','vesper'])if(!parts['somni/'+id])fs.writeFileSync('somni-'+id+'.html','<!doctype html><meta charset="utf-8"><title>Ideas · INSOMNIA</title><meta http-equiv="refresh" content="0;url=ideas.html#dreams"><a href="ideas.html#dreams">This Somni is now in Ideas</a>\n')
 // Old address from before Lurch was renamed.
 fs.writeFileSync('somni-plummet.html','<!doctype html><meta charset="utf-8"><title>Lurch · INSOMNIA</title><meta http-equiv="refresh" content="0;url=somni-lurch.html"><a href="somni-lurch.html">This Somni is now called Lurch</a>\n')
