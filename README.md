@@ -77,7 +77,7 @@ Then open `Site/index.html`. Use a local server to see the Cards tab, since brow
 Cards are never redrawn as whole images. Each one is three layers: the art, a locked template on top, and the words.
 
 - `Site/card-engine.js` draws every frame, for both the Cards tab and the Studio. Its `FRAME` values (borders, text positions, footer) and `TYPES` values (icons and colors) are locked. Change them only to change the design of every card.
-- A Zeitgeist has a gold **Z** after its name (Mire Z), a Mythic has **ZM** (Mire ZM) and a Novelty has **ZN** (Mire ZN). The template adds the letters, so `name` stays the plain name.
+- A Zeitgeist has a gold **Z** after its name (Mire Z), a Mythic has **ZM** (Mire ZM) and a Novelty has **ZN** (Mire ZN). A Distorted Somni has a split **D** (Aster D). The template adds the letters, so `name` stays the plain name.
 - The name sits at the top left beside the type symbol, so it can be read in a fanned hand. A bar in the type color runs out from behind the type tab and fades into the art after the name. It is the same on every type. The name plate, type tab, era badge, realm badge and Aura are identical on every Basic, Genesis and Zeitgeist. They are drawn once, by the same code, from `FRAME.plate`.
 - Each edition has its own border and bottom section:
 
@@ -91,8 +91,11 @@ Cards are never redrawn as whole images. Each one is three layers: the art, a lo
 | Zeitgeist, full art (`fullArt: true`) | Gold | None. The art runs behind ivory text |
 | Novelty (`special: 'novelty'`) | Iridescent, with star studs | Zeitgeist layout with pastel lettering and star dust |
 | Mythic (`special: 'mythic'`) | Midnight blue and gold, with star studs | Zeitgeist layout on a night sky |
+| Distorted (`template: 'distorted'`) | Black, fractured. Old type color runs into the new one | Full art. The year of the Distortion is the headline, split between both colors, then what changed in italics |
 
-The border tells the edition. The bottom of the border rises into a tag, in one continuous piece, that names it: Basic, Genesis, Zeitgeist, Novelty or Mythic.
+The border tells the edition. The bottom of the border rises into a tag, in one continuous piece, that names it: Basic, Genesis, Zeitgeist, Novelty, Mythic or Distorted.
+
+Record a Distortion in `Site/canon.js` and every card of the earlier identity shows the year it ended: the full lifespan on a Genesis, a THROUGH label on the rest.
 
 Every card also carries an era badge just below its type tab: a stone with a flame for Ancient (before 1 CE), a coin with a castle tower for Primitive (1 to 1599), a square with a lightning bolt for Modern (1600 on). The badge comes from the Genesis year in `chronology.js`, so it never needs to be typed.
 

@@ -12,6 +12,7 @@ const crownHistory={
  banner:'Has never held the Crown.'
 }
 const person=id=>{const o=cast.find(x=>x.id===id);if(!o)throw Error('Canon check: unknown Somni '+id);return o}
+const cardOwner=o=>cast.find(x=>o.somni?x.id===o.somni:x.name===o.name) // somni: only needed when two identities share a name
 const related=(list,id)=>list.filter(p=>p.includes(id)).map(p=>p.find(x=>x!==id))
 const personLink=id=>mainIds.includes(id)?`<a href="#somni/${id}">${person(id).name}</a>`:person(id).name
 
@@ -34,13 +35,20 @@ const personLink=id=>mainIds.includes(id)?`<a href="#somni/${id}">${person(id).n
  for(const [a,b] of twins)if(dateOf(a).year!==dateOf(b).year)fail(person(a).name+' and '+person(b).name+' are twins and must share a Genesis')
  for(const d of distortions){
   person(d.from);person(d.to)
+  if(d.year!==dateOf(d.to).year)fail(person(d.to).name+' must begin the year its predecessor ends')
   if(!d.event||!Number.isInteger(d.year))fail('a Distortion needs a year and an event')
   if(distortions.filter(x=>x.from===d.from).length>1)fail(person(d.from).name+' can have only one successor')
  }
  for(const o of cardSet){
-  const s=cast.find(x=>x.name===o.name)
+  const s=cardOwner(o)
   if(!s)fail('card '+o.id+' has no character')
   if(natures[s.nature]!==o.type)fail('card '+o.id+' must be '+natures[s.nature]+', the type of '+s.name)
+  if(o.template==='distorted'){
+   const d=distortions.find(d=>d.to===s.id)
+   if(!d)fail('card '+o.id+' needs a Distortion recorded for '+s.id)
+   if(natures[person(d.from).nature]!==o.from)fail('card '+o.id+' must come from '+natures[person(d.from).nature])
+   if(String(d.year)!==o.title)fail('card '+o.id+' must show '+d.year)
+  }
   if(o.special&&!classifications[s.id]?.[o.special])fail('card '+o.id+' is '+o.special+' but '+s.name+' is not')
  }
 })()
@@ -53,7 +61,7 @@ function relations(o){
 function fullRecord(o){
  const c=classifications[o.id]||{},forms=records(o.id),draft=c.proposal?' (proposed)':'',none='None recorded'
  const before=distortions.find(d=>d.to===o.id),after=distortions.find(d=>d.from===o.id),event=before||after
- const adapted=cardSet.filter(x=>x.name===o.name).length+o.cards.length
+ const adapted=cardSet.filter(x=>cardOwner(x)===o).length+o.cards.length
  const rows=[
   ['Somni ID',somniId(o)],['Name',o.name],['Epithet',o.title],['Type',natures[o.nature]],
   ['Genesis',dateOf(o.id).label],['Origin',origins.find(x=>x.id===o.id)?.dream||o.dream],
@@ -94,6 +102,8 @@ const canonRules=`<small>Canon revision 1.0</small>
 <h2>Distortion</h2>
 <p>When humanity replaces the meaning of an idea so completely that the old identity cannot hold, the Somni becomes someone else. It happens at one point in history and cannot ordinarily be undone.</p>
 <p>The old identity ends. A successor takes its place, possibly with a new name, type, body, temperament and abilities. It may keep memories of who it was. The successor starts a new lifecycle with its own two forms, and can earn its own Zeitgeist or become Mythic. A Distortion can be good, bad or hard to judge.</p>
+<p>The change resets the clock. A Distorted Somni dates from the year of its Distortion, and may come back in an entirely new form. Its name is followed by D. Cards of who it was before show the year that identity ended.</p>
+<p>A Distorted Somni can rise the way any Somni can. Whether that makes a Distorted Zeitgeist, a Distorted Mythic or something else is still open.</p>
 <p><b>Distortion or Kindred?</b> If people add a new meaning and the old one survives, a new Kindred Somni may appear. If the new meaning replaces the old one, the existing Somni may be Distorted.</p>
 <h2>Forsaken</h2>
 <p>A Somni left for dead. The attention and Aura that sustained it are gone. It is still alive, with the same identity and type, but its body may deteriorate as it burns through what Aura remains. It can still fight. It can recover if people care again or if it wins enough Aura. It can also die.</p>

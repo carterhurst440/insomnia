@@ -1,6 +1,6 @@
 /* Every card in the set. This is data only. The frame, border, fonts and icons come from card-engine.js.
    To add a card: put its art in cards/ and add a record here. Art never includes text or borders.
-   template  basic | genesis | zeitgeist
+   template  basic | genesis | zeitgeist | distorted
    fullArt   true for a full-art Genesis or Zeitgeist. Leave it out for the standard version
    character true for a standard Basic: a transparent cut-out of the character on the flat color of its type
    alternate true for a Basic with a painted scene. Kept as alternate art
@@ -8,6 +8,8 @@
    low       true to set short text lower on full art, clear of the character's feet
    ink       true for dark lettering, when full art is pale behind the text
    special   novelty | mythic, for zeitgeist cards only
+   from      distorted only: the old type. title is the year, ability2 is Event, text2 is what changed. The Distortion must be recorded in canon.js
+   somni     character id from cast.js. Only needed when two identities share a name, such as Aster and Aster D
    type      exactly one, and it must match the character
    status    locked | draft
    title     epithet on a Basic, year on a Genesis. A Zeitgeist has none: it keeps the Somni's own name, and the template adds Z, ZM for a Mythic or ZN for a Novelty

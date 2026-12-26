@@ -5,7 +5,7 @@
   Short:['Moves like water.',''],
   Standard:['One or two lines explain what this ability does in a battle.','A second line covers the origin, trigger or extra attack.'],
   Long:['A longer ability takes up more lines here. The label and panel rise together to make room, and the footer stays exactly where it was on every other card.','The second paragraph can grow as well, so a detailed trigger or origin story still fits inside the same frame without smaller lettering.']}
- const labels={basic:['Attack','The Epithet','BA  ·  000'],'genesis':['Origin','Year','GN  ·  000'],zeitgeist:['Trigger','','ZG  ·  000']}
+ const labels={basic:['Attack','The Epithet','BA  ·  000'],'genesis':['Origin','Year','GN  ·  000'],zeitgeist:['Trigger','','ZG  ·  000'],distorted:['Event','Year','DS  ·  000']}
  function sampleArt(){ // plain stand-in art, so the frame is easy to read
   const a=document.createElement('canvas');a.width=1000;a.height=1400;const c=a.getContext('2d'),g=c.createLinearGradient(0,0,0,1400)
   g.addColorStop(0,'#26365c');g.addColorStop(.7,'#5c7199');g.addColorStop(1,'#8393b0');c.fillStyle=g;c.fillRect(0,0,1000,1400)
@@ -19,9 +19,9 @@
  async function job(btn){
   if(btn.dataset.card){
    const o=cardSet.find(x=>x.id===btn.dataset.card),{fit,...crop}=o.crop||{}
-   return [E.index(o.template),{v:E.values(o),mode:fit,framed:!o.fullArt,flat:o.character,era:btn.dataset.tag,realm:btn.dataset.place,special:o.special,low:o.low,ink:o.ink,...crop},await E.picture(o.art),'Insomnia-'+o.id]}
-  const [,id,variant]=btn.dataset.template.match(/^(.*?)(?:-(full|novelty|mythic))?$/),framed=variant!=='full',[second,title,serial]=labels[id],[text,text2]=words[choice.length]
-  return [E.index(id),{v:['Name',choice.type,title,'Ability',text,text2,text2?second:'','10',serial],mode:'cover',framed,flat:id==='basic',era:choice.era,realm:choice.realm,special:variant},id==='basic'?figure||=sampleFigure():blank||=sampleArt(),'Insomnia-template-'+btn.dataset.template]}
+   return [E.index(o.template),{v:E.values(o),mode:fit,framed:!o.fullArt,flat:o.character,era:btn.dataset.tag,realm:btn.dataset.place,special:o.template==='distorted'?'distorted':o.special,from:o.from,through:btn.dataset.through,low:o.low,ink:o.ink,...crop},await E.picture(o.art),'Insomnia-'+o.id]}
+  const [,id,variant]=btn.dataset.template.match(/^(.*?)(?:-(full|novelty|mythic))?$/),framed=variant!=='full'&&id!=='distorted',[second,title,serial]=labels[id],[text,text2]=words[choice.length]
+  return [E.index(id),{v:['Name',choice.type,title,'Ability',text,text2,text2?second:'','10',serial],mode:'cover',framed,flat:id==='basic',era:choice.era,realm:choice.realm,special:id==='distorted'?id:variant,from:choice.type==='Wonder'?'Daydream':'Wonder'},id==='basic'?figure||=sampleFigure():blank||=sampleArt(),'Insomnia-template-'+btn.dataset.template]}
  let queue=E.fonts()
  const waiting=new Set()
  function render(btn){

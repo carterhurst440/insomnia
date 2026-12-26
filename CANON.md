@@ -6,6 +6,8 @@ Amended December 24, 2026: First Thought is renamed Genesis. The meaning is unch
 
 Amended December 25, 2026: a Zeitgeist does not have a separate name. It keeps the Somni’s own name, followed by Z: Mire becomes Mire Z. A Mythic is followed by ZM (Mire ZM) and a Novelty by ZN (Mire ZN).
 
+Amended December 25, 2026: a Distorted Somni takes a new date and is followed by D. See section 8.
+
 The following rules supersede all previous conventions concerning Somni origins, types, transformations, alternate identities and lifecycle mechanics. Apply these consistently across the lore, character directory, card database and game mechanics.
 
 1. Genesis
@@ -107,6 +109,12 @@ Distortion is historically event-driven and occurs at a specific point in time.
 * May preserve memories or characteristics of the former identity.
 * Cannot be reversed through ordinary means.
 * Allows the successor identity to experience its own Zeitgeist and potentially achieve Mythic status.
+
+* Resets the clock. The successor dates from the year of the Distortion.
+* May give the Somni an entirely new form.
+* Adds D after the name: Aster D. Cards of the former identity show the year it ended.
+
+Held open: a Distorted Zeitgeist and a Distorted Mythic. Neither is confirmed or ruled out.
 
 A Distortion may be positive, negative or emotionally ambiguous.
 
