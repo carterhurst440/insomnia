@@ -622,7 +622,7 @@ function draw(cv,i,d,art,frame=false){
   rect(FR.x,FR.y+30,rw,68,'#2b2926');txt(role,FR.x+rw/2,FR.y+76,z,560,'#f3ede0','center')}
  if(meta)txt(meta,500,1052,36,780,'#6b6359','center',s=>'italic '+s+'px '+FONT.body)
  let q=38,rows,end
- for(;;q--){rows=[[move,effect,'normal'],[second,more,second?'normal':'italic']].filter(g=>g[0]||g[1]).map(g=>balance(g[0],g[1],q,g[2],T.width-60));end=(meta?1112:1070)+(rows.flat().length-1)*(q+10)+(rows.length-1)*16;if(end<=1290||q<=28)break}
+ for(;;q--){rows=[[move,effect,'normal'],[second,more,second?'normal':'italic']].filter(g=>g[0]||g[1]).map(g=>balance(g[0],g[1],q,g[2],T.width-60));end=(meta?1112:1070)+(rows.flat().length-1)*(q+10)+(rows.length-1)*16;if(end<=1268||q<=26)break}
  let ty=meta?1112:1070
  for(const g of rows){for(const line of g){let tx=500-(line.reduce((n,k)=>n+k[1],0)+(line.length-1)*q*.26)/2
    for(const [word,len,f] of line){c.font=f;c.textAlign='left';c.fillStyle=f.startsWith('bold')?'#5b4f41':f.startsWith('italic')?'#6b6359':'#24211e';c.fillText(word,tx,ty);tx+=len+q*.26}ty+=q+10}ty+=16}
