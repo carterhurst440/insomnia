@@ -4,7 +4,7 @@ const twins=[['pursuit','mire']] // born from the same dream at the same moment.
 const kindred=[['pursuit','pursuit-kindred']] // different readings of one idea, at any time apart
 const opposites=[['tuck','lurch']] // two answers to the same human feeling
 // {from:'id',to:'id',year:1914,event:'What changed'}. from ends when to begins. The only way a type can change.
-const distortions=[]
+const distortions=[{from:'atom',to:'atom-d',year:1945,event:'The dawn of the nuclear age'}]
 const crownHistory={
  plumb:'Former champion. Won the Crown without moving from the center of the arena.',
  dimple:'Former champion. Gave up the Crown when winning began to disturb the peace.',
@@ -70,7 +70,7 @@ function fullRecord(o){
   ['Genesis',dateOf(o.id).label],['Origin',origins.find(x=>x.id===o.id)?.dream||o.dream],
   ['Temperament',o.traits?o.traits.join('. ')+'.':'Not written yet'],['Abilities',o.power.replace(' • ',': ')],
   ['Basic form',illustrations(o).some(x=>x.label==='Basic form')?'Illustrated':'No art yet'],
-  ['Zeitgeist form',forms.length?'Recorded'+draft:none],['Zeitgeist history',forms.length?'Dates not set':none],
+  ['Zeitgeist form',forms.length?'Recorded'+draft:none],['Zeitgeist history',forms.length?c.zeitgeistYears||'Dates not set':none],
   ['Novelty',c.novelty?'Yes'+draft:'No'],['Mythic',c.mythic?'Yes'+draft:'No'],['Forsaken',c.forsaken?'Yes':'No'],
   ['Kindred',[...related(twins,o.id),...related(kindred,o.id)].map(personLink).join(', ')||none],
   ['Twins',related(twins,o.id).map(personLink).join(', ')||none],

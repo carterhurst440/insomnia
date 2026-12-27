@@ -9,6 +9,7 @@ const histories = {
   tuck:[['Zeitgeist','Homeward','During a great migration, thousands of people sleep beneath unfamiliar skies, trusting others to guide them home. Tuck’s body becomes a living sanctuary. His ears form a celestial canopy beneath which entire groups can sleep undisturbed while he carries them to safety.','Design']],
   lurch:[['Zeitgeist','Bottomless','Everyone looks down at once. Lurch’s coat opens into a pit with no floor, wide enough to hang houses and trees inside. Far below, two points of gold look up.','Design']],
   aster:[['Zeitgeist','The Open Sky','A whole fleet loses its way at once, and everyone looks up. Aster stands to its full height. The crescent curls into horns with the star hanging between them, and the sail on its back falls open into a cloak.','Design']],
+  atom:[['Zeitgeist','The Invisible Revealed','The discovery of X-rays, followed by the electron and radioactivity, captures the world’s imagination. Invisible forces come to mean miracles, progress and healing. Atom gains a magnificent, complete body made of thousands of organized, glowing particles.','Design']],
   mirage:[['Zeitgeist','Unanimous','The crowd finally agrees on which head is real. Every reflection steps out of the glass to argue.','Card']],
   banner:[['Zeitgeist','The People’s King','The crowd names him king. A crown of light rests above his brow until the last voice falls silent.','Card']],
   dimple:[['Zeitgeist','Stillwater','Everyone longs for rest at once. A waterfall hangs motionless until the final sleeper wakes.','Card']],
@@ -16,8 +17,8 @@ const histories = {
   caldera:[['Zeitgeist','Cataclysm','The mountain erupts. Caldera’s greatest fear is losing control of the very ground that sustains his forest.','Atlas draft']],
   fable:[['Zeitgeist','The Impossible Ideal','In this proposal, Fable arrives in Zeitgeist. Generations keep the unicorn alive in their stories until that heightened form becomes permanent. Her Basic form remains unknown.','Proposal']]
 }
-const classifications={fable:{novelty:true,mythic:true,proposal:true}}
-const formNames=['Zeitgeist','Mythic','Novelty','Forsaken']
+const classifications={atom:{zeitgeistYears:'1895'},'atom-d':{distorted:true},fable:{novelty:true,mythic:true,proposal:true}}
+const formNames=['Zeitgeist','Mythic','Novelty','Distorted','Forsaken']
 const display=k=>k
 function records(id){
  const o=cast.find(x=>x.id===id),c=classifications[id]||{}
@@ -35,6 +36,7 @@ function stages(id){
  if(cast.some(o=>o.id===id)&&id!=='wake'&&(!c.novelty||c.naturalArt))names.unshift('Basic form')
  if(c.novelty)names.push('Novelty')
  if(c.mythic)names.push('Mythic')
+ if(c.distorted)names.push('Distorted')
  if(c.forsaken)names.push('Forsaken')
  return names.length?names:['Unrecorded']
 }

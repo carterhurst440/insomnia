@@ -463,3 +463,24 @@ cast.push({
  bio:'Aster is not the stars. Aster is the moment humanity began trusting them.\nA great black crescent rises from its back, part moon and part sail. It has no eyes. The four-pointed star hanging inside the crescent is how it sees, and how it always knows the way.',
  cards:[]
 })
+
+cast.push({
+ id:'atom',number:34,name:'Atom',title:'The Invisible World',nature:'W',
+ dream:'Everything must be made of something',
+ fuel:'Everyone who wonders what they cannot see',
+ power:'Disperse • Atom separates its particles and becomes invisible. It can reassemble its body at will, and pass through spaces nothing else can reach.',
+ traits:['Gentle, inquisitive and elusive','Quietly intelligent','Fascinated by the physical world'],
+ bio:'Atom was conceived when ancient philosophers first theorized that all matter was made of tiny, indivisible particles. For centuries, its existence reflected a largely unproven idea about the nature of reality.\nIt is made entirely of thousands of tiny particles held together by invisible forces. Its long ears flow, its body is delicate and its almond-shaped eyes glow. The incomplete silhouette, in charcoal, violet and gold, reflects how little humanity understood.\nAtom embodies the invisible architecture of existence, and the extraordinary potential inside the seemingly insignificant.\nThe invisible world had always been there. Humanity simply learned enough to become afraid of it.',
+ cards:[]
+})
+
+// Atom after its Distortion in 1945. Add its art as assets/atom-d.webp and remove noArt.
+cast.push({
+ id:'atom-d',number:35,name:'Atom D',title:'The Invisible Unleashed',nature:'N',noArt:true,
+ dream:'What once inspired wonder now inspires nightmares',
+ fuel:'Fear of what the invisible can do',
+ power:'Critical Mass • Atom’s particles ignite, dramatically expanding its size and destructive power.',
+ traits:['Volatile, restless and increasingly isolated','Keeps traces of its old curiosity and gentleness','Struggles against the destruction humanity imposed on it'],
+ bio:'The dawn of the nuclear age changed what atomic power meant to humanity. Atom went from Wonder to Nightmare, and lost its former Zeitgeist form.\nIts harmonious particles became embers, smoke and flame. Its body is larger, heavier and more imposing, in charcoal, deep crimson, burnt orange and white-hot ivory. The eyes and the flowing shape are still recognizable.\nAt rest, Atom still crosses the world in peace. When enraged, it erupts into an inferno crowned by a towering mushroom cloud. That is the same body, not another form.\nAtom never chose to become a Nightmare. Humanity changed the meaning of the very thing it represents.',
+ cards:[]
+})
