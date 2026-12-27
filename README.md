@@ -89,7 +89,7 @@ Cards are never redrawn as whole images. Each one is three layers: the art, a lo
 | Full art: a Genesis with a `painted` scene, and a Zeitgeist with `fullArt: true` | Same as the edition | The art fills the card, with the same header and attacks straight on it. No tint. The engine picks dark lettering for pale, calm art and ivory for dark or busy art. Nothing sits behind the words: no blur, no tint. |
 | Novelty (`special: 'novelty'`) | Iridescent, with star studs | Zeitgeist layout with pastel lettering and star dust |
 | Mythic (`special: 'mythic'`) | Midnight blue and gold, with star studs | Zeitgeist layout on a night sky |
-| Distorted (`template: 'distorted'`) | Black, fractured. Old type color runs into the new one | Full art. The year of the Distortion is the headline, split between both colors, then what changed in italics |
+| Distorted (`template: 'distorted'`) | Black, fractured. Old type color runs into the new one | Always full art. The banner is torn, with the old type color showing below. The D and the year of the Distortion are split between both colors, beside what it used to be. What changed is in italics above the attack |
 
 Cards that are not Somni look nothing like them:
 

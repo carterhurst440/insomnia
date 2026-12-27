@@ -184,6 +184,10 @@ const cardSet=[
   ability:'Permeate',text:'Atom passes through spaces nothing else can reach.',
   ability2:'Trigger',text2:'The whole world learns to see the invisible.',
   art:'cards/atom-zeitgeist-orbit.webp',crop:{fit:'cover'},window:{zoom:1.13,y:.41}},
+ {id:'atom-distorted',template:'distorted',somni:'atom-d',from:'Wonder',set:'Modern',fullArt:true,status:'draft',name:'Atom',type:'Nightmare',aura:'30',power:[11,4],title:'1945',
+  ability:'Critical Mass',text:'Atom ignites, growing in size and destructive power.',
+  ability2:'Event',text2:'What once inspired wonder now inspires nightmares.',
+  art:'cards/atom-distorted.webp',crop:{fit:'cover'}},
  // Everything that is not a Somni. Era, Region and Catalyst use name, type, title (the small line) and serial. Art is optional and replaces the scenery.
  {id:'era-ancient',template:'era',status:'locked',name:'Ancient',type:'Ancient',title:'Before 1 CE'},
  {id:'era-primitive',template:'era',status:'locked',set:'Primitive',name:'Primitive',type:'Primitive',title:'1 – 1599 CE'},
