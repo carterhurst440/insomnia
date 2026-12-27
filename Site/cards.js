@@ -179,7 +179,7 @@ const cardSet=[
  {id:'atom-genesis',template:'genesis',status:'draft',name:'Atom',type:'Wonder',aura:'10',power:[3,3],title:'Circa 450 BCE',
   ability:'Disperse',text:'Atom separates its particles and becomes invisible.',
   ability2:'Origin',text2:'Everything must be made of something.',
-  character:true,float:true,art:'cards/atom-basic-character.webp'},
+  character:true,float:true,art:'cards/atom-basic-character.webp',poster:'cards/atom-genesis-beam.webp'},
  // Everything that is not a Somni. Era, Region and Catalyst use name, type, title (the small line) and serial. Art is optional and replaces the scenery.
  {id:'era-ancient',template:'era',status:'locked',name:'Ancient',type:'Ancient',title:'Before 1 CE'},
  {id:'era-primitive',template:'era',status:'locked',set:'Primitive',name:'Primitive',type:'Primitive',title:'1 – 1599 CE'},
