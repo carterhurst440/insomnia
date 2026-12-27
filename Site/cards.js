@@ -16,6 +16,7 @@
    special   novelty | mythic, for zeitgeist cards only
    from      distorted only: the old type. title is the year, ability2 is Event, text2 is what changed. The Distortion must be recorded in canon.js
    somni     character id from cast.js. Only needed when two identities share a name, such as Aster and Aster D
+   set       Ancient | Primitive | Modern, the base set it is printed in. Left out, it is Ancient. A Somni is always in the set of its own era
    type      exactly one, and it must match the character
    status    locked | draft
    title     epithet on a Basic, year on a Genesis. A Zeitgeist has none: it keeps the Somni's own name, and the template adds Z, ZM for a Mythic or ZN for a Novelty
@@ -169,8 +170,8 @@ const cardSet=[
   art:'cards/aster-zeitgeist-lanterns.webp',crop:{fit:'cover'},window:{zoom:1.15,y:.232}},
  // Everything that is not a Somni. Era, Region and Catalyst use name, type, title (the small line) and serial. Art is optional and replaces the scenery.
  {id:'era-ancient',template:'era',status:'locked',name:'Ancient',type:'Ancient',title:'Before 1 CE'},
- {id:'era-primitive',template:'era',status:'locked',name:'Primitive',type:'Primitive',title:'1 – 1599 CE'},
- {id:'era-modern',template:'era',status:'locked',name:'Modern',type:'Modern',title:'1600 CE to now'},
+ {id:'era-primitive',template:'era',status:'locked',set:'Primitive',name:'Primitive',type:'Primitive',title:'1 – 1599 CE'},
+ {id:'era-modern',template:'era',status:'locked',set:'Modern',name:'Modern',type:'Modern',title:'1600 CE to now'},
  {id:'region-somnia',template:'region',status:'locked',name:'Somnia',type:'Somnia',title:'The dream realm'},
  {id:'region-earth',template:'region',status:'locked',name:'Earth',type:'Earth',title:'The waking world'},
  {id:'catalyst-all-eyes-up',template:'catalyst',status:'draft',name:'All Eyes Up',type:'Event',title:'Aster becomes Aster Z'},
@@ -178,6 +179,7 @@ const cardSet=[
   ability:'Read the Room',text:'Iris hears a shift in the crowd before a Somni transforms.',text2:'“I stopped timing the fighters. Now I time the silence.”',
   lineArt:true,art:'cards/iris-vale.webp',crop:{fit:'cover',zoom:1.06,y:.47}}
 ]
-// Collector numbers follow the order above: 001 / 030 and so on.
-cardSet.forEach((o,n)=>o.serial=[n+1,cardSet.length].map(k=>String(k).padStart(3,'0')).join(' / '))
+// Collector numbers follow the order above, counted separately in each set: 001 / 040 and so on.
+for(const o of cardSet)o.set||='Ancient'
+for(const o of cardSet){const all=cardSet.filter(x=>x.set===o.set);o.serial=[all.indexOf(o)+1,all.length].map(k=>String(k).padStart(3,'0')).join(' / ')}
 if(typeof module!=='undefined')module.exports=cardSet

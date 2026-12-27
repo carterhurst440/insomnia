@@ -44,6 +44,7 @@ const personLink=id=>mainIds.includes(id)?`<a href="#somni/${id}">${person(id).n
   if(!somniCard(o))continue
   const s=cardOwner(o)
   if(!s)fail('card '+o.id+' has no character')
+  if(eraOf(s.id).name!==o.set)fail('card '+o.id+' must be in the '+eraOf(s.id).name+' set, the era of '+s.name)
   if(natures[s.nature]!==o.type)fail('card '+o.id+' must be '+natures[s.nature]+', the type of '+s.name)
   if(o.template==='distorted'){
    const d=distortions.find(d=>d.to===s.id)

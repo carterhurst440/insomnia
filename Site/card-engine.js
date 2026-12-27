@@ -174,8 +174,8 @@ function poster(type,year,art,float,zoom=1){
 const STATS='numbers'
 // Gold foil for the giant year
 function yearGold(c,h){const g=c.createLinearGradient(50,0,684,h);[[0,'#b9812f'],[.16,'#f0cd7c'],[.3,'#c98f38'],[.46,'#fbe6a6'],[.58,'#d9a448'],[.74,'#a86f26'],[.88,'#eec673'],[1,'#b57c2d']].forEach(q=>g.addColorStop(...q));return g}
-// Small print at the bottom of every card. Fill in the company and the set once and every card follows. Empty ones are left out.
-const PRINT=lock({game:'INSOMNIA',mark:'™',year:2026,company:'',set:'Set One'})
+// Small print at the bottom of every card. Fill in the company once and every card follows. It is left out while empty. The set name comes from each card.
+const PRINT=lock({game:'INSOMNIA',mark:'™',year:2026,company:''})
 
 // Textured silver holo for the Genesis border: brushed silver, a soft rainbow, then fine etched lines and glints.
 // The same on every card, so it is drawn once and reused.
@@ -300,11 +300,11 @@ function stage(c,i,v,art,frame){
  const g2=rnd(5);for(let n=0;n<26000;n++){c.fillStyle=n%2?'#ffffff12':'#0000001c';c.fillRect(W*g2(),H*g2(),2,2)}
  c.fillStyle=k.line;c.globalAlpha=.85;c.textAlign='left';c.font='bold 25px '+FONT.display;c.fillText(PRINT.game,66,1322);{const w=c.measureText(PRINT.game).width;c.font='bold 15px '+FONT.display;c.fillText(PRINT.mark,68+w,1315)}
  c.font='bold 18px '+FONT.body;c.fillText(['©',PRINT.year,PRINT.company].filter(Boolean).join(' '),66,1346);c.textAlign='right';if(!frame&&v[8])c.fillText(v[8],934,1346)
- if(PRINT.set){c.font='bold 23px '+FONT.display;c.fillText(PRINT.set,934,1322)}
+ if(v[9]){c.font='bold 23px '+FONT.display;c.fillText(v[9],934,1322)}
  c.strokeStyle=k.line;c.globalAlpha=.75;c.lineWidth=4;c.beginPath();c.roundRect(30,30,W-60,H-60,46);c.stroke();c.restore()
  return true}
 
-/* i: template index in kinds. d: {v:[name,type,meta,move,effect,more,second,aura,serial],mode,zoom,x,y,framed}
+/* i: template index in kinds. d: {v:[name,type,meta,move,effect,more,second,aura,serial,set],mode,zoom,x,y,framed}
    framed: false gives a full-art Zeitgeist. A Basic is always framed.
    A Genesis fills the card: flat: true stands a cut-out character in front of its year, otherwise the art is a painted scene.
    yearBehind: true when a finished picture already has the year in it. The year under the name is then left out.
@@ -328,7 +328,7 @@ function draw(cv,i,d,art,frame=false){
  const somni=i<3&&!d.special,tall=z&&d.framed===false
  const F=somni?FRAME.first:tall?FRAME.tall:FRAME.zeit
  const v=frame?['',d.v[1]||'']:d.v
- let [name='',typed='',meta='',move='',effect='',more='',second='',stake='',serial='']=v
+ let [name='',typed='',meta='',move='',effect='',more='',second='',stake='',serial='',set='']=v
  const broken=z&&d.special==='distorted'&&!!typeOf(d.from),BONE='#f6efe2'
  const origin=(i===0&&/^origin$/i.test(second))||(broken&&/^event$/i.test(second))
  if(origin)[move,effect,second,more]=['',more,move,effect]
@@ -496,7 +496,7 @@ function draw(cv,i,d,art,frame=false){
   const Y=FRAME.plate.footer-15,big='bold 25px '+FONT.display,small='bold 18px '+FONT.body
   put(PRINT.game,70,Y,big,'left');c.font=big;put(PRINT.mark,72+c.measureText(PRINT.game).width,Y-7,'bold 15px '+FONT.display,'left')
   put(['©',PRINT.year,PRINT.company].filter(Boolean).join(' '),70,Y+24,small,'left')
-  if(PRINT.set)put(PRINT.set,930,Y,'bold 23px '+FONT.display,'right')
+  if(set&&!frame)put(set,930,Y,'bold 23px '+FONT.display,'right')
   if(serial&&!frame)put(serial,930,Y+24,small,'right')
  }
 
@@ -727,7 +727,7 @@ function draw(cv,i,d,art,frame=false){
 const fonts=()=>Promise.all(['bold 40px Fraunces','bold 39px Lora','39px Lora','italic 39px Lora','40px '+FONT.year].map(f=>document.fonts.load(f)))
 const picture=async src=>{const a=new Image();a.src=src;await a.decode();return a}
 // Card record from cards.js to the value list draw() expects.
-const values=o=>[o.name,o.type,o.title,o.ability,o.text,o.text2,o.ability2,o.aura,o.serial].map(x=>String(x??''))
+const values=o=>[o.name,o.type,o.title,o.ability,o.text,o.text2,o.ability2,o.aura,o.serial,o.set&&o.set+' Base Set'].map(x=>String(x??''))
 const index=t=>t==='distorted'?1:kinds.findIndex(k=>k.toLowerCase().replace(' ','-')===t)
 return {TYPES,FRAME,FLAT,ERA,REALM,SPECIAL,kinds,colors,draw,icon,fonts,picture,values,index}
 })()

@@ -47,6 +47,7 @@ for(const o of cardSet){
  const at=o.id||o.name||'unnamed card'
  if(!o.id||ids.has(o.id))fail(at+' needs a unique id')
  ids.add(o.id)
+ if(!Object.keys(engine.ERA).includes(o.set))fail(at+' set must be Ancient, Primitive or Modern')
  if(!['locked','draft'].includes(o.status))fail(at+' needs status locked or draft')
  const other={human:null,catalyst:null,era:Object.keys(engine.ERA),region:['Somnia','Earth']}
  if(o.template in other){ // not a Somni
