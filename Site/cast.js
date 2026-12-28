@@ -492,6 +492,6 @@ cast.push({
  fuel:'Boredom, long lessons and empty corners of paper',
  power:'Doodle • Whatever Margin draws with its tail comes to life for a moment.',
  traits:['Restless and playful','Cannot leave a blank space alone','Always looks like it is up to something'],
- bio:'Margin was dreamed by a bored child who drew on the lesson instead of writing it.\nIt is a quick little creature of blue ink, with a pen nib for a crest and another at the tip of its tail. It runs along the edges of things, and leaves drawings wherever it stops.\nMargin lives wherever a mind has wandered off. It has never once finished a page.',
+ bio:'Margin was dreamed by a bored child who drew on the lesson instead of writing it.\nIt is a quick little creature of black ink, with a pen nib for a crest and another at the tip of its tail. It runs along the edges of things, and leaves drawings wherever it stops.\nMargin lives wherever a mind has wandered off. It has never once finished a page.',
  cards:[]
 })
