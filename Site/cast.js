@@ -484,3 +484,14 @@ cast.push({
  bio:'The dawn of the nuclear age changed what atomic power meant to humanity. Atom went from Wonder to Nightmare, and lost its former Zeitgeist form.\nIts harmonious particles became embers, smoke and flame. Its body is larger, heavier and more imposing, in charcoal, deep crimson, burnt orange and white-hot ivory. The eyes and the flowing shape are still recognizable.\nAt rest, Atom still crosses the world in peace. When enraged, it erupts into an inferno crowned by a towering mushroom cloud. That is the same body, not another form.\nAtom never chose to become a Nightmare. Humanity changed the meaning of the very thing it represents.',
  cards:[]
 })
+
+// Draft lore. Carter gave the name and both forms.
+cast.push({
+ id:'margin',number:36,name:'Margin',title:'The Wandering Pen',nature:'Y',
+ dream:'The drawing you made while you were supposed to be listening',
+ fuel:'Boredom, long lessons and empty corners of paper',
+ power:'Doodle • Whatever Margin draws with its tail comes to life for a moment.',
+ traits:['Restless and playful','Cannot leave a blank space alone','Always looks like it is up to something'],
+ bio:'Margin was dreamed by a bored child who drew on the lesson instead of writing it.\nIt is a quick little creature of blue ink, with a pen nib for a crest and another at the tip of its tail. It runs along the edges of things, and leaves drawings wherever it stops.\nMargin lives wherever a mind has wandered off. It has never once finished a page.',
+ cards:[]
+})
