@@ -192,7 +192,7 @@ const cardSet=[
   ability:'Doodle',text:'Margin draws something small, and it comes to life.',
   ability2:'Ink Blot',text2:'Margin flicks ink into an enemy’s eyes.',
   character:true,art:'cards/margin-basic-character.webp',crop:{fit:'cover'}},
- {id:'margin-genesis',template:'genesis',set:'Primitive',status:'draft',name:'Margin',type:'Daydream',aura:'10',power:[4,2],title:'Circa 1250 CE',
+ {id:'margin-genesis',template:'genesis',set:'Primitive',status:'draft',name:'Margin',type:'Daydream',aura:'10',power:[4,2],title:'Circa 953 CE',
   ability:'Doodle',text:'Margin draws something small, and it comes to life.',
   ability2:'Origin',text2:'A bored child drew on the lesson instead of writing it.',
   character:true,art:'cards/margin-basic-character.webp'},
