@@ -95,7 +95,7 @@ const cardSet=[
  {id:'lurch-genesis',template:'genesis',status:'draft',name:'Lurch',type:'Dread',aura:'15',power:[5,4],title:'Circa 300,000 BCE',
   ability:'Let Go',text:'Lurch hooks a string to a rival, lifts them gently, then opens his fingers.',
   ability2:'Origin',text2:'Someone fell in a dream, and wondered who had been holding them.',
-  character:true,float:true,art:'cards/lurch-basic-character.webp',
+  character:true,float:true,art:'cards/lurch-basic-character.webp',poster:'cards/lurch-genesis-meadow.webp',
   painted:{art:'cards/lurch-genesis.webp',zoom:1.045,x:.472}},
  {id:'pursuit-genesis',template:'genesis',status:'draft',name:'Pursuit',type:'Dread',aura:'10',power:[5,2],title:'26,000 BCE',
   ability:'Keep Pace',text:'The faster a rival runs, the faster Pursuit becomes. When they stop, he stops.',
