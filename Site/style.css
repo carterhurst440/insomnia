@@ -25,6 +25,7 @@ nav a[aria-current]{color:var(--gold);border-color:currentColor}
 .roster{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px}
 .member{display:flex;flex-direction:column;align-items:center;text-align:center;background:#fffdf8;border:1px solid var(--line);border-radius:14px;padding:12px 8px 14px}
 .member:hover{border-color:#bd9761;background:#fff9ee}
+.member.z{border-color:#d9b46a;background:#fffaf0}.member.z b{color:#8a6420}
 .member b{font:23px/1.2 Georgia;margin-top:4px}.member small{font-size:13px;color:#576577;letter-spacing:0;text-transform:none;font-weight:400;margin-top:3px}
 .note{font-size:13px;color:#576577;display:block}
 .sprite{display:grid;place-items:center;height:144px;width:100%}
