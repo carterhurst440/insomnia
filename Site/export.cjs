@@ -13,9 +13,16 @@ function render(){
  }
  function cards(o){
   if(!o.cards.length)return ''
-  return `<section class="cards"><div class="bar"><h2>Cards <small>· ${o.cards.length}</small></h2>${o.cards.length>1?'<div class="enhanced"><button data-step="-1" aria-label="Previous card">←</button><button data-step="1" aria-label="Next card">→</button></div>':''}</div>
+  return `<section class="cards"><div class="bar"><h2>Card archive <small>· ${o.cards.length}</small></h2>${o.cards.length>1?'<div class="enhanced"><button data-step="-1" aria-label="Previous card">←</button><button data-step="1" aria-label="Next card">→</button></div>':''}</div>
   <div class="rail" role="region" tabindex="0" aria-label="${o.name} card carousel">${o.cards.map(c=>`<button class="card" data-file="${c.file}">${image(c.file,o.name+' · '+c.type+(c.file.endsWith('-2')?' II':''))}<span>${c.type}${c.file.endsWith('-2')?' II':''}</span></button>`).join('')}</div>
   ${o.cards.some(c=>c.type==='Prototype')?'<p class="note">Prototype stats are retired.</p>':''}</section>`
+ }
+ function deck(o){ // every printed card this Somni appears on, drawn in the browser from cards.js
+  const order=['genesis','basic','zeitgeist','distorted'],list=cardSet.filter(x=>somniCard(x)&&cardOwner(x)===o).sort((a,b)=>(a.alternate-b.alternate)||order.indexOf(a.template)-order.indexOf(b.template))
+  if(!list.length)return ''
+  return `<section class="cards deck"><div class="bar"><h2>Cards <small>· ${list.length}</small></h2>${list.length>1?'<div class="enhanced"><button data-step="-1" aria-label="Previous card">←</button><button data-step="1" aria-label="Next card">→</button></div>':''}</div>
+  <div class="rail" role="region" tabindex="0" aria-label="${o.name} cards">${list.map(x=>{const label=x.name+' · '+kindOf(x)+(x.alternate?' · Alternate art':'');return `<button class="card" data-card="${x.id}" data-tag="${eraFor(x)}" data-place="${realmFor(x)}" data-through="${throughFor(x)}" data-sub="${epithetFor(x)}" aria-label="Enlarge ${label}"><img alt="${label}" width="500" height="700"><span>${kindOf(x)}${x.alternate?' · Alt':''}${x.status==='draft'?' <em>draft</em>':''}</span></button>`}).join('')}</div>
+  <noscript><p class="note">Cards are drawn in the browser. Turn on JavaScript to see them.</p></noscript></section>`
  }
  function facts(o){
   const date=dateOf(o.id)
@@ -32,7 +39,7 @@ function render(){
  const fine=['spore','spore-z','lapse','lapse-z','atom-d'] // drawn on a 96 x 96 canvas, all others on 64 x 64
  const face=(o,z='')=>spriteFiles.includes(o.id+z+'.png')?`<img class="px${fine.includes(o.id+z)?' fine':''}" src="assets/sprites/${o.id}${z}.png" alt="">`:o.noArt?`<img class="typemark" src="brand/${natures[o.nature]}.svg" alt="">`:`<img src="assets/${o.id}.webp" alt="">`
  const roster=leads.map(o=>`<a class="member" href="#somni/${o.id}"><span class="sprite">${face(o)}</span><b>${o.name}</b><small>${o.title}</small></a>`+(spriteFiles.includes(o.id+'-z.png')?`<a class="member z" href="#somni/${o.id}"><span class="sprite">${face(o,'-z')}</span><b>${o.name} Z</b><small>Zeitgeist</small></a>`:'')).join('')
- const profiles=leads.map(o=>`<article class="page profile" id="somni/${o.id}"><a class="back" href="#somni">← Back to Somni</a><div class="heading"><h1>${o.name}</h1><em>${o.title}</em></div>${forms(o)}${sprites(o)}${facts(o)}${bio(o)}${cards(o)}</article>`)
+ const profiles=leads.map(o=>`<article class="page profile" id="somni/${o.id}"><a class="back" href="#somni">← Back to Somni</a><div class="heading"><h1>${o.name}</h1><em>${o.title}</em></div>${forms(o)}${sprites(o)}${facts(o)}${bio(o)}${cards(o)}${deck(o)}</article>`)
  const notes=reserve.map(o=>`<details class="idea" data-group="Character sketches"><summary><b>${o.name}</b><span>${o.dream}</span></summary><div class="detail"><small>Character sketch · ${o.title}</small>${forms(o)}${sprites(o)}${facts(o)}${bio(o)}${cards(o)}</div></details>`).join('')
  const groups=[...new Set(origins.map(o=>o.group))]
  const sheet=groups.map(group=>`<section class="group"><h2>${group}</h2>${origins.filter(o=>o.group===group).map(o=>`<details class="idea" data-group="${group}"><summary><b>${o.name}</b><span>${o.dream}</span></summary><div class="detail">${types(o)}${originBody(o)}${mainIds.includes(o.id)?'<p><a href="#somni/'+o.id+'">Meet '+o.name+' →</a></p>':''}</div></details>`).join('')}</section>`).join('')
@@ -84,10 +91,11 @@ const pathFor=id=>id==='somni'?'index.html':id.replace('/','-')+'.html'
 const sections={lore:'ideas.html#lore'}
 const scripts={cards:'<script src="card-engine.js"></script>\n<script src="cards.js"></script>\n<script src="cards-view.js"></script>'}
 for(const [id,part] of Object.entries(parts)){
- const nav=id.split('/')[0]
+ const nav=id.split('/')[0],deckPage=id.startsWith('somni/')&&part.includes('class="cards deck"')
+ if(deckPage)scripts[id]='<script src="card-engine.js"></script>\n<script src="cards.js"></script>\n<script src="profile-cards.js"></script>'
  const page=read('template.html').replace('<!--content-->',()=>part.replace(/<a href="#(somni\/[^"]+)">(.*?)<\/a>/g,(m,key,text)=>parts[key]?m:text)) // no link to a Somni outside the main cast
   .replace('<!--scripts-->',()=>scripts[id]||'')
-  .replace('<link rel="stylesheet" href="style.css">',m=>id==='cards'?m+'\n<link rel="stylesheet" href="fonts.css">':m)
+  .replace('<link rel="stylesheet" href="style.css">',m=>id==='cards'||deckPage?m+'\n<link rel="stylesheet" href="fonts.css">':m)
   .replace('<title>INSOMNIA</title>','<title>'+part.match(/<h1>(.*?)<\/h1>/)[1]+' · INSOMNIA</title>')
   .replace('<a href="#'+nav+'">','<a aria-current="page" href="#'+nav+'">')
   .replace(/href="#([^"]+)"/g,(m,key)=>{

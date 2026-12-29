@@ -53,6 +53,8 @@ blockquote{margin:22px 0;padding-left:18px;border-left:3px solid #d8ab63;font:it
 .card{flex:0 0 118px;min-width:0;scroll-snap-align:start;border:0;background:none;padding:0;cursor:zoom-in;font-size:13px;align-self:start}
 .card img{display:block;width:100%;aspect-ratio:5/7;object-fit:contain;border-radius:6px;margin-bottom:7px;box-shadow:0 2px 6px #1623411a}
 .card:focus-visible,.card:focus{outline:2px solid var(--green);outline-offset:1px}
+.deck{margin-top:34px}.deck .card{flex-basis:150px}.deck .card img{height:auto;aspect-ratio:5/7;background:#e9e4d6;border-radius:8px}.deck .card img:not([src]){visibility:visible}.deck .card em{font-style:normal;font-size:11px;color:#8a6420;margin-left:4px}
+@media(max-width:699px){.deck .card{flex-basis:132px}}
 .filters{display:flex;gap:10px;flex-wrap:wrap;margin:22px 0}
 .filters input{flex:1;min-width:160px;cursor:text}
 .filters>*{font-size:16px;max-width:100%}
