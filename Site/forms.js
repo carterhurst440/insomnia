@@ -10,6 +10,7 @@ const histories = {
   lurch:[['Zeitgeist','Bottomless','Everyone looks down at once. Lurch’s coat opens into a pit with no floor, wide enough to hang houses and trees inside. Far below, two points of gold look up.','Design']],
   aster:[['Zeitgeist','The Open Sky','A whole fleet loses its way at once, and everyone looks up. Aster stands to its full height. The crescent curls into horns with the star hanging between them, and the sail on its back falls open into a cloak.','Design']],
   margin:[['Zeitgeist','The Spilled Page','When enough minds wander at once, the ink runs off the page. Margin pours into a grinning giant of living ink, with an arm for every idea and a pen at the end of every arm.','Design']],
+  spore:[['Zeitgeist','The Pinwheel','During the psychedelic revolution, humanity became fascinated with altered perception. The colors concealed beneath Spore’s canopy unfolded into three interconnected dancers, endlessly rotating around a single stationary consciousness. Round Again: every movement appears to repeat infinitely, leaving opponents unable to distinguish the original from its echoes.','Design']],
   atom:[['Zeitgeist','The Invisible Revealed','The discovery of X-rays, followed by the electron and radioactivity, captures the world’s imagination. Invisible forces come to mean miracles, progress and healing. Atom gains a magnificent, complete body made of thousands of organized, glowing particles.','Design']],
   mirage:[['Zeitgeist','Unanimous','The crowd finally agrees on which head is real. Every reflection steps out of the glass to argue.','Card']],
   banner:[['Zeitgeist','The People’s King','The crowd names him king. A crown of light rests above his brow until the last voice falls silent.','Card']],
@@ -18,7 +19,7 @@ const histories = {
   caldera:[['Zeitgeist','Cataclysm','The mountain erupts. Caldera’s greatest fear is losing control of the very ground that sustains his forest.','Atlas draft']],
   fable:[['Zeitgeist','The Impossible Ideal','In this proposal, Fable arrives in Zeitgeist. Generations keep the unicorn alive in their stories until that heightened form becomes permanent. Her Basic form remains unknown.','Proposal']]
 }
-const classifications={atom:{zeitgeistYears:'1895'},'atom-d':{distorted:true},fable:{novelty:true,mythic:true,proposal:true}}
+const classifications={atom:{zeitgeistYears:'1895'},spore:{zeitgeistYears:'1960s–1970s'},'atom-d':{distorted:true},fable:{novelty:true,mythic:true,proposal:true}}
 const formNames=['Zeitgeist','Mythic','Novelty','Distorted','Forsaken']
 const display=k=>k
 function records(id){

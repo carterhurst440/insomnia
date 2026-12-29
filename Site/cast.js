@@ -495,3 +495,15 @@ cast.push({
  bio:'Margin was dreamed by a bored child who drew on the lesson instead of writing it.\nIt is a quick little creature of black ink, with a pen nib for a crest and another at the tip of its tail. It runs along the edges of things, and leaves drawings wherever it stops.\nMargin lives wherever a mind has wandered off. It has never once finished a page.',
  cards:[]
 })
+
+// Story, class, era, Zeitgeist years and abilities are Carter's text, kept whole in Lore/Spore.md. The exact year, dream, aura and number are drafts.
+cast.push({
+ id:'spore',number:37,name:'Spore',title:'The Waking Dream',nature:'H',
+ dream:'The forest was breathing, and you were wide awake',
+ fuel:'Everyone who looks at something familiar and sees it move',
+ power:'Second Sight • Spore brings familiar patterns to life, distracting opponents with convincing illusions.',
+ traits:['Curious and patient','A wanderer','Reveals what others cannot see'],
+ bio:'Spore was born the first time someone watched the forest breathe while wide awake. Curious and patient, he wanders through nature, revealing patterns and movements that others cannot see.',
+ seed:'“The world had always looked this way. They had only just noticed.”',
+ cards:[]
+})
