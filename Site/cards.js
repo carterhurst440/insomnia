@@ -216,6 +216,10 @@ const cardSet=[
   ability:'Second Sight',text:'Spore brings familiar patterns to life, distracting opponents with convincing illusions.',
   ability2:'Origin',text2:'Someone watched the forest breathe while wide awake.',
   character:true,art:'cards/spore-basic-character.webp'},
+ {id:'spore-zeitgeist-festival',template:'zeitgeist',fullArt:true,status:'draft',name:'Spore',type:'Hallucination',aura:'30',power:[6,8],
+  ability:'Round Again',text:'Every movement appears to repeat infinitely. No one can tell the original from its echoes.',
+  ability2:'Trigger',text2:'Humanity becomes fascinated with altered perception.',
+  art:'cards/spore-zeitgeist-festival.webp',crop:{fit:'cover'},window:{zoom:1.09,y:.215}},
  // Everything that is not a Somni. Era, Region and Catalyst use name, type, title (the small line) and serial. Art is optional and replaces the scenery.
  {id:'era-ancient',template:'era',status:'locked',name:'Ancient',type:'Ancient',title:'Before 1 CE'},
  {id:'era-primitive',template:'era',status:'locked',set:'Primitive',name:'Primitive',type:'Primitive',title:'1 – 1599 CE'},
