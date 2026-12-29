@@ -29,7 +29,9 @@ function render(){
   <h2>Story</h2>${o.bio.split('\n').map(t=>t.startsWith('# ')?'<p><small>'+t.slice(2)+'</small></p>':'<p>'+t+'</p>').join('')}${o.seed?'<blockquote>'+o.seed+'</blockquote>':''}
   <p><small>Origin</small> &nbsp; ${origin?.dream||o.dream}</p><p><small>Aura</small> &nbsp; ${o.fuel}</p></div>${fullRecord(o)}`
  }
- const roster=leads.map(o=>`<a class="member" href="#somni/${o.id}"><span class="sprite">${o.noArt?`<img class="typemark" src="brand/${natures[o.nature]}.svg" alt="">`:image(o.id,'')}</span><span><b>${o.name}</b><span>${o.title}</span></span><i>›</i></a>`).join('')
+ const fine=['spore','spore-z','lapse'] // drawn on a 96 x 96 canvas, all others on 64 x 64
+ const face=o=>spriteFiles.includes(o.id+'.png')?`<img class="px${fine.includes(o.id)?' fine':''}" src="assets/sprites/${o.id}.png" alt="">`:o.noArt?`<img class="typemark" src="brand/${natures[o.nature]}.svg" alt="">`:`<img src="assets/${o.id}.webp" alt="">`
+ const roster=leads.map(o=>`<a class="member" href="#somni/${o.id}"><span class="sprite">${face(o)}</span><b>${o.name}</b><small>${o.title}</small></a>`).join('')
  const profiles=leads.map(o=>`<article class="page profile" id="somni/${o.id}"><a class="back" href="#somni">← Back to Somni</a><div class="heading"><h1>${o.name}</h1><em>${o.title}</em></div>${forms(o)}${sprites(o)}${facts(o)}${bio(o)}${cards(o)}</article>`)
  const notes=reserve.map(o=>`<details class="idea" data-group="Character sketches"><summary><b>${o.name}</b><span>${o.dream}</span></summary><div class="detail"><small>Character sketch · ${o.title}</small>${forms(o)}${sprites(o)}${facts(o)}${bio(o)}${cards(o)}</div></details>`).join('')
  const groups=[...new Set(origins.map(o=>o.group))]
