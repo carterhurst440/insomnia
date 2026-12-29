@@ -68,7 +68,7 @@ function fullRecord(o){
  const rows=[
   ['Somni ID',somniId(o)],['Name',o.name],['Epithet',o.title],['Type',natures[o.nature]],
   ['Genesis',dateOf(o.id).label],['Origin',origins.find(x=>x.id===o.id)?.dream||o.dream],
-  ['Temperament',o.traits?o.traits.join('. ')+'.':'Not written yet'],['Abilities',o.power.replace(' • ',': ')],
+  ['Temperament',o.traits?o.traits.join('. ')+'.':'Not written yet'],['Abilities',o.abilities?o.abilities.map(x=>x[0]).join(', '):o.power.replace(' • ',': ')],
   ['Basic form',illustrations(o).some(x=>x.label==='Basic form')?'Illustrated':'No art yet'],
   ['Zeitgeist form',forms.length?'Recorded'+draft:none],['Zeitgeist history',forms.length?c.zeitgeistYears||'Dates not set':none],
   ['Novelty',c.novelty?'Yes'+draft:'No'],['Mythic',c.mythic?'Yes'+draft:'No'],['Forsaken',c.forsaken?'Yes':'No'],

@@ -23,10 +23,10 @@ function render(){
  }
  function bio(o){
   const [a,b]=o.power.split(' • '),origin=origins.find(x=>x.id===o.id)
-  return `<div class="bio"><h2>Abilities</h2><p>${b?'<strong>'+a+'</strong> · '+b:a}</p>
+  return `<div class="bio"><h2>Abilities</h2>${(o.abilities||[[a,b]]).map(([a,b])=>`<p>${b?'<strong>'+a+'</strong> · '+b:a}</p>`).join('')}
   ${records(o.id).map(([kind,,description])=>`<p><small>${kind}</small><br>${description}</p>`).join('')}
   ${o.traits?'<h2>Personality</h2><ul>'+o.traits.map(t=>'<li>'+t+'</li>').join('')+'</ul>':''}
-  <h2>Story</h2>${o.bio.split('\n').map(t=>'<p>'+t+'</p>').join('')}${o.seed?'<blockquote>'+o.seed+'</blockquote>':''}
+  <h2>Story</h2>${o.bio.split('\n').map(t=>t.startsWith('# ')?'<p><small>'+t.slice(2)+'</small></p>':'<p>'+t+'</p>').join('')}${o.seed?'<blockquote>'+o.seed+'</blockquote>':''}
   <p><small>Origin</small> &nbsp; ${origin?.dream||o.dream}</p><p><small>Aura</small> &nbsp; ${o.fuel}</p></div>${fullRecord(o)}`
  }
  const roster=leads.map(o=>`<a class="member" href="#somni/${o.id}"><span class="sprite">${o.noArt?`<img class="typemark" src="brand/${natures[o.nature]}.svg" alt="">`:image(o.id,'')}</span><span><b>${o.name}</b><span>${o.title}</span></span><i>›</i></a>`).join('')
