@@ -519,7 +519,7 @@ function draw(cv,i,d,art,frame=false){
   return [[pre.trim(),small],[num,big],...(/ – /.test(' '+suf+' ')?[[suf.split('–')[0].trim(),small],['–',big*.6],[suf.split('–')[1].trim(),big]]:[[suf,small]])].filter(q=>q[0]).map(([w,z])=>[w.toUpperCase(),z])
  }
  // Type power: every Somni of a type shares one. It sits right under the art, above the attacks: symbol and name on a pointed label in the type's color, rule in italics beside it. The full wording is on the Game tab (game.js), so change both.
- const POWER={Nightmare:['Paralysis','Its rival cannot block.'],Hallucination:['Trade Places','Swap with another on deck before you roll.'],Dread:['It’s Getting Closer','One more die each turn, up to three.'],
+ const POWER={Nightmare:['Paralysis','Its rival cannot block.'],Hallucination:['Trade Places','Your turn: swap for a Hallucination in hand.'],Dread:['It’s Getting Closer','One more die each turn, up to three.'],
   Slumber:['Deep Sleep','Each block brings back two moons.'],Lucid:['Take Control','Turn one die up or down by one.'],Wonder:['And Then Some','Every 6 adds another die.'],
   Daydream:['Head in the Clouds','The first two strikes miss.'],Fantasy:['Make Believe','Use any attack you have on deck.']},POWER_H=54
  // Resolve: a banner on the right, the twin of the suit banner. The type color sinks into a starry night. One numbered moon per point, counted from the top,

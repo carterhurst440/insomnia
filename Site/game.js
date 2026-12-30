@@ -19,7 +19,7 @@ const game=`<div class="copy">${intro('Game · Rules in development','The Aura t
 <li>Abilities and other cards can reduce Resolve damage.</li></ul>
 <h2>Type powers <small>· Draft</small></h2><p>Mix any types you like in a deck. There is no energy and nothing to match. Instead, every type has one power that all of its Somni share, so some types naturally beat others and some work best together. The short version is right under the art on every Somni card, beside a pointed label with the type’s symbol.</p>
 <ul><li><b>Nightmare · Paralysis.</b> While a Nightmare is fighting, its rival cannot block.</li>
-<li><b>Hallucination · Trade Places.</b> Before you roll, swap with another Hallucination on deck. Each keeps its own stake and its own lost moons.</li>
+<li><b>Hallucination · Trade Places.</b> At any point on your turn, swap it with another Hallucination from your hand. Still to decide: whether the new one arrives with full Resolve or takes on the lost moons, and whether you can swap more than once a turn.</li>
 <li><b>Dread · It’s Getting Closer.</b> Roll one extra die for each turn the battle has lasted, up to three.</li>
 <li><b>Slumber · Deep Sleep.</b> Each time it blocks, it gets two moons back.</li>
 <li><b>Lucid · Take Control.</b> After you roll, turn one die up or down by one.</li>
