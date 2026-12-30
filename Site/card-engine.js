@@ -522,6 +522,9 @@ function draw(cv,i,d,art,frame=false){
  const POWER={Nightmare:['Paralysis','Its rival cannot block.'],Hallucination:['Trade Places','Your turn: swap for a Hallucination in hand.'],Dread:['It’s Getting Closer','One more die each turn, up to three.'],
   Slumber:['Deep Sleep','Each block brings back two moons.'],Lucid:['Take Control','Turn one die up or down by one.'],Wonder:['And Then Some','Every 6 adds another die.'],
   Daydream:['Head in the Clouds','The first two strikes miss.'],Fantasy:['Make Believe','Use any attack you have on deck.']},POWER_H=54
+ // Which moves are attacks and which are blocks, by title. Read from the story text, not final.
+ const MOVE={attack:['Sky Dive','Sky Tide','Silent Strike','One Wingbeat','Instigate','Rift','Let Go','Bottomless','Keep Pace','Nowhere to Run','Devour','Hellmouth','Star Sight','Permeate','Critical Mass','Ink Blot','Deep Breath'],
+  block:['Make Believe','Double Sight','Stay Awhile','Standstill','Rewind','Loose String','No Harm Done','Gentle Appetite','Tuck In','One Ear Up','Homeward','Fixed Star','Follow the Star','Disperse','Reconstitute','Doodle','Second Sight','Round Again']}
  // Resolve: a banner on the right, the twin of the suit banner. The type color sinks into a starry night. One numbered moon per point, counted from the top,
  // so the lowest moon left is the Resolve left. The moons change color every five: white, gold, then ice blue. On a Distorted card the banner is torn and shows the old type color below.
  // The places are the same on every card, so a longer banner always means more Resolve. The cloth stays 54 px (3.4 mm) from the cut.
@@ -627,14 +630,18 @@ function draw(cv,i,d,art,frame=false){
    c.restore();icon(c,type,141,broken?92:100,broken?.88:.94)
    marks.forEach((m,k)=>{const Y=200+k*78+(broken?10:0);if(!broken||k){c.fillStyle='#fff6e690';c.fillRect(L+20,Y-42,R-L-40,2)}
     c.save();c.translate(141,Y);c.scale(.76,.76);if(m==='era'){c.translate(-121,-50);eraTag(121,0)}else{c.translate(-121,-46);realmTag(121,0,false)}c.restore()})}
-  // Attack and minimum Aura at the top right, beside the Resolve banner. d.power is [attack, Resolve]. STATS picks the design: numbers (straight on the card) or corner (a fold of the border).
+  // Symbols: a die, a sword (attack) and a shield (block)
+  const die=(X,Y,z,n,tilt)=>{c.save();c.translate(X,Y);c.rotate(tilt);c.shadowColor='#000a';c.shadowBlur=7;c.shadowOffsetY=4;const g=c.createLinearGradient(-z/2,-z/2,z/2,z/2);g.addColorStop(0,'#fffdf5');g.addColorStop(1,'#dccdb0');c.fillStyle=g;c.beginPath();c.roundRect(-z/2,-z/2,z,z,z*.22);c.fill();c.shadowColor='transparent';c.strokeStyle='#00000055';c.lineWidth=1.5;c.stroke()
+    c.fillStyle=type?DEEP[type]:'#222';const o=z*.25,P={1:[[0,0]],2:[[-1,-1],[1,1]],3:[[-1,-1],[0,0],[1,1]],4:[[-1,-1],[1,-1],[-1,1],[1,1]],5:[[-1,-1],[1,-1],[0,0],[-1,1],[1,1]],6:[[-1,-1],[1,-1],[-1,0],[1,0],[-1,1],[1,1]]}[n];for(const [u,v] of P){c.beginPath();c.arc(u*o,v*o,z*.095,0,7);c.fill()}c.restore()}
+  const sword=(X,Y,k,f,e)=>{c.save();c.translate(X,Y);c.rotate(p/4);c.scale(k,k);const q=new Path2D('M0-26 5-19 5 8-5 8-5-19Z M-13 9H13V14H-13Z M-3 14H3V24H-3Z');if(e){c.lineJoin='round';c.strokeStyle=e;c.lineWidth=7/k;c.stroke(q)}c.fillStyle=f;c.fill(q);c.beginPath();c.arc(0,26,4.5,0,7);c.fill();c.restore()}
+  const shield=(X,Y,k,f,e)=>{c.save();c.translate(X,Y);c.scale(k,k);const q=new Path2D('M0-24Q10-17 20-18 22 12 0 25-22 12-20-18-10-17 0-24Z');if(e){c.lineJoin='round';c.strokeStyle=e;c.lineWidth=7/k;c.stroke(q)}c.fillStyle=f;c.fill(q);c.restore()}
+  // Dice and minimum Aura at the top right, beside the Resolve banner. d.power is [dice, Resolve]. Dread gains dice as a battle goes on, so its number carries a plus. STATS picks the design: numbers (straight on the card) or corner (a fold of the border).
   function stats(power,head){
-   const fight=power[0]&&power[1],sword=(X,Y,k,f,e)=>{c.save();c.translate(X,Y);c.rotate(p/4);c.scale(k,k);const q=new Path2D('M0-26 5-19 5 8-5 8-5-19Z M-13 9H13V14H-13Z M-3 14H3V24H-3Z');if(e){c.lineJoin='round';c.strokeStyle=e;c.lineWidth=7/k;c.stroke(q)}c.fillStyle=f;c.fill(q);c.beginPath();c.arc(0,26,4.5,0,7);c.fill();c.restore()}
-   const shield=(X,Y,k,f,e)=>{c.save();c.translate(X,Y);c.scale(k,k);const q=new Path2D('M0-24Q10-17 20-18 22 12 0 25-22 12-20-18-10-17 0-24Z');if(e){c.lineJoin='round';c.strokeStyle=e;c.lineWidth=7/k;c.stroke(q)}c.fillStyle=f;c.fill(q);c.restore()}
+   const fight=power[0]&&power[1]
    const wide=(t,n)=>{c.font=fd(n);return c.measureText(t).width}
    if(STATS==='numbers'){
     const e=full?head===INK?'#ffffff90':'#0b0812':null
-    if(fight){let X=922-aside;put(power[0],X,132,fd(82),'right',head);X-=wide(power[0],82)+30;sword(X,104,1.05,'#ffce5c','#2a1705')}
+    if(fight){let X=922-aside;if(type==='Dread'){put('+',X,128,fd(62),'right',head);X-=wide('+',62)+1}put(power[0],X,132,fd(82),'right',head);X-=wide(power[0],82)+44;die(X,104,58,5,-.14)}
     if(stake){const y=fight?180:124,n=fight?34:64,a=wide(stake,n);gold(stake,921-aside-a,y,fd(n));put('MIN AURA',909-aside-a,y-1,fd(20),'right',head)}
     return}
    const g=c.createLinearGradient(0,0,W,H);rim.stops.forEach((k,n)=>g.addColorStop(n/(rim.stops.length-1),k))
@@ -658,8 +665,6 @@ function draw(cv,i,d,art,frame=false){
     let X=NX+2;for(const [t,v] of P){gold(t,X,186,fd(v*k));c.font=fd(v*k);X+=c.measureText(t).width+11}}
    else if(epithet&&(!full||behind)){let n=31;while(n>20&&(c.font=fb(n,full?'italic bold ':'italic '),c.measureText(epithet).width>room2))n--;put(epithet,NX+2,180,fb(n,full?'italic bold ':'italic '),'left',head)}
    if(STATS==='numbers')stats(power,side)
-   const die=(X,Y,z,n,tilt)=>{c.save();c.translate(X,Y);c.rotate(tilt);c.shadowColor='#000a';c.shadowBlur=7;c.shadowOffsetY=4;const g=c.createLinearGradient(-z/2,-z/2,z/2,z/2);g.addColorStop(0,'#fffdf5');g.addColorStop(1,'#dccdb0');c.fillStyle=g;c.beginPath();c.roundRect(-z/2,-z/2,z,z,z*.22);c.fill();c.shadowColor='transparent';c.strokeStyle='#00000055';c.lineWidth=1.5;c.stroke()
-    c.fillStyle=type?DEEP[type]:'#222';const o=z*.25,P={1:[[0,0]],2:[[-1,-1],[1,1]],3:[[-1,-1],[0,0],[1,1]],4:[[-1,-1],[1,-1],[-1,1],[1,1]],5:[[-1,-1],[1,-1],[0,0],[-1,1],[1,1]],6:[[-1,-1],[1,-1],[-1,0],[1,0],[-1,1],[1,1]]}[n];for(const [u,v] of P){c.beginPath();c.arc(u*o,v*o,z*.095,0,7);c.fill()}c.restore()}
    if(full&&epithet&&!behind)put(epithet,x,rowTop-16,fb(31,'italic bold '),'left',low) // on full art it sits lower, clear of the character's face
    let y=rowTop
    blocks.forEach((q,j)=>{
@@ -684,7 +689,7 @@ function draw(cv,i,d,art,frame=false){
      y+=q.h+gap;return}
     if(!full){rect(x-7,y,w+14,q.h,'#0000003a')}else rect(x-7,y,w+14,j?1.6:4,low)
     const y0=y;y+=q.pad||0;let ty=y+44
-    if(!q.kind&&q.title){let n=40;while(n>24&&(c.font=fd(n),c.measureText(q.title).width>w-50-q.n*56))n--;put(q.title,x+14,y+50,fd(n),'left',full?low:IV);const z=46;for(let k=0;k<q.n;k++)die(r-14-z/2-(q.n-1-k)*56,y+37,z,[5,3,6,2,4,1][(k+j*2)%6],[-.13,.1,-.06,.16,-.1,.07][(k+j)%6]);ty=y+96}
+    if(!q.kind&&q.title){const what=MOVE.attack.includes(q.title)?'attack':MOVE.block.includes(q.title)?'block':'',in2=what?46:0;let n=40;while(n>24&&(c.font=fd(n),c.measureText(q.title).width>w-50-in2-q.n*56))n--;if(what==='attack')sword(x+30,y+36,.8,'#ffce5c','#2a1705');if(what==='block')shield(x+31,y+37,.76,'#d5ecfb','#14233a');put(q.title,x+14+in2,y+50,fd(n),'left',full?low:IV);const z=46;for(let k=0;k<q.n;k++)die(r-14-z/2-(q.n-1-k)*56,y+37,z,[5,3,6,2,4,1][(k+j*2)%6],[-.13,.1,-.06,.16,-.1,.07][(k+j)%6]);ty=y+96}
     for(const line of q.lines){let X=q.kind==='story'?500-hang/2-(line.reduce((n,k)=>n+k[1],0)+(line.length-1)*L*.26)/2:x+14;for(const [word,len,f] of line){put(word,X,ty-3,f,'left',full?low:f.startsWith('bold')?lab:IV,q.kind?1:.92);X+=len+L*.26}ty+=LH}
     y=y0+q.h+gap})
   }
