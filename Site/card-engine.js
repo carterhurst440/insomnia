@@ -518,7 +518,8 @@ function draw(cv,i,d,art,frame=false){
   const [,pre,num,suf]=/^(\D*)([\d,]+)\s*(.*)$/.exec(meta)||[0,'',meta,''],big=/\d/.test(num)?large:words
   return [[pre.trim(),small],[num,big],...(/ – /.test(' '+suf+' ')?[[suf.split('–')[0].trim(),small],['–',big*.6],[suf.split('–')[1].trim(),big]]:[[suf,small]])].filter(q=>q[0]).map(([w,z])=>[w.toUpperCase(),z])
  }
- // Resolve: a banner on the right, the twin of the suit banner. One white moon per point, with a small star after every fifth.
+ // Resolve: a banner on the right, the twin of the suit banner. The type color sinks into a starry night. One numbered moon per point, counted from the top,
+ // so the lowest moon left is the Resolve left. A small star follows every fifth. On a Distorted card the banner is torn and shows the old type color below.
  // The places are the same on every card, so a longer banner always means more Resolve. The cloth stays 54 px (3.4 mm) from the cut.
  const HANG={left:879,right:945,first:82,step:86,rest:34,most:12,room:70},hangY=k=>HANG.first+k*HANG.step+Math.floor(k/5)*HANG.rest,hangEnd=N=>N?hangY(N-1)+74:0
  function resolveBanner(N){
@@ -526,13 +527,24 @@ function draw(cv,i,d,art,frame=false){
   const sway=(Y,k)=>Math.sin(Y/74+k)*2.4*Math.min(1,Math.max(0,(Y-60)/300))
   const cloth=o=>{c.beginPath();c.moveTo(L+o,-20);for(let Y=0;Y<=e-o*.4;Y+=6)c.lineTo(L+o+sway(Y,0),Y);c.lineTo(X+sway(e,.3),e+30-o*1.5);for(let Y=e-o*.4;Y>=0;Y-=6)c.lineTo(R-o+sway(Y,.6),Y);c.lineTo(R-o,-20);c.closePath()}
   c.save();c.shadowColor='#000b';c.shadowBlur=16;c.shadowOffsetX=-3;c.shadowOffsetY=7;c.fillStyle='#fff6e6';cloth(0);c.fill();c.restore()
-  c.save();cloth(5);c.clip();c.fillStyle=col;c.fillRect(L-9,0,R-L+18,H)
+  c.save();cloth(5);c.clip()
+  if(broken){c.fillStyle=oldC;c.fillRect(L-9,0,R-L+18,H)
+   const ty=hangY(Math.max(1,Math.floor(N/2)))-57,tear=[[L-6,ty+6],[L+9,ty+20],[L+19,ty+4],[L+31,ty+26],[L+43,ty+7],[L+54,ty+17],[R+6,ty-6]],line=()=>tear.forEach(q=>c.lineTo(...q))
+   c.save();c.beginPath();c.moveTo(L-6,-20);line();c.lineTo(R+6,-20);c.closePath();c.shadowColor='#000c';c.shadowBlur=9;c.shadowOffsetY=5;c.fillStyle=col;c.fill();c.shadowColor='transparent';c.beginPath();line();c.strokeStyle='#fff6e6';c.lineWidth=3;c.lineJoin='round';c.stroke();c.restore()
+  }else{
+   const night=nature==='Wonder'?'#1d1238':mixed(col,'#0b0e2c',.88),g=c.createLinearGradient(0,31,0,e+30);[[0,col],[.3,col],[.68,nature==='Wonder'?'#8a3a3c':mixed(col,night,.6)],[1,night]].forEach(q=>g.addColorStop(...q));c.fillStyle=g;c.fillRect(L-9,0,R-L+18,H)
+   let n=11;const rnd=()=>(n=(n*16807)%2147483647)/2147483647;c.fillStyle='#fff'
+   for(let Y=e*.42;Y<e+30;Y+=9){const u=rnd(),v=rnd();c.globalAlpha=Math.min(1,(Y-e*.4)/(e*.5))*(.25+.5*v);c.beginPath();c.arc(L+8+u*(R-L-16),Y,.8+1.2*v,0,7);c.fill()}
+   c.globalAlpha=1}
   const f=c.createLinearGradient(L,0,R,0);[[0,'#0006'],[.12,'#fff2'],[.3,'#0000'],[.48,'#0003'],[.64,'#fff2'],[.82,'#0000'],[1,'#0005']].forEach(q=>f.addColorStop(...q));c.fillStyle=f;c.fillRect(L-9,0,R-L+18,H)
   const t=c.createLinearGradient(0,31,0,66);t.addColorStop(0,'#0008');t.addColorStop(1,'#0000');c.fillStyle=t;c.fillRect(L-9,31,R-L+18,35);c.restore()
   for(let k=0;k<N;k++){
-   c.save();c.translate(X+sway(hangY(k),.3)+1,hangY(k));c.rotate(-.45);c.beginPath();c.arc(0,0,20,p*.32,p*1.68);c.arc(10.4,0,17.2,p*1.6,p*.4,true);c.closePath()
-   c.lineJoin='round';c.shadowColor='#000a';c.shadowBlur=6;c.shadowOffsetY=3;c.strokeStyle=mixed(col,'#000000',.45);c.lineWidth=3;c.stroke();c.shadowColor='transparent'
+   const n=String(k+1),dark=mixed(col,'#000000',.5)
+   c.save();c.translate(X+sway(hangY(k),.3)+1,hangY(k));c.save();c.rotate(-.3);c.beginPath();c.arc(0,0,23,p*.3,p*1.7);c.arc(8.2,0,19.6,p*1.62,p*.38,true);c.closePath()
+   c.lineJoin='round';c.shadowColor='#000a';c.shadowBlur=6;c.shadowOffsetY=3;c.strokeStyle=dark;c.lineWidth=3;c.stroke();c.shadowColor='transparent'
    const m=c.createLinearGradient(-20,-20,20,20);m.addColorStop(0,'#ffffff');m.addColorStop(1,'#fff3dc');c.fillStyle=m;c.fill();c.restore()
+   c.font='bold '+(n.length>1?23:28)+'px '+FONT.display;c.textAlign='center';const q=c.measureText(n),y=(q.actualBoundingBoxAscent-q.actualBoundingBoxDescent)/2
+   c.lineJoin='round';c.strokeStyle=dark;c.lineWidth=4;c.strokeText(n,6,y);c.fillStyle='#fff6e6';c.fillText(n,6,y);c.restore()
    if(k%5===4&&k<N-1){const Y=hangY(k)+60,sx=X+sway(Y,.3);c.beginPath();for(let q=0;q<8;q++){const r=q%2?3.3:11;c.lineTo(sx+Math.sin(q*q8)*r,Y-Math.cos(q*q8)*r)}c.closePath();c.fillStyle='#fff6e6';c.fill()}}
  }
 
