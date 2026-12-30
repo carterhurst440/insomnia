@@ -2,8 +2,8 @@ const all=(q,root=document)=>Array.from(root.querySelectorAll(q))
 const $=s=>document.querySelector(s),main=$('#game'),viewer=$('dialog')
 function calculate(){
  const [a,b]=[...main.querySelectorAll('input')].map(x=>Number(x.value))
- function result(t,x,y){return `<b>${t} wins</b> · Gains ${x+y} Aura (${y} from rival + ${x} from pool)<br>A ${t==='A'?100+x+y:100-y} &nbsp; · &nbsp; B ${t==='B'?100+x+y:100-y} &nbsp; · &nbsp; Pool ${1000-x}`}
- main.querySelector('output').innerHTML=[a,b].every(x=>Number.isInteger(x)&&x>=1&&x<=100)?result('A',a,b)+'<br><br>'+result('B',b,a):'Enter whole stakes from 1 to 100.'
+ function result(t,x,y){return `<b>${t} wins</b> · Gains ${x+y} Aura (${y} from rival + ${x} from pool)<br>A ${t==='A'?200+x+y:200-y} &nbsp; · &nbsp; B ${t==='B'?200+x+y:200-y} &nbsp; · &nbsp; Pool ${1000-x}`}
+ main.querySelector('output').innerHTML=[a,b].every(x=>Number.isInteger(x)&&x>=1&&x<=200)?result('A',a,b)+'<br><br>'+result('B',b,a):'Enter whole stakes from 1 to 200.'
 }
 document.addEventListener('click',e=>{
  const btn=e.target.closest('[data-file],[data-preview]')
