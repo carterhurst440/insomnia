@@ -641,7 +641,7 @@ function draw(cv,i,d,art,frame=false){
    const wide=(t,n)=>{c.font=fd(n);return c.measureText(t).width}
    if(STATS==='numbers'){
     const e=full?head===INK?'#ffffff90':'#0b0812':null
-    if(fight){let X=922-aside;if(type==='Dread'){put('+',X,128,fd(62),'right',head);X-=wide('+',62)+1}put(power[0],X,132,fd(82),'right',head);X-=wide(power[0],82)+44;die(X,104,58,5,-.14)}
+    if(fight){let X=922-aside;if(type==='Dread'){put('+',X,128,fd(62),'right',head);X-=wide('+',62)+1}put(power[0],X,132,fd(82),'right',head);X-=wide(power[0],82)+36;die(X,105,45,5,-.14)}
     if(stake){const y=fight?180:124,n=fight?34:64,a=wide(stake,n);gold(stake,921-aside-a,y,fd(n));put('MIN AURA',909-aside-a,y-1,fd(20),'right',head)}
     return}
    const g=c.createLinearGradient(0,0,W,H);rim.stops.forEach((k,n)=>g.addColorStop(n/(rim.stops.length-1),k))
