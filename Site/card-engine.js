@@ -664,14 +664,23 @@ function draw(cv,i,d,art,frame=false){
    let y=rowTop
    blocks.forEach((q,j)=>{
     if(q.kind==='power'){ // symbol and name on a pointed label, a small flag from the same cloth as the banners; the rule is loose beside it
-     const [name,rule]=POWER[type],own=TYPES[type].color,h=50,L=x-4,pad=14,tip=20,Y=y+(full?0:(q.h-h)/2),cy=Y+h/2,small=n=>'italic bold '+(n-3)+'px '+FONT.body,wide=(t,f)=>{c.font=f;return c.measureText(t).width}
+     const [name,rule]=POWER[type],own=TYPES[type].color,h=50,L=x-4,pad=14,tip=20,Y=y,cy=Y+h/2,small=n=>'italic bold '+(n-3)+'px '+FONT.body,wide=(t,f)=>{c.font=f;return c.measureText(t).width}
+     if(!full){ // framed cards: a full-width dark bar hangs off the art frame and the flag fills its left end
+      const x0=x-7,x1=r+7,T=y-13,B=y+q.h-3,m=(T+B)/2,tip=24
+      let n=36;while(n>21&&x0+wide(name,fd(n))+134+wide(rule,small(n))>r-6-hang)n--
+      const F=72+wide(name,fd(n))+tip,base=m+n*.34,flag=o=>{c.beginPath();c.moveTo(x0,T);c.lineTo(x0+F-tip-o*.5,T);c.lineTo(x0+F-o*1.3,m);c.lineTo(x0+F-tip-o*.5,B);c.lineTo(x0,B);c.closePath()}
+      rect(x0,T,x1-x0,B-T,'#00000070');c.fillStyle='#fff6e6';flag(0);c.fill()
+      const g=c.createLinearGradient(0,T,0,B);g.addColorStop(0,mixed(own,'#ffffff',.1));g.addColorStop(1,mixed(own,'#000000',.18));c.fillStyle=g;flag(4);c.fill()
+      icon(c,type,x0+34,m,.4);c.save();c.font=fd(n);c.textAlign='left';c.fillStyle='#fff6e6';c.fillText(name,x0+60,base);c.restore()
+      put(rule,x0+F+14,base,small(n),'left',IV)
+      y+=q.h+gap;return}
      let n=34,W0;for(;;n--){W0=pad+44+wide(name,fd(n))+pad+tip;if(n<=21||L+W0+12+wide(rule,small(n))<=r-4-hang)break}
      const flag=o=>{c.beginPath();c.moveTo(L+o,Y+o);c.lineTo(L+W0-tip-o*.4,Y+o);c.lineTo(L+W0-o*1.4,cy);c.lineTo(L+W0-tip-o*.4,Y+h-o);c.lineTo(L+o,Y+h-o);c.closePath()},base=cy+n*.34,X=L+W0+12
      c.save();c.shadowColor='#0009';c.shadowBlur=9;c.shadowOffsetY=4;c.fillStyle='#fff6e6';flag(0);c.fill();c.restore()
      const g=c.createLinearGradient(0,Y,0,Y+h);g.addColorStop(0,mixed(own,'#ffffff',.1));g.addColorStop(1,mixed(own,'#000000',.2));c.fillStyle=g;flag(3.5);c.fill()
      icon(c,type,L+pad+17,cy,.36);c.save();c.font=fd(n);c.textAlign='left';c.fillStyle='#fff6e6';c.fillText(name,L+pad+44,base);c.restore()
-     if(full&&low===INK){c.save();c.font=small(n);c.textAlign='left';c.lineJoin='round';c.shadowColor=c.strokeStyle='#f6efe2c8';c.shadowBlur=8;c.lineWidth=7;c.strokeText(rule,X,base);c.restore()} // a pale halo keeps dark words readable over dark art
-     put(rule,X,base,small(n),'left',full?low:IV)
+     if(low===INK){c.save();c.font=small(n);c.textAlign='left';c.lineJoin='round';c.shadowColor=c.strokeStyle='#f6efe2c8';c.shadowBlur=8;c.lineWidth=7;c.strokeText(rule,X,base);c.restore()} // a pale halo keeps dark words readable over dark art
+     put(rule,X,base,small(n),'left',low)
      y+=q.h+gap;return}
     if(!full){rect(x-7,y,w+14,q.h,'#0000003a')}else rect(x-7,y,w+14,j?1.6:4,low)
     const y0=y;y+=q.pad||0;let ty=y+44
