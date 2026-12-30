@@ -618,7 +618,7 @@ function draw(cv,i,d,art,frame=false){
    c.restore()
    })(FRAME.rim.width-3,W-2*FRAME.rim.width+6)
    const rail=(Y,h2)=>{c.save();c.shadowColor='#0008';c.shadowBlur=8;c.shadowOffsetY=3;c.fillStyle=metal(rim.stops);c.fillRect(EDGE_IN,Y,W-2*EDGE_IN,h2);c.restore();if(z){c.fillStyle=rim.line;c.fillRect(EDGE_IN,Y,W-2*EDGE_IN,2.5);c.fillRect(EDGE_IN,Y+h2-2.5,W-2*EDGE_IN,2.5)}joins.push([Y+(z?2.5:.5),h2-(z?5:1)])}
-   if(z)rail(top-7,13);else{rail(top-8,8);rail(bot-1,8)}
+   if(z)rail(top-7,13);else for(const Y of [top-7,bot])rect(EDGE_IN,Y,W-2*EDGE_IN,7,type?mixed(DEEP[type],'#000000',.3):'#00000070') // a Basic keeps a quiet line in a darker shade of its own color
   }
   c.restore()
   // On full art each letter carries a thin edge of the opposite tone.
@@ -699,8 +699,8 @@ function draw(cv,i,d,art,frame=false){
      icon(c,type,L+34,m,.38);words(name,L+59,fd(n),'#fff6e6')
      y+=q.h+gap;return}
     const what=q.kind||!q.title?'':MOVE.attack.includes(q.title)?'attack':MOVE.block.includes(q.title)?'block':'',pale=full&&low===INK
-    if(!full)rect(EDGE_IN,y-5,W-2*EDGE_IN,q.h+10,what==='attack'?'#ffffff1f':what==='block'?'#00000058':'#0000001c') // full-width bands: light for an attack, dark for a block
-    else if(what)outline(x-12,y,w+24,q.h,EDGE[what][pale?1:0],pale?(what==='block'?'#3b4a5ce0':'#fff8'):'#000c') // full art: a rounded outline, gold for an attack, silver white for a block
+    if(!full){if(what){c.save();c.beginPath();c.roundRect(x-12,y,w+24,q.h,22);c.fillStyle=what==='attack'?'#ffffff26':'#00000059';c.fill();c.restore();outline(x-12,y,w+24,q.h,EDGE[what][0],'#0006')}} // framed: the same rounded outline as full art, light inside for an attack, dark for a block
+    else if(what)outline(x-12,y,w+24,q.h,EDGE[what][pale?1:0],pale?(what==='block'?'#22303f':'#fff8'):'#000c') // full art: a rounded outline, gold for an attack, silver white for a block
     const y0=y;y+=q.pad||0;let ty=y+44
     if(!q.kind&&q.title){const in2=what?46:0;let n=40;while(n>24&&(c.font=fd(n),c.measureText(q.title).width>w-50-in2-q.n*56))n--;if(what==='attack')sword(x+30,y+36,.8,'#ffce5c','#2a1705');if(what==='block')shield(x+31,y+37,.76,'#d5ecfb','#14233a');put(q.title,x+14+in2,y+50,fd(n),'left',full?low:IV);const z=46;for(let k=0;k<q.n;k++)die(r-14-z/2-(q.n-1-k)*56,y+37,z,[5,3,6,2,4,1][(k+j*2)%6],[-.13,.1,-.06,.16,-.1,.07][(k+j)%6]);ty=y+96}
     for(const line of q.lines){let X=q.kind==='story'?500-hang/2-(line.reduce((n,k)=>n+k[1],0)+(line.length-1)*L*.26)/2:x+14;for(const [word,len,f] of line){put(word,X,ty-3,f,'left',full?low:f.startsWith('bold')?lab:IV,q.kind?1:.92);X+=len+L*.26}ty+=LH}
