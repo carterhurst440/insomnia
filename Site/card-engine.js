@@ -518,6 +518,21 @@ function draw(cv,i,d,art,frame=false){
   const [,pre,num,suf]=/^(\D*)([\d,]+)\s*(.*)$/.exec(meta)||[0,'',meta,''],big=/\d/.test(num)?large:words
   return [[pre.trim(),small],[num,big],...(/ – /.test(' '+suf+' ')?[[suf.split('–')[0].trim(),small],['–',big*.6],[suf.split('–')[1].trim(),big]]:[[suf,small]])].filter(q=>q[0]).map(([w,z])=>[w.toUpperCase(),z])
  }
+ // Type power: every Somni of a type shares one. It sits on a cloth sash above the attacks. The full wording is on the Game tab (game.js), so change both.
+ const POWER={Nightmare:['Paralysis','Its rival cannot block.'],Hallucination:['Trade Places','Swap with another on deck before you roll.'],Dread:['It’s Getting Closer','One more die each turn, up to three.'],
+  Slumber:['Deep Sleep','Each block brings back two moons.'],Lucid:['Take Control','Turn one die up or down by one.'],Wonder:['And Then Some','Every 6 adds another die.'],
+  Daydream:['Head in the Clouds','The first two strikes miss.'],Fantasy:['Make Believe','Use any attack you have on deck.']},SASH=58
+ function sash(x0,x1,Y,end){ // end: where the words must stop
+  const [name,rule]=POWER[type],cy=Y+SASH/2,X=x0+70
+  const cloth=o=>{const w=u=>Math.sin((u-x0)/(x1-x0)*Math.PI*2)*2.5;c.beginPath();for(let u=x0+o;u<=x1-o;u+=4)c.lineTo(u,Y+o+w(u));for(let u=x1-o;u>=x0+o;u-=4)c.lineTo(u,Y+SASH-o+w(u));c.closePath()}
+  c.save();c.shadowColor='#000a';c.shadowBlur=12;c.shadowOffsetY=5;c.fillStyle='#fff6e6';cloth(0);c.fill();c.restore()
+  c.save();cloth(4);c.clip();c.fillStyle=mixed(TYPES[type].color,'#000000',.12);c.fillRect(x0,Y-4,x1-x0,SASH+8)
+  const g=c.createLinearGradient(0,Y,0,Y+SASH);[[0,'#fff3'],[.3,'#0000'],[.7,'#0000'],[1,'#0004']].forEach(k=>g.addColorStop(...k));c.fillStyle=g;c.fillRect(x0,Y-4,x1-x0,SASH+8);c.restore()
+  icon(c,type,x0+36,cy+1,.42)
+  const big=n=>'bold '+n+'px '+FONT.display,small=n=>'italic bold '+(n-4)+'px '+FONT.body
+  let n=32,a;for(;;n--){c.font=big(n);a=c.measureText(name).width;c.font=small(n);if(n<=22||X+a+18+c.measureText(rule).width<=end)break}
+  c.save();c.textAlign='left';c.fillStyle='#fff6e6';c.font=big(n);c.fillText(name,X,cy+11);c.font=small(n);c.fillText(rule,X+a+18,cy+11);c.restore()
+ }
  // Resolve: a banner on the right, the twin of the suit banner. The type color sinks into a starry night. One numbered moon per point, counted from the top,
  // so the lowest moon left is the Resolve left. The moons change color every five: white, gold, then ice blue. On a Distorted card the banner is torn and shows the old type color below.
  // The places are the same on every card, so a longer banner always means more Resolve. The cloth stays 54 px (3.4 mm) from the cut.
@@ -562,7 +577,7 @@ function draw(cv,i,d,art,frame=false){
   let L,LH,blocks,textH,hang=0,room=w-44
   const layOut=h=>{hang=h;room=w-44-h;L=full?30:33
   for(;;L--){
-   LH=L+8;blocks=[]
+   LH=L+8;blocks=[];if(POWER[type]&&!frame)blocks.push({kind:'power',lines:[],h:SASH+(full?12:0)})
    const attack=(title,text,n=0)=>{if(title||text){const lines=wrap('',text,L,full?'bold':'normal',room);blocks.push({title,n:Math.min(6,Math.max(0,n|0)),lines,h:(title?82:28)+lines.length*LH})}}
    const strip=(kind,lines)=>blocks.push({kind,lines,h:lines.length*LH+28})
    if(origin){if(effect)strip('story',balance('',effect,L,full?'italic bold':'italic',room));attack(second,more,D[0])}
@@ -572,7 +587,7 @@ function draw(cv,i,d,art,frame=false){
    return full?box-textH:Math.min(bottom+20,box-textH)}
   if(layOut(0)<hangEnd(N))layOut(HANG.room) // words only make room when the banner hangs that low
   const fits=textH<=most,rowTop=full?box-textH:Math.min(bottom+20,box-textH),bot=full?bottom:rowTop-20
-  if(!full&&blocks.length){const spare=(box-rowTop-textH)/blocks.length;blocks.forEach(q=>{q.h+=spare;q.pad=spare/2})}
+  if(!full&&blocks.length){const grow=blocks.filter(q=>q.kind!=='power'),spare=(box-rowTop-textH)/grow.length;grow.forEach(q=>{q.h+=spare;q.pad=spare/2})}
   const print=i===0&&d.flat&&!frame&&(art||d.backdrop)
   const behind=print||i===0&&d.yearBehind // the giant year is in the picture, so it is not repeated under the name
   let head=IV,low=IV,side=IV // name, attacks, stats
@@ -659,6 +674,7 @@ function draw(cv,i,d,art,frame=false){
    if(full&&epithet&&!behind)put(epithet,x,rowTop-16,fb(31,'italic bold '),'left',low) // on full art it sits lower, clear of the character's face
    let y=rowTop
    blocks.forEach((q,j)=>{
+    if(q.kind==='power'){sash(x-7,r+7,y,r-10-hang);y+=q.h+gap;return}
     if(!full){rect(x-7,y,w+14,q.h,'#0000003a')}else rect(x-7,y,w+14,j?1.6:4,low)
     const y0=y;y+=q.pad||0;let ty=y+44
     if(!q.kind&&q.title){let n=40;while(n>24&&(c.font=fd(n),c.measureText(q.title).width>w-50-q.n*56))n--;put(q.title,x+14,y+50,fd(n),'left',full?low:IV);const z=46;for(let k=0;k<q.n;k++)die(r-14-z/2-(q.n-1-k)*56,y+37,z,[5,3,6,2,4,1][(k+j*2)%6],[-.13,.1,-.06,.16,-.1,.07][(k+j)%6]);ty=y+96}
