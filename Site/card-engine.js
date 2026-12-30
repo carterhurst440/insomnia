@@ -703,16 +703,19 @@ function draw(cv,i,d,art,frame=false){
     const what=q.kind||!q.title?'':MOVE.attack.includes(q.title)?'attack':MOVE.block.includes(q.title)?'block':''
     if(!full&&!panel){panel=true;const rest=blocks.slice(j);up=basic?Math.max(0,y-artEnd):0;rect(x-12,y-up,w+24,up+rest.reduce((n,k)=>n+k.h,0)+gap*(rest.length-1),mixed(type?DEEP[type]:'#222222','#000000',.35)+'8c')} // framed: one quiet panel holds every move. On a Basic it runs up to the line under the art. Full art needs none.
     const y0=y;y+=q.pad||0;let ty=y+44
-    if(!q.kind&&q.title){ // the move's name on a satin badge: gold for an attack, silver for a block, with a plain line icon
-     const A=what==='attack',hh=62,X=x+14,Y=y+12,m=Y+hh/2,ic=what?68:18,ink='#1d1712',wide=()=>{c.font=fd(n);return c.measureText(q.title).width};let n=44;while(n>26&&wide()+ic+22>w-40-q.n*56-(y<hangEnd(N||0)+20?hang:0))n--
-     const W2=ic+wide()+22,plate=o=>{c.beginPath();c.roundRect(X+o,Y+o,W2-2*o,hh-2*o,14-o)},g=c.createLinearGradient(X,Y,X+W2,Y+hh*1.6)
-     ;(A?[[0,'#d9b566'],[.38,'#e6c981'],[.5,'#f3e0ab'],[.62,'#e2c274'],[1,'#c79f4c']]:[[0,'#c6ced8'],[.38,'#d6dde5'],[.5,'#eef2f6'],[.62,'#d0d8e1'],[1,'#b0bbc8']]).forEach(([u,k])=>g.addColorStop(u,k))
-     c.save();c.shadowColor='#0006';c.shadowBlur=5;c.shadowOffsetY=2;c.fillStyle=g;plate(0);c.fill();c.shadowColor='transparent';c.lineWidth=1.5;c.strokeStyle=A?'#8a672a':'#77849a';plate(.75);c.stroke();c.strokeStyle='#ffffff59';plate(2.4);c.stroke();c.restore()
-     if(what){c.save();c.translate(X+35,m);c.strokeStyle=ink;c.lineWidth=3.4;c.lineJoin=c.lineCap='round';c.beginPath()
-      if(A){c.rotate(p/4);c.moveTo(-4.5,7);c.lineTo(-4.5,-17);c.lineTo(0,-23);c.lineTo(4.5,-17);c.lineTo(4.5,7);c.moveTo(-11,8);c.lineTo(11,8);c.moveTo(0,8);c.lineTo(0,20)}
-      else{c.moveTo(0,-20);c.quadraticCurveTo(8,-14.5,16,-14.5);c.quadraticCurveTo(17.5,9,0,20.5);c.quadraticCurveTo(-17.5,9,-16,-14.5);c.quadraticCurveTo(-8,-14.5,0,-20);c.closePath()}
-      c.stroke();c.restore()}
-     c.save();c.font=fd(n);c.textAlign='left';c.lineJoin='round';c.fillStyle=c.strokeStyle=ink;c.lineWidth=1.8;c.strokeText(q.title,X+ic,m+n*.32);c.fillText(q.title,X+ic,m+n*.32);c.restore()
+    if(!q.kind&&q.title){ // the move's name on a strip of night sky, like the end of the Resolve banner. The lit icon tells the kind: gold sword for an attack, silver shield for a block
+     const A=what==='attack',hh=62,X=x+14,Y=y+12,m=Y+hh/2,ic=what?78:18,wide=()=>{c.font=fd(n);return c.measureText(q.title).width};let n=44;while(n>26&&wide()+ic+22>w-40-q.n*56-(y<hangEnd(N||0)+20?hang:0))n--
+     const W2=ic+wide()+22,ramp=(x0,y0,x1,y1,L)=>{const g=c.createLinearGradient(x0,y0,x1,y1);L.forEach(([u,k])=>g.addColorStop(u,k));return g},glow=(u,v,z,L)=>{const g=c.createRadialGradient(u,v,0,u,v,z);L.forEach(([t,k])=>g.addColorStop(t,k));c.fillStyle=g;c.fillRect(X,Y,W2,hh)}
+     c.save();c.beginPath();c.roundRect(X,Y,W2,hh,14);c.shadowColor='#0009';c.shadowBlur=7;c.shadowOffsetY=3;c.fillStyle=ramp(X,Y,X+W2,Y+hh*.6,[[0,'#0d0a1c'],[.55,'#17123a'],[1,'#0a0816']]);c.fill();c.shadowColor='transparent';c.clip()
+     glow(X+W2*.7,Y+hh*.1,110,[[0,'#5b46b848'],[1,'#5b46b800']]);glow(X+W2*.97,Y+hh*.9,80,[[0,'#2f6fb038'],[1,'#2f6fb000']])
+     let sd=j*97+q.title.length*31+7;const R=()=>(sd=sd*16807%2147483647)/2147483647
+     for(let k=0;k<W2/3.4;k++){const u=R()*W2,v=R(),z=R(),quiet=v>.2&&v<.84&&u>14&&u<W2-16;c.globalAlpha=(.3+.6*R())*(quiet?.16:1);c.fillStyle=k%5?'#ffffff':'#ffe7b0';c.beginPath();if(z>.93&&!quiet)for(let t=0;t<8;t++){const e=t%2?1.3:6;c.lineTo(X+u+e*Math.sin(p*t/4),Y+v*hh+e*Math.cos(p*t/4))}else c.arc(X+u,Y+v*hh,.7+z*1.1,0,7);c.fill()} // stars keep to the edges so the words stay clean
+     c.globalAlpha=1;if(what)glow(X+39,m,66,A?[[0,'#ffc23ccc'],[.35,'#f29a1c78'],[1,'#f29a1c00']]:[[0,'#d6ecffb8'],[.35,'#7fb4ea6a'],[1,'#7fb4ea00']]);c.restore()
+     if(what){c.save();c.translate(X+39,m);c.lineJoin=c.lineCap='round';const path=new Path2D(A?'M-5.5 8V-19L0-27 5.5-19V8Z M-14 8H14V13.5H-14Z M-3 13.5H3V23H-3Z M-5 22H5V27H-5Z':'M0-25C6-20 13-18.5 20-18.5 21.5 5 14 19 0 26-14 19-21.5 5-20-18.5-13-18.5-6-20 0-25Z')
+      if(A){c.rotate(p/4);c.scale(.98,.98)}
+      c.shadowColor=A?'#ffd05a':'#cfe8ff';c.shadowBlur=14;c.strokeStyle=A?'#3a2004':'#14233a';c.lineWidth=5;c.fillStyle=ramp(-14,-24,14,24,A?[[0,'#fffbe0'],[.45,'#ffd45e'],[1,'#ee9f1f']]:[[0,'#ffffff'],[.5,'#dfe9f4'],[1,'#9db4cf']]);c.fill(path);c.shadowColor='transparent';c.stroke(path);c.fill(path)
+      c.lineWidth=2.2;c.strokeStyle=A?'#a8650a':'#5f7a9a';c.beginPath();if(A){c.moveTo(0,-19);c.lineTo(0,6)}else{c.moveTo(0,-17);c.lineTo(0,17);c.moveTo(-13,-3);c.lineTo(13,-3)}c.stroke();c.restore()}
+     c.save();c.font=fd(n);c.textAlign='left';c.lineJoin='round';c.fillStyle=c.strokeStyle='#fff6e6';c.lineWidth=1.8;c.strokeText(q.title,X+ic,m+n*.32);c.fillText(q.title,X+ic,m+n*.32);c.restore()
      const z=46;for(let k=0;k<q.n;k++)die(r-14-z/2-(q.n-1-k)*56,y+37,z,[5,3,6,2,4,1][(k+j*2)%6],[-.13,.1,-.06,.16,-.1,.07][(k+j)%6]);ty=y+113}
     for(const line of q.lines){let X=q.kind==='story'?500-hang/2-(line.reduce((n,k)=>n+k[1],0)+(line.length-1)*L*.26)/2:x+14;for(const [word,len,f] of line){put(word,X,ty-3,f,'left',full?low:f.startsWith('bold')?lab:IV,q.kind?1:.92);X+=len+L*.26}ty+=LH}
     y=y0+q.h+gap})
