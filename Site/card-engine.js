@@ -519,11 +519,13 @@ function draw(cv,i,d,art,frame=false){
   return [[pre.trim(),small],[num,big],...(/ – /.test(' '+suf+' ')?[[suf.split('–')[0].trim(),small],['–',big*.6],[suf.split('–')[1].trim(),big]]:[[suf,small]])].filter(q=>q[0]).map(([w,z])=>[w.toUpperCase(),z])
  }
  // Resolve: a banner on the right, the twin of the suit banner. The type color sinks into a starry night. One numbered moon per point, counted from the top,
- // so the lowest moon left is the Resolve left. A small star follows every fifth. On a Distorted card the banner is torn and shows the old type color below.
+ // so the lowest moon left is the Resolve left. The moons change color every five: white, gold, then ice blue. On a Distorted card the banner is torn and shows the old type color below.
  // The places are the same on every card, so a longer banner always means more Resolve. The cloth stays 54 px (3.4 mm) from the cut.
- const HANG={left:879,right:945,first:82,step:86,rest:34,most:12,room:70},hangY=k=>HANG.first+k*HANG.step+Math.floor(k/5)*HANG.rest,hangEnd=N=>N?hangY(N-1)+74:0
+ const HANG={left:879,right:945,first:82,step:92,most:12,room:70},hangY=k=>HANG.first+k*HANG.step,
+  MOON=[['#ffffff','#fff3dc','#fff6e6'],['#ffe28a','#f7b733','#ffd466'],['#c4f3ff','#6fcdf5','#9fe4ff']], // top light, bottom light, number
+  hangEnd=N=>N?hangY(N-1)+74:0
  function resolveBanner(N){
-  const L=HANG.left,R=HANG.right,X=(L+R)/2,e=hangY(N-1)+44,col=type?TYPES[type].color:'#7d7588',q8=p/4
+  const L=HANG.left,R=HANG.right,X=(L+R)/2,e=hangY(N-1)+44,col=type?TYPES[type].color:'#7d7588'
   const sway=(Y,k)=>Math.sin(Y/74+k)*2.4*Math.min(1,Math.max(0,(Y-60)/300))
   const cloth=o=>{c.beginPath();c.moveTo(L+o,-20);for(let Y=0;Y<=e-o*.4;Y+=6)c.lineTo(L+o+sway(Y,0),Y);c.lineTo(X+sway(e,.3),e+30-o*1.5);for(let Y=e-o*.4;Y>=0;Y-=6)c.lineTo(R-o+sway(Y,.6),Y);c.lineTo(R-o,-20);c.closePath()}
   c.save();c.shadowColor='#000b';c.shadowBlur=16;c.shadowOffsetX=-3;c.shadowOffsetY=7;c.fillStyle='#fff6e6';cloth(0);c.fill();c.restore()
@@ -539,13 +541,13 @@ function draw(cv,i,d,art,frame=false){
   const f=c.createLinearGradient(L,0,R,0);[[0,'#0006'],[.12,'#fff2'],[.3,'#0000'],[.48,'#0003'],[.64,'#fff2'],[.82,'#0000'],[1,'#0005']].forEach(q=>f.addColorStop(...q));c.fillStyle=f;c.fillRect(L-9,0,R-L+18,H)
   const t=c.createLinearGradient(0,31,0,66);t.addColorStop(0,'#0008');t.addColorStop(1,'#0000');c.fillStyle=t;c.fillRect(L-9,31,R-L+18,35);c.restore()
   for(let k=0;k<N;k++){
-   const n=String(k+1),dark=mixed(col,'#000000',.5)
-   c.save();c.translate(X+sway(hangY(k),.3)+1,hangY(k));c.save();c.rotate(-.3);c.beginPath();c.arc(0,0,23,p*.3,p*1.7);c.arc(8.2,0,19.6,p*1.62,p*.38,true);c.closePath()
+   const n=String(k+1),dark=mixed(col,'#000000',.5),[hi,lo,ink]=MOON[Math.floor(k/5)]
+   c.save();c.translate(X+sway(hangY(k),.3)+1,hangY(k));c.save();c.rotate(-.3);c.beginPath();c.arc(0,0,25,p*.3,p*1.7);c.arc(8.9,0,21.3,p*1.62,p*.38,true);c.closePath()
    c.lineJoin='round';c.shadowColor='#000a';c.shadowBlur=6;c.shadowOffsetY=3;c.strokeStyle=dark;c.lineWidth=3;c.stroke();c.shadowColor='transparent'
-   const m=c.createLinearGradient(-20,-20,20,20);m.addColorStop(0,'#ffffff');m.addColorStop(1,'#fff3dc');c.fillStyle=m;c.fill();c.restore()
-   c.font='bold '+(n.length>1?23:28)+'px '+FONT.display;c.textAlign='center';const q=c.measureText(n),y=(q.actualBoundingBoxAscent-q.actualBoundingBoxDescent)/2
-   c.lineJoin='round';c.strokeStyle=dark;c.lineWidth=4;c.strokeText(n,6,y);c.fillStyle='#fff6e6';c.fillText(n,6,y);c.restore()
-   if(k%5===4&&k<N-1){const Y=hangY(k)+60,sx=X+sway(Y,.3);c.beginPath();for(let q=0;q<8;q++){const r=q%2?3.3:11;c.lineTo(sx+Math.sin(q*q8)*r,Y-Math.cos(q*q8)*r)}c.closePath();c.fillStyle='#fff6e6';c.fill()}}
+   const m=c.createLinearGradient(-20,-20,20,20);m.addColorStop(0,hi);m.addColorStop(1,lo);c.fillStyle=m;c.fill();c.restore()
+   c.font='bold '+(n.length>1?26:32)+'px '+FONT.display;c.textAlign='center';const q=c.measureText(n),y=(q.actualBoundingBoxAscent-q.actualBoundingBoxDescent)/2
+   c.lineJoin='round';c.strokeStyle=dark;c.lineWidth=4;c.strokeText(n,6,y);c.fillStyle=ink;c.fillText(n,6,y);c.restore()
+  }
  }
 
  // Basic, Genesis and Zeitgeist. Framed: art in a square window on the type's color, facts in rows, words in a box.
