@@ -565,11 +565,11 @@ function draw(cv,i,d,art,frame=false){
   const trigger=z&&/^trigger$/i.test(second)
   const N=frame?0:Math.min(HANG.most,Math.max(0,Math.round(+(d.power||[])[1])||0)),aside=N?78:0 // moons on the Resolve banner, and how far the stats step aside for it
   // Panels below the art: attacks with the dice you throw, a Genesis origin in italics, a Zeitgeist's trigger.
-  const D=d.dice||[],gap=full?0:10,most=full?460:520
+  const D=d.dice||[],gap=10,most=full?460:520
   let L,LH,blocks,textH,hang=0,room=w-44
   const layOut=h=>{hang=h;room=w-44-h;L=full?30:33
   for(;;L--){
-   LH=L+8;blocks=[];if(POWER[type]&&!frame)blocks.push({kind:'power',lines:[],h:POWER_H+(full?6:0)})
+   LH=L+8;blocks=[];if(POWER[type]&&!frame)blocks.push({kind:'power',lines:[],h:POWER_H+(full?2:0)})
    const attack=(title,text,n=0)=>{if(title||text){const lines=wrap('',text,L,full?'bold':'normal',room);blocks.push({title,n:Math.min(6,Math.max(0,n|0)),lines,h:(title?82:28)+lines.length*LH})}}
    const strip=(kind,lines)=>blocks.push({kind,lines,h:lines.length*LH+28})
    if(origin){if(effect)strip('story',balance('',effect,L,full?'italic bold':'italic',room));attack(second,more,D[0])}
@@ -666,30 +666,22 @@ function draw(cv,i,d,art,frame=false){
    else if(epithet&&(!full||behind)){let n=31;while(n>20&&(c.font=fb(n,full?'italic bold ':'italic '),c.measureText(epithet).width>room2))n--;put(epithet,NX+2,180,fb(n,full?'italic bold ':'italic '),'left',head)}
    if(STATS==='numbers')stats(power,side)
    if(full&&epithet&&!behind)put(epithet,x,rowTop-16,fb(31,'italic bold '),'left',low) // on full art it sits lower, clear of the character's face
-   let y=rowTop
+   let y=rowTop;const EDGE={attack:['#ffce5c','#b97a0c'],block:['#a9dcf7','#2f7fb3']},outline=(X,Y,w2,h2,k)=>{c.save();c.strokeStyle=k;c.lineWidth=3.5;c.strokeRect(X+1.75,Y+1.75,w2-3.5,h2-3.5);c.restore()}
    blocks.forEach((q,j)=>{
-    if(q.kind==='power'){ // symbol and name on a pointed label, a small flag from the same cloth as the banners; the rule is loose beside it
-     const [name,rule]=POWER[type],own=TYPES[type].color,h=50,L=x-4,pad=14,tip=20,Y=y,cy=Y+h/2,small=n=>'italic bold '+(n-3)+'px '+FONT.body,wide=(t,f)=>{c.font=f;return c.measureText(t).width}
-     if(!full){ // framed cards: a full-width dark bar hangs off the art frame and the flag fills its left end
-      const x0=x-7,x1=r+7,T=y-13,B=y+q.h-3,m=(T+B)/2,tip=24
-      let n=36;while(n>21&&x0+wide(name,fd(n))+134+wide(rule,small(n))>r-6-hang)n--
-      const F=72+wide(name,fd(n))+tip,base=m+n*.34,flag=o=>{c.beginPath();c.moveTo(x0,T);c.lineTo(x0+F-tip-o*.5,T);c.lineTo(x0+F-o*1.3,m);c.lineTo(x0+F-tip-o*.5,B);c.lineTo(x0,B);c.closePath()}
-      rect(x0,T,x1-x0,B-T,'#00000070');c.fillStyle='#fff6e6';flag(0);c.fill()
-      const g=c.createLinearGradient(0,T,0,B);g.addColorStop(0,mixed(own,'#ffffff',.1));g.addColorStop(1,mixed(own,'#000000',.18));c.fillStyle=g;flag(4);c.fill()
-      icon(c,type,x0+34,m,.4);c.save();c.font=fd(n);c.textAlign='left';c.fillStyle='#fff6e6';c.fillText(name,x0+60,base);c.restore()
-      put(rule,x0+F+14,base,small(n),'left',IV)
-      y+=q.h+gap;return}
-     let n=34,W0;for(;;n--){W0=pad+44+wide(name,fd(n))+pad+tip;if(n<=21||L+W0+12+wide(rule,small(n))<=r-4-hang)break}
-     const flag=o=>{c.beginPath();c.moveTo(L+o,Y+o);c.lineTo(L+W0-tip-o*.4,Y+o);c.lineTo(L+W0-o*1.4,cy);c.lineTo(L+W0-tip-o*.4,Y+h-o);c.lineTo(L+o,Y+h-o);c.closePath()},base=cy+n*.34,X=L+W0+12
-     c.save();c.shadowColor='#0009';c.shadowBlur=9;c.shadowOffsetY=4;c.fillStyle='#fff6e6';flag(0);c.fill();c.restore()
-     const g=c.createLinearGradient(0,Y,0,Y+h);g.addColorStop(0,mixed(own,'#ffffff',.1));g.addColorStop(1,mixed(own,'#000000',.2));c.fillStyle=g;flag(3.5);c.fill()
-     icon(c,type,L+pad+17,cy,.36);c.save();c.font=fd(n);c.textAlign='left';c.fillStyle='#fff6e6';c.fillText(name,L+pad+44,base);c.restore()
-     if(low===INK){c.save();c.font=small(n);c.textAlign='left';c.lineJoin='round';c.shadowColor=c.strokeStyle='#f6efe2c8';c.shadowBlur=8;c.lineWidth=7;c.strokeText(rule,X,base);c.restore()} // a pale halo keeps dark words readable over dark art
-     put(rule,X,base,small(n),'left',low)
+    if(q.kind==='power'){ // a full-width bar with a cream stroke; a pointed flag from the same cloth as the banners fills its left end. On framed cards it hangs off the art frame.
+     const [name,rule]=POWER[type],own=TYPES[type].color,small=n=>'italic bold '+(n-3)+'px '+FONT.body,wide=(t,f)=>{c.font=f;return c.measureText(t).width}
+     const x0=x-7,x1=r+7,T=full?y:y-13,B=full?y+q.h:y+q.h-3,m=(T+B)/2,tip=24
+     let n=36;while(n>21&&x0+wide(name,fd(n))+134+wide(rule,small(n))>r-6-hang)n--
+     const F=72+wide(name,fd(n))+tip,base=m+n*.34,flag=o=>{c.beginPath();c.moveTo(x0,T);c.lineTo(x0+F-tip-o*.5,T);c.lineTo(x0+F-o*1.3,m);c.lineTo(x0+F-tip-o*.5,B);c.lineTo(x0,B);c.closePath()},line=(t,X,f)=>{c.save();c.font=f;c.textAlign='left';c.fillStyle='#fff6e6';c.fillText(t,X,base);c.restore()}
+     rect(x0,T,x1-x0,B-T,full?mixed(DEEP[type],'#000000',.45)+'e6':'#00000070');c.fillStyle='#fff6e6';flag(0);c.fill()
+     const g=c.createLinearGradient(0,T,0,B);g.addColorStop(0,mixed(own,'#ffffff',.1));g.addColorStop(1,mixed(own,'#000000',.18));c.fillStyle=g;flag(4);c.fill()
+     outline(x0,T,x1-x0,B-T,'#fff6e6');icon(c,type,x0+34,m,.4);line(name,x0+60,fd(n));line(rule,x0+F+14,small(n))
      y+=q.h+gap;return}
-    if(!full){rect(x-7,y,w+14,q.h,'#0000003a')}else rect(x-7,y,w+14,j?1.6:4,low)
+    const what=q.kind||!q.title?'':MOVE.attack.includes(q.title)?'attack':MOVE.block.includes(q.title)?'block':'',pale=full&&low===INK
+    if(!full)rect(x-7,y,w+14,q.h,'#0000003a');else if(!q.kind)rect(x-7,y,w+14,q.h,pale?'#fffaf066':'#0b081280')
+    if(what)outline(x-7,y,w+14,q.h,EDGE[what][pale?1:0]) // gold for an attack, ice blue for a block, deeper on pale art
     const y0=y;y+=q.pad||0;let ty=y+44
-    if(!q.kind&&q.title){const what=MOVE.attack.includes(q.title)?'attack':MOVE.block.includes(q.title)?'block':'',in2=what?46:0;let n=40;while(n>24&&(c.font=fd(n),c.measureText(q.title).width>w-50-in2-q.n*56))n--;if(what==='attack')sword(x+30,y+36,.8,'#ffce5c','#2a1705');if(what==='block')shield(x+31,y+37,.76,'#d5ecfb','#14233a');put(q.title,x+14+in2,y+50,fd(n),'left',full?low:IV);const z=46;for(let k=0;k<q.n;k++)die(r-14-z/2-(q.n-1-k)*56,y+37,z,[5,3,6,2,4,1][(k+j*2)%6],[-.13,.1,-.06,.16,-.1,.07][(k+j)%6]);ty=y+96}
+    if(!q.kind&&q.title){const in2=what?46:0;let n=40;while(n>24&&(c.font=fd(n),c.measureText(q.title).width>w-50-in2-q.n*56))n--;if(what==='attack')sword(x+30,y+36,.8,'#ffce5c','#2a1705');if(what==='block')shield(x+31,y+37,.76,'#d5ecfb','#14233a');put(q.title,x+14+in2,y+50,fd(n),'left',full?low:IV);const z=46;for(let k=0;k<q.n;k++)die(r-14-z/2-(q.n-1-k)*56,y+37,z,[5,3,6,2,4,1][(k+j*2)%6],[-.13,.1,-.06,.16,-.1,.07][(k+j)%6]);ty=y+96}
     for(const line of q.lines){let X=q.kind==='story'?500-hang/2-(line.reduce((n,k)=>n+k[1],0)+(line.length-1)*L*.26)/2:x+14;for(const [word,len,f] of line){put(word,X,ty-3,f,'left',full?low:f.startsWith('bold')?lab:IV,q.kind?1:.92);X+=len+L*.26}ty+=LH}
     y=y0+q.h+gap})
   }
