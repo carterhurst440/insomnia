@@ -566,6 +566,7 @@ function draw(cv,i,d,art,frame=false){
  // Full art: the same header, rows and box sit straight on the art. Lettering is dark on pale art and ivory on dark art.
  function somniCard(){
   const metal=(stops=RIM.gold.stops)=>{const g=c.createLinearGradient(0,0,W,H);stops.forEach((k,n)=>g.addColorStop(n/(stops.length-1),k));return g} // the same light as the border, so joined pieces read as one
+  let artEnd=0 // where a Basic's art box stops; the move panel starts right there
   const EDGE_IN=FRAME.rim.width-2,joins=[] // joins: [top, height] of every bar that runs into the border
   const {left:x,top,right:r,bottom,row:rh,box}=FRAME.window,w=r-x,full=i===0||broken||z&&d.framed===false,NX=240,IV='#fff6e6',INK='#17131c'
   const fd=n=>'bold '+n+'px '+FONT.display,fb=(n,q='bold ')=>q+n+'px '+FONT.body,flat=type?FLAT[type]:'#ddd3c0',deep=type?DEEP[type]:'#3b3340',lab=full?null:mixed(flat,'#ffffff',.3)
@@ -601,6 +602,7 @@ function draw(cv,i,d,art,frame=false){
     if(d.holo)foil(c,0,0,W,H)}
   }else{
    rect(0,0,W,H,type?BODY[type]:'#57505f');c.save();c.globalAlpha=.6;c.drawImage(wash(),0,0);c.restore()
+   artEnd=bot+7
    ;((x,w)=>{ // a Zeitgeist's art runs from border to border; a Basic's sits in a square box, lined up with the panel below
    if(z){c.fillStyle='#00000070';c.fillRect(x-7,top-7,w+14,bot-top+7)}else{c.beginPath();c.rect(x-7,top-7,w+14,bot-top+14);c.fillStyle=type?mixed(DEEP[type],'#000000',.3):'#00000070';c.fill()}
    c.save();c.beginPath();if(z)c.rect(x,top,w,bot-top);else c.rect(x,top,w,bot-top);c.clip();const h=bot-top
@@ -699,7 +701,7 @@ function draw(cv,i,d,art,frame=false){
      icon(c,type,L+34,m,.38);words(name,L+59,fd(n),'#fff6e6')
      y+=q.h+gap;return}
     const what=q.kind||!q.title?'':MOVE.attack.includes(q.title)?'attack':MOVE.block.includes(q.title)?'block':''
-    if(!full&&!panel){panel=true;const rest=blocks.slice(j);rect(x-12,y,w+24,rest.reduce((n,k)=>n+k.h,0)+gap*(rest.length-1),mixed(type?DEEP[type]:'#222222','#000000',.35)+'8c')} // framed: one quiet panel holds every move. Full art needs none.
+    if(!full&&!panel){panel=true;const rest=blocks.slice(j);up=basic?Math.max(0,y-artEnd):0;rect(x-12,y-up,w+24,up+rest.reduce((n,k)=>n+k.h,0)+gap*(rest.length-1),mixed(type?DEEP[type]:'#222222','#000000',.35)+'8c')} // framed: one quiet panel holds every move. On a Basic it runs up to the line under the art. Full art needs none.
     const y0=y;y+=q.pad||0;let ty=y+44
     if(!q.kind&&q.title){ // the move's name on a satin badge: gold for an attack, silver for a block, with a plain line icon
      const A=what==='attack',hh=62,X=x+14,Y=y+12,m=Y+hh/2,ic=what?68:18,ink='#1d1712',wide=()=>{c.font=fd(n);return c.measureText(q.title).width};let n=44;while(n>26&&wide()+ic+22>w-40-q.n*56-(y<hangEnd(N||0)+20?hang:0))n--
