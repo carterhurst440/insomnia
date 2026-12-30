@@ -601,24 +601,24 @@ function draw(cv,i,d,art,frame=false){
     if(d.holo)foil(c,0,0,W,H)}
   }else{
    rect(0,0,W,H,type?BODY[type]:'#57505f');c.save();c.globalAlpha=.6;c.drawImage(wash(),0,0);c.restore()
-   ;((x,w)=>{ // framed art runs from border to border
-   c.fillStyle='#00000070';c.fillRect(x-7,top-7,w+14,bot-top+7)
-   c.save();c.beginPath();c.rect(x,top,w,bot-top);c.clip();const h=bot-top
+   ;((x,w)=>{ // a Zeitgeist's art runs from border to border; a Basic's sits in a rounded box, lined up with the moves below
+   if(z){c.fillStyle='#00000070';c.fillRect(x-7,top-7,w+14,bot-top+7)}else{c.beginPath();c.roundRect(x-7,top-7,w+14,bot-top+14,22);c.fillStyle=type?mixed(DEEP[type],'#000000',.3):'#00000070';c.fill()}
+   c.save();c.beginPath();if(z)c.rect(x,top,w,bot-top);else c.roundRect(x,top,w,bot-top,16);c.clip();const h=bot-top
    const fill=(a,zoom=1,X=.5,Y=.5,contain)=>{const k=Math[contain?'min':'max'](w/a.width,h/a.height)*zoom,aw=a.width*k,ah=a.height*k,run=n=>contain?Math.max(800,Math.abs(n)):Math.abs(n);c.drawImage(a,x+(w-aw)/2+(.5-X)*run(aw-w),top+(h-ah)/2+(.5-Y)*run(ah-h),aw,ah)}
    if(!show&&!(basic&&d.flat&&!frame))c.clearRect(x,top,w,h) // a frame or overlay export keeps the window open
    else{
     rect(x,top,w,h,flat)
     if(basic&&d.flat&&d.scene)fill(d.scene)
     else if(type&&(basic&&d.flat||d.mode==='contain')){c.fillStyle=c.strokeStyle=shade(flat,deep);PATTERN[type](c)}
-    if(show&&basic&&d.flat){const [sx,sy,sw,sh]=bounds(art),k=Math.min((w-130-(N?76:0))/sw,(h-30)/sh)*(d.zoom||1),fw=sw*k,fh=sh*k // a cut-out character
+    if(show&&basic&&d.flat){const [sx,sy,sw,sh]=bounds(art),k=Math.min((w-60-(N?76:0))/sw,(h-30)/sh)*(d.zoom||1),fw=sw*k,fh=sh*k // a cut-out character
      c.shadowColor='#0007';c.shadowBlur=18;c.shadowOffsetY=8;c.drawImage(art,sx,sy,sw,sh,500-(N?34:0)-fw/2+(.5-(d.x??.5))*800,top+h/2-fh/2+(.5-(d.y??.5))*800,fw,fh);c.shadowColor='transparent'}
     else if(show)fill(art,d.zoom,d.x,d.y,d.mode==='contain')
     if(d.holo)foil(c,x,top,w,h)
     else if(z&&show){const t=document.createElement('canvas');t.width=W;t.height=H;const u=t.getContext('2d');u.drawImage(c.canvas,0,0);foil(u,x,top,w,h);c.save();c.globalAlpha=.6;c.drawImage(t,x,top,w,h,x,top,w,h);c.restore()}} // a Zeitgeist's art always has a light holo; the foil printing is stronger
    c.restore()
-   })(FRAME.rim.width-3,W-2*FRAME.rim.width+6)
+   })(z?FRAME.rim.width-3:x-5,z?W-2*FRAME.rim.width+6:w+10)
    const rail=(Y,h2)=>{c.save();c.shadowColor='#0008';c.shadowBlur=8;c.shadowOffsetY=3;c.fillStyle=metal(rim.stops);c.fillRect(EDGE_IN,Y,W-2*EDGE_IN,h2);c.restore();if(z){c.fillStyle=rim.line;c.fillRect(EDGE_IN,Y,W-2*EDGE_IN,2.5);c.fillRect(EDGE_IN,Y+h2-2.5,W-2*EDGE_IN,2.5)}joins.push([Y+(z?2.5:.5),h2-(z?5:1)])}
-   if(z)rail(top-7,13);else for(const Y of [top-7,bot])rect(EDGE_IN,Y,W-2*EDGE_IN,7,type?mixed(DEEP[type],'#000000',.3):'#00000070') // a Basic keeps a quiet line in a darker shade of its own color
+   if(z)rail(top-7,13)
   }
   c.restore()
   // On full art each letter carries a thin edge of the opposite tone.
