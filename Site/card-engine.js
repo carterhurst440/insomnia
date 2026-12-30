@@ -518,7 +518,7 @@ function draw(cv,i,d,art,frame=false){
   const [,pre,num,suf]=/^(\D*)([\d,]+)\s*(.*)$/.exec(meta)||[0,'',meta,''],big=/\d/.test(num)?large:words
   return [[pre.trim(),small],[num,big],...(/ – /.test(' '+suf+' ')?[[suf.split('–')[0].trim(),small],['–',big*.6],[suf.split('–')[1].trim(),big]]:[[suf,small]])].filter(q=>q[0]).map(([w,z])=>[w.toUpperCase(),z])
  }
- // Type power: every Somni of a type shares one. It sits right under the art, above the attacks: symbol, name in gold, rule in italics, with nothing behind them. The full wording is on the Game tab (game.js), so change both.
+ // Type power: every Somni of a type shares one. It sits right under the art, above the attacks: symbol and name in the type's color, rule in italics, with nothing behind them. The full wording is on the Game tab (game.js), so change both.
  const POWER={Nightmare:['Paralysis','Its rival cannot block.'],Hallucination:['Trade Places','Swap with another on deck before you roll.'],Dread:['It’s Getting Closer','One more die each turn, up to three.'],
   Slumber:['Deep Sleep','Each block brings back two moons.'],Lucid:['Take Control','Turn one die up or down by one.'],Wonder:['And Then Some','Every 6 adds another die.'],
   Daydream:['Head in the Clouds','The first two strikes miss.'],Fantasy:['Make Believe','Use any attack you have on deck.']},POWER_H=54
@@ -663,11 +663,12 @@ function draw(cv,i,d,art,frame=false){
    if(full&&epithet&&!behind)put(epithet,x,rowTop-16,fb(31,'italic bold '),'left',low) // on full art it sits lower, clear of the character's face
    let y=rowTop
    blocks.forEach((q,j)=>{
-    if(q.kind==='power'){const [name,rule]=POWER[type],cy=y+q.h/2,X=x+62,small=n=>'italic bold '+(n-4)+'px '+FONT.body;let n=34,a
+    if(q.kind==='power'){const [name,rule]=POWER[type],cy=y+q.h/2,X=x+62,small=n=>'italic bold '+(n-4)+'px '+FONT.body,own=TYPES[type].color,pale=full&&low===INK,tone=pale?mixed(own,'#000000',.22):full?flat:mixed(flat,'#ffffff',.12);let n=34,a // the type's color: deeper on pale art, its bright tint (FLAT) on dark art and on the type-colored card
      for(;;n--){c.font=fd(n);a=c.measureText(name).width;c.font=small(n);if(n<=22||X+a+16+c.measureText(rule).width<=r-8-hang)break}
-     const s=document.createElement('canvas');s.width=s.height=60;const k=s.getContext('2d');icon(k,type,30,30,.44);k.globalCompositeOperation='source-in';k.fillStyle=full?low:IV;k.fillRect(0,0,60,60) // the symbol in the lettering color
-     c.save();if(full){c.shadowColor=low===IV?'#000d':'#fff9';c.shadowBlur=6;c.drawImage(s,x+4,cy-30)}c.drawImage(s,x+4,cy-30);c.restore()
-     if(full)gold(name,X,cy+11,fd(n));else put(name,X,cy+11,fd(n),'left','#ffce5c');if(full&&low===INK){c.save();c.font=small(n);c.textAlign='left';c.lineJoin='round';c.shadowColor=c.strokeStyle='#f6efe2c8';c.shadowBlur=8;c.lineWidth=7;c.strokeText(rule,X+a+16,cy+11);c.restore()} // a pale halo keeps dark words readable over dark art
+     const s=document.createElement('canvas');s.width=s.height=60;const k=s.getContext('2d');icon(k,type,30,30,.44);k.globalCompositeOperation='source-in';k.fillStyle=tone;k.fillRect(0,0,60,60)
+     c.save();if(full){c.shadowColor=pale?'#fffc':'#000';c.shadowBlur=pale?7:5;c.drawImage(s,x+4,cy-30);c.drawImage(s,x+4,cy-30)}c.drawImage(s,x+4,cy-30);c.restore()
+     if(pale)for(const [t,u,f] of [[name,X,fd(n)],[rule,X+a+16,small(n)]]){c.save();c.font=f;c.textAlign='left';c.lineJoin='round';c.shadowColor=c.strokeStyle='#f6efe2c8';c.shadowBlur=8;c.lineWidth=7;c.strokeText(t,u,cy+11);c.restore()} // a pale halo keeps dark words readable over dark art
+     if(pale){c.save();c.font=fd(n);c.textAlign='left';c.fillStyle=tone;c.fillText(name,X,cy+11);c.restore()}else put(name,X,cy+11,fd(n),'left',tone)
      put(rule,X+a+16,cy+11,small(n),'left',full?low:IV)
      y+=q.h+gap;return}
     if(!full){rect(x-7,y,w+14,q.h,'#0000003a')}else rect(x-7,y,w+14,j?1.6:4,low)
