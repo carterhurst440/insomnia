@@ -666,7 +666,10 @@ function draw(cv,i,d,art,frame=false){
     if(q.kind==='power'){const [name,rule]=POWER[type],cy=y+q.h/2,X=x+62,small=n=>'italic bold '+(n-4)+'px '+FONT.body,own=TYPES[type].color,pale=full&&low===INK,tone=pale?mixed(own,'#000000',.22):full?flat:mixed(flat,'#ffffff',.12);let n=34,a // the type's color: deeper on pale art, its bright tint (FLAT) on dark art and on the type-colored card
      for(;;n--){c.font=fd(n);a=c.measureText(name).width;c.font=small(n);if(n<=22||X+a+16+c.measureText(rule).width<=r-8-hang)break}
      const s=document.createElement('canvas');s.width=s.height=60;const k=s.getContext('2d');icon(k,type,30,30,.44);k.globalCompositeOperation='source-in';k.fillStyle=tone;k.fillRect(0,0,60,60)
-     c.save();if(full){c.shadowColor=pale?'#fffc':'#000';c.shadowBlur=pale?7:5;c.drawImage(s,x+4,cy-30);c.drawImage(s,x+4,cy-30)}c.drawImage(s,x+4,cy-30);c.restore()
+     // The glow goes down first: deep type color behind bright letters, bright tint behind deep letters.
+     {const halo=pale?mixed(flat,'#ffffff',.3):full?mixed(own,'#000000',.1):mixed(DEEP[type],'#000000',.35),lay=B=>{c.shadowBlur=B;c.drawImage(s,x+4,cy-30);c.font=fd(n);c.fillText(name,X,cy+11);c.font=small(n);c.fillText(rule,X+a+16,cy+11)}
+      c.save();c.textAlign='left';c.fillStyle=c.shadowColor=halo;for(const B of pale?[26,26,12,12]:full?[40,40,30,30,20]:[26,26,14,14,7])lay(B);c.restore()}
+     c.save();if(full&&!pale){c.shadowColor='#000';c.shadowBlur=5;c.drawImage(s,x+4,cy-30);c.drawImage(s,x+4,cy-30)}c.drawImage(s,x+4,cy-30);c.restore()
      if(pale)for(const [t,u,f] of [[name,X,fd(n)],[rule,X+a+16,small(n)]]){c.save();c.font=f;c.textAlign='left';c.lineJoin='round';c.shadowColor=c.strokeStyle='#f6efe2c8';c.shadowBlur=8;c.lineWidth=7;c.strokeText(t,u,cy+11);c.restore()} // a pale halo keeps dark words readable over dark art
      for(const [t,u,f] of [[name,X,fd(n)],[rule,X+a+16,small(n)]])if(pale){c.save();c.font=f;c.textAlign='left';c.fillStyle=tone;c.fillText(t,u,cy+11);c.restore()}else put(t,u,cy+11,f,'left',tone)
      y+=q.h+gap;return}
