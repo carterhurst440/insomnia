@@ -518,15 +518,35 @@ function draw(cv,i,d,art,frame=false){
   const [,pre,num,suf]=/^(\D*)([\d,]+)\s*(.*)$/.exec(meta)||[0,'',meta,''],big=/\d/.test(num)?large:words
   return [[pre.trim(),small],[num,big],...(/ – /.test(' '+suf+' ')?[[suf.split('–')[0].trim(),small],['–',big*.6],[suf.split('–')[1].trim(),big]]:[[suf,small]])].filter(q=>q[0]).map(([w,z])=>[w.toUpperCase(),z])
  }
+ // Resolve: a banner on the right, the twin of the suit banner. One white moon per point, with a small star after every fifth.
+ // The places are the same on every card, so a longer banner always means more Resolve. The cloth stays 54 px (3.4 mm) from the cut.
+ const HANG={left:879,right:945,first:82,step:86,rest:34,most:12,room:70},hangY=k=>HANG.first+k*HANG.step+Math.floor(k/5)*HANG.rest,hangEnd=N=>N?hangY(N-1)+74:0
+ function resolveBanner(N){
+  const L=HANG.left,R=HANG.right,X=(L+R)/2,e=hangY(N-1)+44,col=type?TYPES[type].color:'#7d7588',q8=p/4
+  const sway=(Y,k)=>Math.sin(Y/74+k)*2.4*Math.min(1,Math.max(0,(Y-60)/300))
+  const cloth=o=>{c.beginPath();c.moveTo(L+o,-20);for(let Y=0;Y<=e-o*.4;Y+=6)c.lineTo(L+o+sway(Y,0),Y);c.lineTo(X+sway(e,.3),e+30-o*1.5);for(let Y=e-o*.4;Y>=0;Y-=6)c.lineTo(R-o+sway(Y,.6),Y);c.lineTo(R-o,-20);c.closePath()}
+  c.save();c.shadowColor='#000b';c.shadowBlur=16;c.shadowOffsetX=-3;c.shadowOffsetY=7;c.fillStyle='#fff6e6';cloth(0);c.fill();c.restore()
+  c.save();cloth(5);c.clip();c.fillStyle=col;c.fillRect(L-9,0,R-L+18,H)
+  const f=c.createLinearGradient(L,0,R,0);[[0,'#0006'],[.12,'#fff2'],[.3,'#0000'],[.48,'#0003'],[.64,'#fff2'],[.82,'#0000'],[1,'#0005']].forEach(q=>f.addColorStop(...q));c.fillStyle=f;c.fillRect(L-9,0,R-L+18,H)
+  const t=c.createLinearGradient(0,31,0,66);t.addColorStop(0,'#0008');t.addColorStop(1,'#0000');c.fillStyle=t;c.fillRect(L-9,31,R-L+18,35);c.restore()
+  for(let k=0;k<N;k++){
+   c.save();c.translate(X+sway(hangY(k),.3)+1,hangY(k));c.rotate(-.45);c.beginPath();c.arc(0,0,20,p*.32,p*1.68);c.arc(10.4,0,17.2,p*1.6,p*.4,true);c.closePath()
+   c.lineJoin='round';c.shadowColor='#000a';c.shadowBlur=6;c.shadowOffsetY=3;c.strokeStyle=mixed(col,'#000000',.45);c.lineWidth=3;c.stroke();c.shadowColor='transparent'
+   const m=c.createLinearGradient(-20,-20,20,20);m.addColorStop(0,'#ffffff');m.addColorStop(1,'#fff3dc');c.fillStyle=m;c.fill();c.restore()
+   if(k%5===4&&k<N-1){const Y=hangY(k)+60,sx=X+sway(Y,.3);c.beginPath();for(let q=0;q<8;q++){const r=q%2?3.3:11;c.lineTo(sx+Math.sin(q*q8)*r,Y-Math.cos(q*q8)*r)}c.closePath();c.fillStyle='#fff6e6';c.fill()}}
+ }
+
  // Basic, Genesis and Zeitgeist. Framed: art in a square window on the type's color, facts in rows, words in a box.
  // Full art: the same header, rows and box sit straight on the art. Lettering is dark on pale art and ivory on dark art.
  function somniCard(){
   const {left:x,top,right:r,bottom,row:rh,box}=FRAME.window,w=r-x,full=i===0||broken||z&&d.framed===false,NX=240,IV='#fff6e6',INK='#17131c'
   const fd=n=>'bold '+n+'px '+FONT.display,fb=(n,q='bold ')=>q+n+'px '+FONT.body,flat=type?FLAT[type]:'#ddd3c0',deep=type?DEEP[type]:'#3b3340',lab=full?null:mixed(flat,'#ffffff',.3)
   const trigger=z&&/^trigger$/i.test(second)
+  const N=frame?0:Math.min(HANG.most,Math.max(0,Math.round(+(d.power||[])[1])||0)),aside=N?78:0 // moons on the Resolve banner, and how far the stats step aside for it
   // Panels below the art: attacks with the dice you throw, a Genesis origin in italics, a Zeitgeist's trigger.
-  const D=d.dice||[],room=w-44,gap=full?0:10,most=full?460:520
-  let L=full?30:33,LH,blocks,textH
+  const D=d.dice||[],gap=full?0:10,most=full?460:520
+  let L,LH,blocks,textH,hang=0,room=w-44
+  const layOut=h=>{hang=h;room=w-44-h;L=full?30:33
   for(;;L--){
    LH=L+8;blocks=[]
    const attack=(title,text,n=0)=>{if(title||text){const lines=wrap('',text,L,full?'bold':'normal',room);blocks.push({title,n:Math.min(6,Math.max(0,n|0)),lines,h:(title?82:28)+lines.length*LH})}}
@@ -535,6 +555,8 @@ function draw(cv,i,d,art,frame=false){
    else{attack(move,effect,D[0]);if(trigger)strip('trigger',wrap('Trigger',more,L,full?'bold':'normal',room));else attack(second,more,D[1])}
    textH=blocks.reduce((n,q)=>n+q.h,0)+gap*Math.max(0,blocks.length-1)
    if(textH<=most||L<=25)break}
+   return full?box-textH:Math.min(bottom+20,box-textH)}
+  if(layOut(0)<hangEnd(N))layOut(HANG.room) // words only make room when the banner hangs that low
   const fits=textH<=most,rowTop=full?box-textH:Math.min(bottom+20,box-textH),bot=full?bottom:rowTop-20
   if(!full&&blocks.length){const spare=(box-rowTop-textH)/blocks.length;blocks.forEach(q=>{q.h+=spare;q.pad=spare/2})}
   const print=i===0&&d.flat&&!frame&&(art||d.backdrop)
@@ -559,8 +581,8 @@ function draw(cv,i,d,art,frame=false){
     rect(x,top,w,h,flat)
     if(basic&&d.flat&&d.scene)fill(d.scene)
     else if(type&&(basic&&d.flat||d.mode==='contain')){c.fillStyle=c.strokeStyle=shade(flat,deep);PATTERN[type](c)}
-    if(show&&basic&&d.flat){const [sx,sy,sw,sh]=bounds(art),k=Math.min((w-50)/sw,(h-30)/sh)*(d.zoom||1),fw=sw*k,fh=sh*k // a cut-out character
-     c.shadowColor='#0007';c.shadowBlur=18;c.shadowOffsetY=8;c.drawImage(art,sx,sy,sw,sh,500-fw/2+(.5-(d.x??.5))*800,top+h/2-fh/2+(.5-(d.y??.5))*800,fw,fh);c.shadowColor='transparent'}
+    if(show&&basic&&d.flat){const [sx,sy,sw,sh]=bounds(art),k=Math.min((w-50-(N?76:0))/sw,(h-30)/sh)*(d.zoom||1),fw=sw*k,fh=sh*k // a cut-out character
+     c.shadowColor='#0007';c.shadowBlur=18;c.shadowOffsetY=8;c.drawImage(art,sx,sy,sw,sh,500-(N?34:0)-fw/2+(.5-(d.x??.5))*800,top+h/2-fh/2+(.5-(d.y??.5))*800,fw,fh);c.shadowColor='transparent'}
     else if(show)fill(art,d.zoom,d.x,d.y,d.mode==='contain')
     if(d.holo)foil(c,x,top,w,h)}
    c.restore()}
@@ -587,16 +609,15 @@ function draw(cv,i,d,art,frame=false){
    c.restore();icon(c,type,141,broken?92:100,broken?.88:.94)
    marks.forEach((m,k)=>{const Y=200+k*78+(broken?10:0);if(!broken||k){c.fillStyle='#fff6e690';c.fillRect(L+20,Y-42,R-L-40,2)}
     c.save();c.translate(141,Y);c.scale(.76,.76);if(m==='era'){c.translate(-121,-50);eraTag(121,0)}else{c.translate(-121,-46);realmTag(121,0,false)}c.restore()})}
-  // Attack, defense and minimum Aura at the top right. STATS picks the design: numbers (straight on the card) or corner (a fold of the border).
+  // Attack and minimum Aura at the top right, beside the Resolve banner. d.power is [attack, Resolve]. STATS picks the design: numbers (straight on the card) or corner (a fold of the border).
   function stats(power,head){
    const fight=power[0]&&power[1],sword=(X,Y,k,f,e)=>{c.save();c.translate(X,Y);c.rotate(p/4);c.scale(k,k);const q=new Path2D('M0-26 5-19 5 8-5 8-5-19Z M-13 9H13V14H-13Z M-3 14H3V24H-3Z');if(e){c.lineJoin='round';c.strokeStyle=e;c.lineWidth=7/k;c.stroke(q)}c.fillStyle=f;c.fill(q);c.beginPath();c.arc(0,26,4.5,0,7);c.fill();c.restore()}
    const shield=(X,Y,k,f,e)=>{c.save();c.translate(X,Y);c.scale(k,k);const q=new Path2D('M0-24Q10-17 20-18 22 12 0 25-22 12-20-18-10-17 0-24Z');if(e){c.lineJoin='round';c.strokeStyle=e;c.lineWidth=7/k;c.stroke(q)}c.fillStyle=f;c.fill(q);c.restore()}
    const wide=(t,n)=>{c.font=fd(n);return c.measureText(t).width}
    if(STATS==='numbers'){
     const e=full?head===INK?'#ffffff90':'#0b0812':null
-    if(fight){let n=82;while(n>40&&wide(power[0],n)+wide(power[1],n)>150)n--
-     let X=922;put(power[1],X,132,fd(n),'right',head);X-=wide(power[1],n)+32;shield(X,104,1,head,e);X-=44;put(power[0],X,132,fd(n),'right',head);X-=wide(power[0],n)+30;sword(X,104,1.05,'#ffce5c','#2a1705')}
-    if(stake){const y=fight?180:124,n=fight?34:64,a=wide(stake,n);gold(stake,921-a,y,fd(n));put('MIN AURA',909-a,y-1,fd(20),'right',head)}
+    if(fight){let X=922-aside;put(power[0],X,132,fd(82),'right',head);X-=wide(power[0],82)+30;sword(X,104,1.05,'#ffce5c','#2a1705')}
+    if(stake){const y=fight?180:124,n=fight?34:64,a=wide(stake,n);gold(stake,921-aside-a,y,fd(n));put('MIN AURA',909-aside-a,y-1,fd(20),'right',head)}
     return}
    const g=c.createLinearGradient(0,0,W,H);rim.stops.forEach((k,n)=>g.addColorStop(n/(rim.stops.length-1),k))
    const t=FRAME.rim.width,x0=636,b=164,edge=()=>{c.moveTo(x0-34,t);c.arcTo(x0,t,x0+34,b,14);c.arcTo(x0+38,b,x0+90,b,16);c.lineTo(W-t-16,b);c.arcTo(W-t,b,W-t,b+16,14);c.lineTo(W-t,b+18)}
@@ -607,7 +628,7 @@ function draw(cv,i,d,art,frame=false){
    if(stake){c.fillStyle=k+'55';c.fillRect(690,116,230,2);c.fillStyle=k;const a=wide(stake,29);c.textAlign='left';c.fillText(stake,872-a/2+2,148);c.font=fd(19);c.letterSpacing='1.5px';c.textAlign='center';c.fillText('MIN AURA',806-a/2-4,146);c.letterSpacing='0px'}
   }
   if(!frame){
-   const power=(d.power||[]).map(x=>String(x??'').trim()),fight=power[0]&&power[1],room2=fight?404:stake?490:676,nameRoom=room2-(z?92:0);let n=78;do c.font=fd(n--);while(n>30&&c.measureText(name).width>nameRoom);n++
+   const power=(d.power||[]).map(x=>String(x??'').trim()),fight=power[0]&&power[1],room2=fight?420:stake?490:676,nameRoom=room2-(z?92:0);let n=78;do c.font=fd(n--);while(n>30&&c.measureText(name).width>nameRoom);n++
    put(name,NX,128,fd(n),'left',head);c.font=fd(n);if(z&&name){const X=NX+c.measureText(name).width+16;if(!broken)gold('Z',X,129,'italic bold 84px '+FONT.display)
     else fracture(98,-.28,3.5,(q,part)=>{q.font='italic bold 84px '+FONT.display;q.textAlign='left';q.lineJoin='round';q.strokeStyle='#0c0b10';q.lineWidth=10;q.strokeText('D',X,129);q.fillStyle=part?newL:oldL;q.fillText('D',X,129)},X+32)}
    if(broken&&meta){ // the year it broke, split between the old color and the new, and what it used to be
@@ -627,9 +648,10 @@ function draw(cv,i,d,art,frame=false){
     if(!full){rect(x-7,y,w+14,q.h,'#0000003a')}else rect(x-7,y,w+14,j?1.6:4,low)
     const y0=y;y+=q.pad||0;let ty=y+44
     if(!q.kind&&q.title){let n=40;while(n>24&&(c.font=fd(n),c.measureText(q.title).width>w-50-q.n*56))n--;put(q.title,x+14,y+50,fd(n),'left',full?low:IV);const z=46;for(let k=0;k<q.n;k++)die(r-14-z/2-(q.n-1-k)*56,y+37,z,[5,3,6,2,4,1][(k+j*2)%6],[-.13,.1,-.06,.16,-.1,.07][(k+j)%6]);ty=y+96}
-    for(const line of q.lines){let X=q.kind==='story'?500-(line.reduce((n,k)=>n+k[1],0)+(line.length-1)*L*.26)/2:x+14;for(const [word,len,f] of line){put(word,X,ty-3,f,'left',full?low:f.startsWith('bold')?lab:IV,q.kind?1:.92);X+=len+L*.26}ty+=LH}
+    for(const line of q.lines){let X=q.kind==='story'?500-hang/2-(line.reduce((n,k)=>n+k[1],0)+(line.length-1)*L*.26)/2:x+14;for(const [word,len,f] of line){put(word,X,ty-3,f,'left',full?low:f.startsWith('bold')?lab:IV,q.kind?1:.92);X+=len+L*.26}ty+=LH}
     y=y0+q.h+gap})
   }
+  if(N)resolveBanner(N)
   smallPrint((t,X,Y,f,al)=>put(t,X,Y,f,al,full?low:IV,.9))
   border();editionTag();if(STATS==='corner'&&!frame)stats((d.power||[]).map(x=>String(x??'').trim()))
   return fits

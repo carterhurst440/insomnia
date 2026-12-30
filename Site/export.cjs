@@ -74,7 +74,7 @@ for(const o of cardSet){
  if(o.special&&(o.template!=='zeitgeist'||!engine.SPECIAL[o.special]))fail(at+': special must be novelty or mythic on a zeitgeist card')
  if(o.template==='distorted'&&(!o.fullArt||!engine.TYPES[o.from]||o.from===o.type||!o.somni))fail(at+': a Distorted card is full art, and needs somni plus an old type (from) that is not its new type')
  if(o.scene&&(!o.character||!fs.existsSync(o.scene)))fail(at+': scene is background art for a character Basic, and the file must exist')
- if(o.power&&!(Array.isArray(o.power)&&o.power.length===2&&o.power.every(n=>Number.isInteger(n)&&n>=0&&n<100)))fail(at+': power must be [attack, defense] in whole numbers')
+ if(o.power&&!(Array.isArray(o.power)&&o.power.length===2&&o.power[1]<=12&&o.power.every(n=>Number.isInteger(n)&&n>=0&&n<100)))fail(at+': power must be [attack, Resolve] in whole numbers, Resolve up to 12')
  if(o.dice&&!(Array.isArray(o.dice)&&o.dice.every(n=>Number.isInteger(n)&&n>0&&n<7)))fail(at+': dice must be a list of whole numbers from 1 to 6')
  if(o.template==='genesis'&&(!o.character||o.fullArt))fail(at+': a Genesis needs a cut-out character (character: true). A painted scene goes in painted')
  if(o.poster&&(o.template!=='genesis'||!fs.existsSync(o.poster)))fail(at+': poster is for Genesis cards, and its art must exist')
