@@ -604,9 +604,9 @@ function draw(cv,i,d,art,frame=false){
   }else{
    rect(0,0,W,H,type?BODY[type]:'#57505f');c.save();c.globalAlpha=.6;c.drawImage(wash(),0,0);c.restore()
    artEnd=bot+7
-   ;((x,w)=>{ // a Zeitgeist's art runs from border to border; a Basic's sits in a square box, lined up with the panel below
+   ;((x,w)=>{ // the art runs from border to border. A Basic has a darker line above and below it, a Zeitgeist has gold
    if(z){c.fillStyle='#00000070';c.fillRect(x-7,top-7,w+14,bot-top+7)}else{c.beginPath();c.rect(x-7,top-7,w+14,bot-top+14);c.fillStyle=type?mixed(DEEP[type],'#000000',.3):'#00000070';c.fill()}
-   c.save();c.beginPath();if(z)c.rect(x,top,w,bot-top);else c.rect(x,top,w,bot-top);c.clip();const h=bot-top
+   c.save();c.beginPath();c.rect(x,top,w,bot-top);c.clip();const h=bot-top
    const fill=(a,zoom=1,X=.5,Y=.5,contain)=>{const k=Math[contain?'min':'max'](w/a.width,h/a.height)*zoom,aw=a.width*k,ah=a.height*k,run=n=>contain?Math.max(800,Math.abs(n)):Math.abs(n);c.drawImage(a,x+(w-aw)/2+(.5-X)*run(aw-w),top+(h-ah)/2+(.5-Y)*run(ah-h),aw,ah)}
    if(!show&&!(basic&&d.flat&&!frame))c.clearRect(x,top,w,h) // a frame or overlay export keeps the window open
    else{
@@ -619,7 +619,7 @@ function draw(cv,i,d,art,frame=false){
     if(d.holo)foil(c,x,top,w,h)
     else if(z&&show){const t=document.createElement('canvas');t.width=W;t.height=H;const u=t.getContext('2d');u.drawImage(c.canvas,0,0);foil(u,x,top,w,h);c.save();c.globalAlpha=.6;c.drawImage(t,x,top,w,h,x,top,w,h);c.restore()}} // a Zeitgeist's art always has a light holo; the foil printing is stronger
    c.restore()
-   })(z?FRAME.rim.width-3:x-5,z?W-2*FRAME.rim.width+6:w+10)
+   })(FRAME.rim.width-3,W-2*FRAME.rim.width+6)
    const rail=(Y,h2)=>{c.save();c.shadowColor='#0008';c.shadowBlur=8;c.shadowOffsetY=3;c.fillStyle=metal(rim.stops);c.fillRect(EDGE_IN,Y,W-2*EDGE_IN,h2);c.restore();if(z){c.fillStyle=rim.line;c.fillRect(EDGE_IN,Y,W-2*EDGE_IN,2.5);c.fillRect(EDGE_IN,Y+h2-2.5,W-2*EDGE_IN,2.5)}joins.push([Y+(z?2.5:.5),h2-(z?5:1)])}
    if(z)rail(top-7,13)
   }
@@ -702,7 +702,7 @@ function draw(cv,i,d,art,frame=false){
      icon(c,type,L+34,m,.38);words(name,L+59,fd(n),'#fff6e6')
      y+=q.h+gap;return}
     const what=q.kind||!q.title?'':MOVE.attack.includes(q.title)?'attack':MOVE.block.includes(q.title)?'block':''
-    if(!full&&!panel){panel=true;const from=Math.min(y,artEnd||y);rect(x-12,from,w+24,TAG_TOP-from,mixed(type?DEEP[type]:'#222222','#000000',.35)+'8c')} // framed: one quiet panel holds every move. It runs from the line under the art (or a Zeitgeist's gold bar) down to the edition tag, with no gaps. Full art needs none.
+    if(!full&&!panel){panel=true;const from=Math.min(y,artEnd||y);rect(0,from,W,H-from,mixed(type?DEEP[type]:'#222222','#000000',.35)+'8c')} // framed: everything below the art (or a Zeitgeist's gold bar) is one darker shade, border to border, behind the moves and the small print. Full art needs none.
     const y0=y;y+=q.pad||0;let ty=y+44
     if(!q.kind&&q.title){ // the move's name on a brush stroke of night sky: square where the brush lands, running dry at the end. Gold sword and gold letters for an attack, silver shield and silver letters for a block
      const A=what==='attack',hh=62,X=x+14,Y=y+12,m=Y+hh/2,ic=what?80:26,wide=()=>{c.font=fd(n);return c.measureText(q.title).width};let n=44;while(n>26&&wide()+ic+30>w-40-q.n*56-(y<hangEnd(N||0)+20?hang:0))n--
