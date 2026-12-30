@@ -455,11 +455,12 @@ function draw(cv,i,d,art,frame=false){
  }
  const show=art&&!frame
 
+ const TAG_TOP=1311 // top edge of the edition tag
  // Inside edge of the border. The edition tag is part of this one line, so frame and tag are a single piece.
  const tagLabel=()=>extra?extra.label:kinds[i].toUpperCase()
  function tagHalf(){c.save();c.font='bold 36px '+FONT.display;c.letterSpacing='7px';const h=(c.measureText(tagLabel()).width-7)/2+30;c.restore();return h}
  function inside(t,r,h){
-  const L=t,E=W-t,B=H-t,a=1311-(t-FRAME.rim.width),o=t-FRAME.rim.width,f=h+o*.6
+  const L=t,E=W-t,B=H-t,a=TAG_TOP-(t-FRAME.rim.width),o=t-FRAME.rim.width,f=h+o*.6
   c.moveTo(L+r,L);c.arcTo(E,L,E,L+r,r);c.arcTo(E,B,E-r,B,r)
   c.arcTo(500+f+34,B,500+f,a,14);c.arcTo(500+f,a,500,a,10);c.arcTo(500-f,a,500-f-34,B,10);c.arcTo(500-f-34,B,L+r,B,14)
   c.arcTo(L,B,L,B-r,r);c.arcTo(L,L,L+r,L,r);c.closePath()
@@ -498,11 +499,11 @@ function draw(cv,i,d,art,frame=false){
 
  // Small print: game and copyright on the left, set and collector number on the right. Each side has room for about 20 letters.
  function smallPrint(put){
-  const Y=FRAME.plate.footer-15,big='bold 25px '+FONT.display,small='bold 18px '+FONT.body
+  const Y=FRAME.plate.footer-9,big='bold 25px '+FONT.display,small='bold 18px '+FONT.body
   put(PRINT.game,70,Y,big,'left');c.font=big;put(PRINT.mark,72+c.measureText(PRINT.game).width,Y-7,'bold 15px '+FONT.display,'left')
-  put(['©',PRINT.year,PRINT.company].filter(Boolean).join(' '),70,Y+24,small,'left')
+  put(['©',PRINT.year,PRINT.company].filter(Boolean).join(' '),70,Y+22,small,'left')
   if(set&&!frame)put(set,930,Y,'bold 23px '+FONT.display,'right')
-  if(serial&&!frame)put(serial,930,Y+24,small,'right')
+  if(serial&&!frame)put(serial,930,Y+22,small,'right')
  }
 
  // Edition tag lettering. The tag itself is part of the border.
@@ -566,7 +567,7 @@ function draw(cv,i,d,art,frame=false){
  // Full art: the same header, rows and box sit straight on the art. Lettering is dark on pale art and ivory on dark art.
  function somniCard(){
   const metal=(stops=RIM.gold.stops)=>{const g=c.createLinearGradient(0,0,W,H);stops.forEach((k,n)=>g.addColorStop(n/(stops.length-1),k));return g} // the same light as the border, so joined pieces read as one
-  let artEnd=0 // where a Basic's art box stops; the move panel starts right there
+  let artEnd=0 // where the art box, or the gold bar under it, stops; the move panel starts right there
   const EDGE_IN=FRAME.rim.width-2,joins=[] // joins: [top, height] of every bar that runs into the border
   const {left:x,top,right:r,bottom,row:rh,box}=FRAME.window,w=r-x,full=i===0||broken||z&&d.framed===false,NX=240,IV='#fff6e6',INK='#17131c'
   const fd=n=>'bold '+n+'px '+FONT.display,fb=(n,q='bold ')=>q+n+'px '+FONT.body,flat=type?FLAT[type]:'#ddd3c0',deep=type?DEEP[type]:'#3b3340',lab=full?null:mixed(flat,'#ffffff',.3)
@@ -695,13 +696,13 @@ function draw(cv,i,d,art,frame=false){
       c.save();c.shadowColor='#000a';c.shadowBlur=10;c.shadowOffsetY=4;c.fillStyle=metal(broken?['#f2f3ff','#55566e','#c9cce6','#3a3a4e','#a9adc8']:RIM.gold.stops);flag(-1);c.fill();c.restore();c.strokeStyle=broken?'#0b0a12':RIM.gold.line;c.lineWidth=1.5;flag(-1);c.stroke();c.fillStyle=cloth;flag(4.5);c.fill()
       put(rule,L+F+12,base,small(n),'left',low)
      }else{ // a gold bar from border to border, lettered like the edition tag
-      const T2=T-6;c.save();c.shadowColor='#0008';c.shadowBlur=8;c.shadowOffsetY=3;c.fillStyle=metal();c.fillRect(EDGE_IN,T2,W-2*EDGE_IN,B-T2);c.restore();c.fillStyle=RIM.gold.line;c.fillRect(EDGE_IN,T2,W-2*EDGE_IN,2.5);c.fillRect(EDGE_IN,B-2.5,W-2*EDGE_IN,2.5);joins.push([T2+2.5,B-T2-5])
+      const T2=T-6;c.save();c.shadowColor='#0008';c.shadowBlur=8;c.shadowOffsetY=3;c.fillStyle=metal();c.fillRect(EDGE_IN,T2,W-2*EDGE_IN,B-T2);c.restore();c.fillStyle=RIM.gold.line;c.fillRect(EDGE_IN,T2,W-2*EDGE_IN,2.5);c.fillRect(EDGE_IN,B-2.5,W-2*EDGE_IN,2.5);joins.push([T2+2.5,B-T2-5]);artEnd=B
       c.fillStyle=cloth;flag(6);c.fill();c.strokeStyle=RIM.gold.line;c.lineWidth=2.5;c.stroke();words(rule,L+F+13,small(n),'#2a1705')
      }
      icon(c,type,L+34,m,.38);words(name,L+59,fd(n),'#fff6e6')
      y+=q.h+gap;return}
     const what=q.kind||!q.title?'':MOVE.attack.includes(q.title)?'attack':MOVE.block.includes(q.title)?'block':''
-    if(!full&&!panel){panel=true;const rest=blocks.slice(j);up=basic?Math.max(0,y-artEnd):0;rect(x-12,y-up,w+24,up+rest.reduce((n,k)=>n+k.h,0)+gap*(rest.length-1),mixed(type?DEEP[type]:'#222222','#000000',.35)+'8c')} // framed: one quiet panel holds every move. On a Basic it runs up to the line under the art. Full art needs none.
+    if(!full&&!panel){panel=true;const from=Math.min(y,artEnd||y);rect(x-12,from,w+24,TAG_TOP-from,mixed(type?DEEP[type]:'#222222','#000000',.35)+'8c')} // framed: one quiet panel holds every move. It runs from the line under the art (or a Zeitgeist's gold bar) down to the edition tag, with no gaps. Full art needs none.
     const y0=y;y+=q.pad||0;let ty=y+44
     if(!q.kind&&q.title){ // the move's name on a strip of night sky, like the end of the Resolve banner. The lit icon tells the kind: gold sword for an attack, silver shield for a block
      const A=what==='attack',hh=62,X=x+14,Y=y+12,m=Y+hh/2,ic=what?78:18,wide=()=>{c.font=fd(n);return c.measureText(q.title).width};let n=44;while(n>26&&wide()+ic+22>w-40-q.n*56-(y<hangEnd(N||0)+20?hang:0))n--
