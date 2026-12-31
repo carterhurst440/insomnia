@@ -567,7 +567,6 @@ function draw(cv,i,d,art,frame=false){
  // Full art: the same header, rows and box sit straight on the art. Lettering is dark on pale art and ivory on dark art.
  function somniCard(){
   const metal=(stops=RIM.gold.stops)=>{const g=c.createLinearGradient(0,0,W,H);stops.forEach((k,n)=>g.addColorStop(n/(stops.length-1),k));return g} // the same light as the border, so joined pieces read as one
-  let artEnd=0 // where the art box, or the gold bar under it, stops; the move panel starts right there
   const EDGE_IN=FRAME.rim.width-2,joins=[] // joins: [top, height] of every bar that runs into the border
   const {left:x,top,right:r,bottom,row:rh,box}=FRAME.window,w=r-x,full=i===0||broken||z&&d.framed===false,NX=240,IV='#fff6e6',INK='#17131c'
   const fd=n=>'bold '+n+'px '+FONT.display,fb=(n,q='bold ')=>q+n+'px '+FONT.body,flat=type?FLAT[type]:'#ddd3c0',deep=type?DEEP[type]:'#3b3340',lab=full?null:mixed(flat,'#ffffff',.3)
@@ -603,8 +602,7 @@ function draw(cv,i,d,art,frame=false){
     if(d.holo)foil(c,0,0,W,H)}
   }else{
    rect(0,0,W,H,type?BODY[type]:'#57505f');c.save();c.globalAlpha=.6;c.drawImage(wash(),0,0);c.restore()
-   artEnd=bot+7
-   ;((x,w)=>{ // the art runs from border to border. A Basic has a darker line above and below it, a Zeitgeist has gold
+   ;((x,w)=>{ // a Zeitgeist's art runs from border to border; a Basic's sits in a square box with a darker line. The rest of the card is one color, top to bottom
    if(z){c.fillStyle='#00000070';c.fillRect(x-7,top-7,w+14,bot-top+7)}else{c.beginPath();c.rect(x-7,top-7,w+14,bot-top+14);c.fillStyle=type?mixed(DEEP[type],'#000000',.3):'#00000070';c.fill()}
    c.save();c.beginPath();c.rect(x,top,w,bot-top);c.clip();const h=bot-top
    const fill=(a,zoom=1,X=.5,Y=.5,contain)=>{const k=Math[contain?'min':'max'](w/a.width,h/a.height)*zoom,aw=a.width*k,ah=a.height*k,run=n=>contain?Math.max(800,Math.abs(n)):Math.abs(n);c.drawImage(a,x+(w-aw)/2+(.5-X)*run(aw-w),top+(h-ah)/2+(.5-Y)*run(ah-h),aw,ah)}
@@ -619,7 +617,7 @@ function draw(cv,i,d,art,frame=false){
     if(d.holo)foil(c,x,top,w,h)
     else if(z&&show){const t=document.createElement('canvas');t.width=W;t.height=H;const u=t.getContext('2d');u.drawImage(c.canvas,0,0);foil(u,x,top,w,h);c.save();c.globalAlpha=.6;c.drawImage(t,x,top,w,h,x,top,w,h);c.restore()}} // a Zeitgeist's art always has a light holo; the foil printing is stronger
    c.restore()
-   })(FRAME.rim.width-3,W-2*FRAME.rim.width+6)
+   })(z?FRAME.rim.width-3:x-5,z?W-2*FRAME.rim.width+6:w+10)
    const rail=(Y,h2)=>{c.save();c.shadowColor='#0008';c.shadowBlur=8;c.shadowOffsetY=3;c.fillStyle=metal(rim.stops);c.fillRect(EDGE_IN,Y,W-2*EDGE_IN,h2);c.restore();if(z){c.fillStyle=rim.line;c.fillRect(EDGE_IN,Y,W-2*EDGE_IN,2.5);c.fillRect(EDGE_IN,Y+h2-2.5,W-2*EDGE_IN,2.5)}joins.push([Y+(z?2.5:.5),h2-(z?5:1)])}
    if(z)rail(top-7,13)
   }
@@ -684,7 +682,7 @@ function draw(cv,i,d,art,frame=false){
    if(full&&!frame){const up=rowTop-90,pal=low===INK,k=!pal?mixed(DEEP[type]||'#111111','#000000',.72):d.yearBehind?'#e4dac9':type?mixed(mixed(TYPES[type].color,'#b9b4b8',.62),'#ffffff',.35):'#f1e8da',g=c.createLinearGradient(0,up,0,H)
     for(const [u,o] of pal?[[0,'00'],[.24,'98'],[.6,'c4'],[1,'dc']]:[[0,'00'],[.24,'86'],[.6,'b0'],[1,'d0']])g.addColorStop(u,k+o);c.fillStyle=g;c.fillRect(0,up,W,H-up)} // full art melts softly behind the words
    if(full&&epithet&&!behind&&(!z||broken))put(epithet,x,rowTop-16,fb(31,'italic bold '),'left',low) // on full art it sits lower, clear of the character's face
-   let y=rowTop;let panel=false
+   let y=rowTop
    blocks.forEach((q,j)=>{
     if(q.kind==='power'){
      const [name,rule]=POWER[type],own=TYPES[type].color,small=n=>'italic bold '+(n-3)+'px '+FONT.body,wide=(t,f)=>{c.font=f;return c.measureText(t).width},tip=24,L=full?x-4:x-7
@@ -696,13 +694,12 @@ function draw(cv,i,d,art,frame=false){
       c.save();c.shadowColor='#000a';c.shadowBlur=10;c.shadowOffsetY=4;c.fillStyle=metal(broken?['#f2f3ff','#55566e','#c9cce6','#3a3a4e','#a9adc8']:RIM.gold.stops);flag(-1);c.fill();c.restore();c.strokeStyle=broken?'#0b0a12':RIM.gold.line;c.lineWidth=1.5;flag(-1);c.stroke();c.fillStyle=cloth;flag(4.5);c.fill()
       put(rule,L+F+12,base,small(n),'left',low)
      }else{ // a gold bar from border to border, lettered like the edition tag
-      const T2=T-6;c.save();c.shadowColor='#0008';c.shadowBlur=8;c.shadowOffsetY=3;c.fillStyle=metal();c.fillRect(EDGE_IN,T2,W-2*EDGE_IN,B-T2);c.restore();c.fillStyle=RIM.gold.line;c.fillRect(EDGE_IN,T2,W-2*EDGE_IN,2.5);c.fillRect(EDGE_IN,B-2.5,W-2*EDGE_IN,2.5);joins.push([T2+2.5,B-T2-5]);artEnd=B
+      const T2=T-6;c.save();c.shadowColor='#0008';c.shadowBlur=8;c.shadowOffsetY=3;c.fillStyle=metal();c.fillRect(EDGE_IN,T2,W-2*EDGE_IN,B-T2);c.restore();c.fillStyle=RIM.gold.line;c.fillRect(EDGE_IN,T2,W-2*EDGE_IN,2.5);c.fillRect(EDGE_IN,B-2.5,W-2*EDGE_IN,2.5);joins.push([T2+2.5,B-T2-5])
       c.fillStyle=cloth;flag(6);c.fill();c.strokeStyle=RIM.gold.line;c.lineWidth=2.5;c.stroke();words(rule,L+F+13,small(n),'#2a1705')
      }
      icon(c,type,L+34,m,.38);words(name,L+59,fd(n),'#fff6e6')
      y+=q.h+gap;return}
     const what=q.kind||!q.title?'':MOVE.attack.includes(q.title)?'attack':MOVE.block.includes(q.title)?'block':''
-    if(!full&&!panel){panel=true;const from=Math.min(y,artEnd||y);rect(0,from,W,H-from,mixed(type?DEEP[type]:'#222222','#000000',.35)+'8c')} // framed: everything below the art (or a Zeitgeist's gold bar) is one darker shade, border to border, behind the moves and the small print. Full art needs none.
     const y0=y;y+=q.pad||0;let ty=y+44
     if(!q.kind&&q.title){ // the move's name on a brush stroke of night sky: rough where the brush lands, running dry at the end. Gold sword and gold letters for an attack, silver shield and silver letters for a block
      const A=what==='attack',hh=62,X=x+14,Y=y+12,m=Y+hh/2,ic=what?80:26,wide=()=>{c.font=fd(n);return c.measureText(q.title).width};let n=44;while(n>26&&wide()+ic+30>w-40-q.n*56-(y<hangEnd(N||0)+20?hang:0))n--
