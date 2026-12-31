@@ -41,6 +41,7 @@ const FRAME=lock({
  first:{art:[0,0,1000,1400]},
  // Used by Novelty, Mythic and Distorted.
  plate:{left:212,name:118,size:76,room:540,type:170,title:1068,text:1124,origin:1096,end:1290,footer:1343},
+ picture:{left:146,right:854,top:234,edge:14}, // a Basic's framed picture: narrower than the words, so it hangs clear of the Resolve banner
  window:{left:84,top:222,right:916,bottom:872,box:1296}, // the window ends here on every framed card. It only rises further when the words need more room
  zeit:{art:[24,146,952,864],panel:1002,rules:[1094,1211],footer:1296},
  tall:{art:[24,24,952,1352],panel:1002,rules:[1094,1211],footer:1296}
@@ -602,8 +603,12 @@ function draw(cv,i,d,art,frame=false){
     if(d.holo)foil(c,0,0,W,H)}
   }else{
    rect(0,0,W,H,type?BODY[type]:'#57505f');c.save();c.globalAlpha=.6;c.drawImage(wash(),0,0);c.restore()
-   ;((x,w)=>{ // a Zeitgeist's art runs from border to border; a Basic's sits in a square box with a darker line. The rest of the card is one color, top to bottom
-   if(z){c.fillStyle='#00000070';c.fillRect(x-7,top-7,w+14,bot-top+7)}else{c.beginPath();c.rect(x-7,top-7,w+14,bot-top+14);c.fillStyle=type?mixed(DEEP[type],'#000000',.3):'#00000070';c.fill()}
+   ;((x,w,top,bot)=>{ // a Zeitgeist's art runs from border to border; a Basic's sits in a picture frame. The rest of the card is one color, top to bottom
+   if(z){c.fillStyle='#00000070';c.fillRect(x-7,top-7,w+14,bot-top+7)}else{ // a Basic's picture frame: ivory molding with a dark line on both sides, lifted off the card
+    const e=FRAME.picture.edge,dark=type?mixed(DEEP[type],'#000000',.3):'#241f2b',ring=(o,k)=>{c.fillStyle=k;c.fillRect(x-o,top-o,w+2*o,bot-top+2*o)}
+    c.save();c.shadowColor='#000a';c.shadowBlur=20;c.shadowOffsetY=8;ring(e+3,dark);c.restore();ring(e,'#fff6e6')
+    c.fillStyle='#00000024';c.beginPath();c.moveTo(x-e,bot+e);c.lineTo(x+w+e,bot+e);c.lineTo(x+w+e,top-e);c.lineTo(x+w,top);c.lineTo(x+w,bot);c.lineTo(x,bot);c.closePath();c.fill() // shaded sides, so it reads as a beveled edge
+    ring(4,dark)}
    c.save();c.beginPath();c.rect(x,top,w,bot-top);c.clip();const h=bot-top
    const fill=(a,zoom=1,X=.5,Y=.5,contain)=>{const k=Math[contain?'min':'max'](w/a.width,h/a.height)*zoom,aw=a.width*k,ah=a.height*k,run=n=>contain?Math.max(800,Math.abs(n)):Math.abs(n);c.drawImage(a,x+(w-aw)/2+(.5-X)*run(aw-w),top+(h-ah)/2+(.5-Y)*run(ah-h),aw,ah)}
    if(!show&&!(basic&&d.flat&&!frame))c.clearRect(x,top,w,h) // a frame or overlay export keeps the window open
@@ -611,13 +616,13 @@ function draw(cv,i,d,art,frame=false){
     rect(x,top,w,h,flat)
     if(basic&&d.flat&&d.scene)fill(d.scene)
     else if(type&&(basic&&d.flat||d.mode==='contain')){c.fillStyle=c.strokeStyle=shade(flat,deep);PATTERN[type](c)}
-    if(show&&basic&&d.flat){const [sx,sy,sw,sh]=bounds(art),k=Math.min((w-60-(N?76:0))/sw,(h-30)/sh)*(d.zoom||1),fw=sw*k,fh=sh*k // a cut-out character
-     c.shadowColor='#0007';c.shadowBlur=18;c.shadowOffsetY=8;c.drawImage(art,sx,sy,sw,sh,500-(N?34:0)-fw/2+(.5-(d.x??.5))*800,top+h/2-fh/2+(.5-(d.y??.5))*800,fw,fh);c.shadowColor='transparent'}
+    if(show&&basic&&d.flat){const [sx,sy,sw,sh]=bounds(art),k=Math.min((w-60)/sw,(h-30)/sh)*(d.zoom||1),fw=sw*k,fh=sh*k // a cut-out character
+     c.shadowColor='#0007';c.shadowBlur=18;c.shadowOffsetY=8;c.drawImage(art,sx,sy,sw,sh,500-fw/2+(.5-(d.x??.5))*800,top+h/2-fh/2+(.5-(d.y??.5))*800,fw,fh);c.shadowColor='transparent'}
     else if(show)fill(art,d.zoom,d.x,d.y,d.mode==='contain')
     if(d.holo)foil(c,x,top,w,h)
     else if(z&&show){const t=document.createElement('canvas');t.width=W;t.height=H;const u=t.getContext('2d');u.drawImage(c.canvas,0,0);foil(u,x,top,w,h);c.save();c.globalAlpha=.6;c.drawImage(t,x,top,w,h,x,top,w,h);c.restore()}} // a Zeitgeist's art always has a light holo; the foil printing is stronger
    c.restore()
-   })(z?FRAME.rim.width-3:x-5,z?W-2*FRAME.rim.width+6:w+10)
+   })(...z?[FRAME.rim.width-3,W-2*FRAME.rim.width+6,top,bot]:[FRAME.picture.left,FRAME.picture.right-FRAME.picture.left,FRAME.picture.top,bot-FRAME.picture.edge])
    const rail=(Y,h2)=>{c.save();c.shadowColor='#0008';c.shadowBlur=8;c.shadowOffsetY=3;c.fillStyle=metal(rim.stops);c.fillRect(EDGE_IN,Y,W-2*EDGE_IN,h2);c.restore();if(z){c.fillStyle=rim.line;c.fillRect(EDGE_IN,Y,W-2*EDGE_IN,2.5);c.fillRect(EDGE_IN,Y+h2-2.5,W-2*EDGE_IN,2.5)}joins.push([Y+(z?2.5:.5),h2-(z?5:1)])}
    if(z)rail(top-7,13)
   }
