@@ -176,6 +176,10 @@ const cardSet=[
   ability:'Doodle',text:'Margin draws something small, and it comes to life.',
   ability2:'Origin',text2:'A bored child drew on the lesson instead of writing it.',
   character:true,art:'cards/margin-basic-character.webp'},
+ {id:'spore-basic-forest',template:'basic',status:'draft',name:'Spore',type:'Hallucination',aura:'10',power:[3,4],title:'The Wandering Inkcap',
+  ability:'Second Sight',text:'Spore brings familiar patterns to life, distracting opponents with convincing illusions.',
+  ability2:'Deep Breath',text2:'The trees breathe in. Nobody notices until they breathe out.',
+  art:'cards/spore-basic-forest.webp',crop:{fit:'cover',y:.60}},
  {id:'spore-genesis',template:'genesis',status:'draft',name:'Spore',type:'Hallucination',aura:'10',power:[3,4],title:'Circa 7,000 BCE',
   ability:'Second Sight',text:'Spore brings familiar patterns to life, distracting opponents with convincing illusions.',
   ability2:'Origin',text2:'Someone watched the forest breathe while wide awake.',
@@ -210,10 +214,6 @@ const waitingForArt=[
   ability:'Fixed Star',text:'Aster’s star never moves. Allies who follow it cannot be lost or led astray.',
   ability2:'Star Sight',text2:'Aster sees by the star in its crescent. Nothing can hide in the dark.',
   character:true,art:'cards/aster-basic-character.webp',crop:{fit:'cover'}},
- {id:'spore-basic-character',template:'basic',status:'draft',name:'Spore',type:'Hallucination',aura:'10',power:[3,4],title:'The Wandering Inkcap',
-  ability:'Second Sight',text:'Spore brings familiar patterns to life, distracting opponents with convincing illusions.',
-  ability2:'Deep Breath',text2:'The trees breathe in. Nobody notices until they breathe out.',
-  character:true,art:'cards/spore-basic-character.webp',crop:{fit:'cover'}},
 ]
 for(const o of cardSet)o.set||='Ancient'
 for(const o of cardSet){const all=cardSet.filter(x=>x.set===o.set);o.serial=[all.indexOf(o)+1,all.length].map(k=>String(k).padStart(3,'0')).join(' / ')}
