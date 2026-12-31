@@ -179,7 +179,7 @@ const cardSet=[
  {id:'spore-basic-forest',template:'basic',status:'draft',name:'Spore',type:'Hallucination',aura:'10',power:[3,4],title:'The Wandering Inkcap',
   ability:'Second Sight',text:'Spore brings familiar patterns to life, distracting opponents with convincing illusions.',
   ability2:'Deep Breath',text2:'The trees breathe in. Nobody notices until they breathe out.',
-  art:'cards/spore-basic-forest.webp',crop:{fit:'cover',y:.77}},
+  art:'cards/spore-basic-forest.webp',crop:{fit:'cover',y:.83}},
  {id:'spore-genesis',template:'genesis',status:'draft',name:'Spore',type:'Hallucination',aura:'10',power:[3,4],title:'Circa 7,000 BCE',
   ability:'Second Sight',text:'Spore brings familiar patterns to life, distracting opponents with convincing illusions.',
   ability2:'Origin',text2:'Someone watched the forest breathe while wide awake.',
