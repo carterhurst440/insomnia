@@ -701,25 +701,24 @@ function draw(cv,i,d,art,frame=false){
      y+=q.h+gap;return}
     const what=q.kind||!q.title?'':MOVE.attack.includes(q.title)?'attack':MOVE.block.includes(q.title)?'block':''
     const y0=y;y+=q.pad||0;let ty=y+44
-    if(!q.kind&&q.title){ // the move's name on a brush stroke of metal paint: uneven where the brush lands, running dry at the end. Gold paint, sword and letters for an attack; silver paint, shield and letters for a block
-     const A=what==='attack',hh=62,X=x+14,Y=y+12,m=Y+hh/2,ic=what?80:26,wide=()=>{c.font=fd(n);return c.measureText(q.title).width};let n=44;while(n>26&&wide()+ic+30>w-40-q.n*56-(y<hangEnd(N||0)+20?hang:0))n--
+    if(!q.kind&&q.title){ // the move's name in gold for an attack or silver for a block, beside a sword or shield inside one loop of a paintbrush in the same metal
+     const A=what==='attack',hh=62,X=x+14,Y=y+12,m=Y+hh/2,ic=what?97:4,wide=()=>{c.font=fd(n);return c.measureText(q.title).width};let n=44;while(n>26&&wide()+ic+10>w-40-q.n*56-(y<hangEnd(N||0)+20?hang:0))n--
      const W2=ic+wide()+30,ramp=(x0,y0,x1,y1,L)=>{const g=c.createLinearGradient(x0,y0,x1,y1);L.forEach(([u,k])=>g.addColorStop(u,k));return g}
-     const px=20,py=26,K=2,SW=W2+px+210,SH=hh+py*2,my=SH/2,sky=document.createElement('canvas');sky.width=Math.ceil(SW*K);sky.height=SH*K;const q3=sky.getContext('2d');q3.scale(K,K)
-     let sd=j*97+q.title.length*31+7;const sd0=sd,R=()=>(sd=sd*16807%2147483647)/2147483647,fade=(x0,x1,L)=>{const g=q3.createLinearGradient(x0,0,x1,0);L.forEach(([u,al])=>g.addColorStop(u,'rgba(0,0,0,'+al+')'));return g}
-     const wob=v=>.5+.27*Math.sin(v*.26+sd0%7)+.16*Math.sin(v*.71+sd0%11)+.07*Math.sin(v*1.7+sd0%5),land=v=>.5+.27*Math.sin(v*.17+sd0%9)+.15*Math.sin(v*.47+sd0%6) // where each bristle runs out, and where it first touches down
-     for(let v=py-1;v<py+hh+1;v+=1){const e=(v-py+1)/(hh+2),lip=Math.min(1,Math.min(e,1-e)*7),len=wob(v)*(R()*.1+.95),x0=px-11+land(v)*15+(1-lip)*9,xe=px+W2-20+len*125*(.5+.5*lip);q3.fillStyle=fade(x0,xe,[[0,0],[5/(xe-x0),1],[Math.max(.1,1-(46+len*50)/(xe-x0)),1],[1,0]]);q3.fillRect(x0,v,xe-x0,1.5)} // bristles
-     q3.globalCompositeOperation='destination-out';for(let k=0;k<6;k++){const v=py+7+(k+R()*.6)*(hh-12)/6,x0=px+W2*(.9+R()*.1),l3=70+R()*60;q3.fillStyle=fade(x0,x0+l3,[[0,0],[.5,.45],[1,.8]]);q3.fillRect(x0,v,l3,1.4+R()*1.4)} // a few dry gaps at the tail
-     q3.globalCompositeOperation='source-in';const ng=q3.createLinearGradient(px,0,px+W2+60,SH);(A?[[0,'#c4851b'],[.25,'#efc555'],[.5,'#d1962a'],[.75,'#f5d988'],[1,'#d8a033']]:what?[[0,'#8d9db0'],[.25,'#dde5ed'],[.5,'#a8b5c6'],[.75,'#f0f4f8'],[1,'#b4c0ce']]:[[0,'#1b1546'],[1,'#0d0b20']]).forEach(([u,k])=>ng.addColorStop(u,k));q3.fillStyle=ng;q3.fillRect(0,0,SW,SH)
-     q3.globalCompositeOperation='source-atop';for(let k=0;k<16;k++){const v=py+2+(k+R()*.7)*(hh-4)/16,x1=px-10+R()*W2*.4,l=W2*.5+R()*W2*.6,t=k%2,h=A?t?'#fff0bd':'#8a5610':t?'#ffffff':'#64748a';q3.globalAlpha=.1+R()*.16;const lg=q3.createLinearGradient(x1,0,x1+l,0);lg.addColorStop(0,h+'00');lg.addColorStop(.4,h);lg.addColorStop(1,h+'00');q3.fillStyle=lg;q3.fillRect(x1,v,l,1.6+R()*2.2)} // soft brush marks
-     q3.globalAlpha=1;{const e=q3.createLinearGradient(0,py,0,py+hh);e.addColorStop(0,'#ffffff4a');e.addColorStop(.22,'#ffffff00');e.addColorStop(.72,'#00000000');e.addColorStop(1,'#00000048');q3.fillStyle=e;q3.fillRect(0,0,SW,SH)} // lit from above
-     c.drawImage(sky,X-px,Y-py,SW,SH)
-     if(what){c.save();c.translate(X+39,m);c.lineJoin=c.lineCap='round';const path=new Path2D(A?'M-5.5 8V-19L0-27 5.5-19V8Z M-14 8H14V13.5H-14Z M-3 13.5H3V23H-3Z M-5 22H5V27H-5Z':'M0-25C6-20 13-18.5 20-18.5 21.5 5 14 19 0 26-14 19-21.5 5-20-18.5-13-18.5-6-20 0-25Z')
+     if(what){const K=2,D=130,o=D/2,cy=m-3,pot=document.createElement('canvas');pot.width=pot.height=D*K;const q3=pot.getContext('2d');q3.scale(K,K);q3.translate(o,o);q3.rotate(-.5+(j%2)*.35);q3.lineCap='round'
+      let sd=j*97+q.title.length*31+7;const R=()=>(sd=sd*16807%2147483647)/2147483647,ph=sd%7,edge=t=>1+.035*Math.sin(t*3+ph)+.025*Math.sin(t*7+ph*2)+.012*Math.sin(t*17+ph)
+      const loop=(r0,t0,t1,wd,al)=>{q3.globalAlpha=al;q3.lineWidth=wd;q3.beginPath();for(let t=t0;t<=t1;t+=.05){const k=r0*edge(t);q3.lineTo(k*Math.cos(t),k*Math.sin(t))}q3.stroke()}
+      for(let n=0;n<11;n++)loop(33+n*.95,-2.6+n*.03+R()*.12,3+R()*.55-Math.abs(n-5)*.04,1.5,1) // one loop of the brush, left a little open
+      q3.globalAlpha=1;q3.setTransform(K,0,0,K,0,0);q3.globalCompositeOperation='source-in';const ng=q3.createLinearGradient(14,10,D-14,D-10);(A?[[0,'#c4851b'],[.3,'#f3cf69'],[.52,'#d1962a'],[.75,'#f5d988'],[1,'#c98e22']]:[[0,'#8d9db0'],[.3,'#e6ecf2'],[.52,'#a8b5c6'],[.75,'#f0f4f8'],[1,'#9fadbf']]).forEach(([u,k])=>ng.addColorStop(u,k));q3.fillStyle=ng;q3.fillRect(0,0,D,D)
+      q3.globalCompositeOperation='source-atop';q3.translate(o,o);for(let n=0;n<16;n++){const t0=R()*6.3;q3.strokeStyle=n%2?(A?'#fff0bd':'#ffffff'):(A?'#8a5610':'#64748a');loop(8+n*2.3,t0,t0+1+R()*2,1.4+R()*1.6,.16+R()*.2)} // bristle marks
+      const g=c.createRadialGradient(X+38,cy,0,X+38,cy,38);g.addColorStop(0,'#0b0818a0');g.addColorStop(.8,'#0b081880');g.addColorStop(1,'#0b081800');c.fillStyle=g;c.fillRect(X-4,cy-42,84,84) // dark center
+      c.save();c.shadowColor='#0007';c.shadowBlur=6;c.shadowOffsetY=2;c.drawImage(pot,X+38-o*.93,cy-o*.93,D*.93,D*.93);c.restore()}
+     if(what){c.save();c.translate(X+38,m-3);c.scale(.88,.88);c.lineJoin=c.lineCap='round';const path=new Path2D(A?'M-5.5 8V-19L0-27 5.5-19V8Z M-14 8H14V13.5H-14Z M-3 13.5H3V23H-3Z M-5 22H5V27H-5Z':'M0-25C6-20 13-18.5 20-18.5 21.5 5 14 19 0 26-14 19-21.5 5-20-18.5-13-18.5-6-20 0-25Z')
       if(A){c.rotate(p/4);c.scale(.98,.98)}
       c.strokeStyle=A?'#2e1802':'#111c30';c.lineWidth=7;c.fillStyle=ramp(-14,-24,14,24,A?[[0,'#fffbe0'],[.45,'#ffd45e'],[1,'#ee9f1f']]:[[0,'#ffffff'],[.5,'#dfe9f4'],[1,'#9db4cf']]);c.stroke(path);c.fill(path)
       c.lineWidth=2.2;c.strokeStyle=A?'#a8650a':'#5f7a9a';c.beginPath();if(A){c.moveTo(0,-19);c.lineTo(0,6)}else{c.moveTo(0,-17);c.lineTo(0,17);c.moveTo(-13,-3);c.lineTo(13,-3)}c.stroke();c.restore()}
-     const by=m+n*.32;c.save();c.font=fd(n);c.textAlign='left';c.lineJoin='round';{const k=A?'#2e1802':what?'#111c30':'#0b0818';c.shadowColor=k;c.shadowBlur=9;c.strokeStyle=k;c.lineWidth=8;c.strokeText(q.title,X+ic,by);c.strokeText(q.title,X+ic,by);c.shadowColor='transparent'}
+     const by=m+n*.32;c.save();c.font=fd(n);c.textAlign='left';c.lineJoin='round';{const k=A?'#2e1802':what?'#111c30':'#0b0818';c.shadowColor=k;c.shadowBlur=6;c.strokeStyle=k;c.lineWidth=6;c.strokeText(q.title,X+ic,by);c.strokeText(q.title,X+ic,by);c.shadowColor='transparent'}
      c.fillStyle=c.strokeStyle=what?ramp(0,by-n*.72,0,by+n*.12,A?[[0,'#fff8dc'],[.45,'#ffe07a'],[1,'#f7b844']]:[[0,'#ffffff'],[.5,'#eef3f9'],[1,'#c3d1e2']]):'#fff6e6';c.lineWidth=1.8;c.strokeText(q.title,X+ic,by);c.fillText(q.title,X+ic,by);c.restore()
-     const z=46;for(let k=0;k<q.n;k++)die(r-14-z/2-(q.n-1-k)*56,y+37,z,[5,3,6,2,4,1][(k+j*2)%6],[-.13,.1,-.06,.16,-.1,.07][(k+j)%6]);ty=y+113}
+     const z=46;for(let k=0;k<q.n;k++)die(r-14-z/2-(q.n-1-k)*56,y+37,z,[5,3,6,2,4,1][(k+j*2)%6],[-.13,.1,-.06,.16,-.1,.07][(k+j)%6]);ty=y+122}
     for(const line of q.lines){let X=q.kind==='story'?500-hang/2-(line.reduce((n,k)=>n+k[1],0)+(line.length-1)*L*.26)/2:x+14;for(const [word,len,f] of line){put(word,X,ty-3,f,'left',full?low:f.startsWith('bold')?lab:IV,q.kind?1:.92);X+=len+L*.26}ty+=LH}
     y=y0+q.h+gap})
   }
