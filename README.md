@@ -118,6 +118,8 @@ A realm symbol below it shows where the Somni can exist: Somnia, Earth or both. 
 - `Site/fonts/` holds the card fonts (Fraunces, Lora, and Archivo for the giant years), so a card looks the same on every device.
 - Longer text shrinks slightly first. Very long text then starts higher, by up to 196 px, and past that the Cards tab shows a warning. The name never moves.
 
+**Basics need a painted scene.** A Basic with only the cut-out character on a pattern is not in the set. Lapse, Tuck, Aster and Spore wait in `waitingForArt` in `Site/cards.js` until they have one.
+
 **Editions:** the Cards tab groups cards as Basic, Zeitgeist and Genesis, with a switch for the finishes each one is printed in. One record in `Site/cards.js` covers every finish. `window` sets how a full-art Zeitgeist picture is cropped inside the framed window. A Basic can use a transparent cut-out of the character instead of a painted scene (`character: true`). It stands in front of its own background (`scene`), or its type's locked pattern (`PATTERN`) until there is one: Daydream wisps, Lucid grid, Hallucination warped rings, Nightmare closing jaws, Fantasy diamonds, Slumber quilt and moons, Wonder sunburst, Dread sinking lines. When a Somni has a painted Basic too, the cut-out is kept as alternate art (`alternate: true`).
 
 **To add a card:** save the art, without text or borders, in `Site/cards/`, then add a record to `cards.js`. Use `status: 'draft'` until it is approved. The build stops if a dream type, template or art file is wrong.
