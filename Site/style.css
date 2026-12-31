@@ -202,3 +202,11 @@ section[id]{scroll-margin-top:16px}
 .facts b{display:block}
 .pixel{flex:1;min-width:0;margin:0;background:#fcf1df;border:1px solid #e8ddc9;border-radius:14px;padding:10px 5px 12px;text-align:center;font:15px Georgia}.pixel img{display:block;width:128px;height:128px;margin:0 auto 6px;image-rendering:pixelated}@media(min-width:700px){.pixel img{width:192px;height:192px}}
 @media(max-width:699px) and (min-resolution:3dppx){.sprite .px:not(.fine){width:85.333px;height:85.333px}}
+
+/* Character sheets on the Somni page */
+.sheets{margin-top:48px}.sheets>div{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:18px}
+.sheets figure{margin:0;background:#fffdf8;border:1px solid var(--line);border-radius:14px;padding:12px}
+.sheets button{display:block;width:100%;padding:0;border:0;background:#fff;border-radius:8px;overflow:hidden;min-height:180px;visibility:hidden}.sheets .done button{visibility:visible;min-height:0}
+.sheets img{display:block;width:100%;height:auto}
+.sheets figcaption{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;padding:12px 4px 2px}.sheets figcaption b{font:21px/1.2 Georgia}
+.sheets .failed figcaption::after{content:'This sheet could not be drawn. Reload to try again.';font-size:13px;color:#576577}

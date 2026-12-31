@@ -44,7 +44,10 @@ function render(){
  const groups=[...new Set(origins.map(o=>o.group))]
  const sheet=groups.map(group=>`<section class="group"><h2>${group}</h2>${origins.filter(o=>o.group===group).map(o=>`<details class="idea" data-group="${group}"><summary><b>${o.name}</b><span>${o.dream}</span></summary><div class="detail">${types(o)}${originBody(o)}${mainIds.includes(o.id)?'<p><a href="#somni/'+o.id+'">Meet '+o.name+' →</a></p>':''}</div></details>`).join('')}</section>`).join('')
  const ideas=`<section id="ideas" class="page"><div class="intro"><small>Story and inspiration</small><h1>Ideas</h1></div><nav class="chips" aria-label="Ideas sections"><a href="#lore">Lore</a><a href="#dreams">Dream ideas</a></nav><section id="lore">${world}</section><section id="dreams"><h2>Dream ideas</h2><p>100 dream tropes and human experiences, plus ${reserve.length} character sketches outside the main cast.</p><div class="filters enhanced"><input type="search" placeholder="Search dreams, names, triggers…" aria-label="Search ideas"><select aria-label="Idea group"><option value="">All ideas</option>${[...groups,'Character sketches'].map(k=>'<option>'+k+'</option>').join('')}</select></div><p id="empty" hidden>No matching ideas.</p>${sheet}<section class="group"><h2>Character sketches</h2>${notes}</section></section></section>`
- const home=`<section class="page" id="somni"><div class="bar"><h1>Somni</h1><small>Story cast &nbsp; / &nbsp; ${leads.length}</small></div><div class="roster">${roster}</div></section>`
+ // Character sheets: the browser draws them from these lists (sheets.js)
+ const sheetOf=(kind,title,file,list)=>`<figure data-kind="${kind}" data-sheet='${JSON.stringify(list)}'><button data-preview="${file}" aria-label="Enlarge ${title}"><img alt="${title}"></button><figcaption><b>${title}</b><a class="download" download="${file}" hidden>Download PNG</a></figcaption></figure>`
+ const sheets=`<section class="sheets" id="sheets"><h2>Character sheets</h2><div>${sheetOf('art','All characters','Insomnia-Characters.png',leads.filter(o=>illustrations(o).length).map(o=>({name:o.name,art:illustrations(o).map(v=>`assets/${v.key}.webp`)})))}${sheetOf('pixel','All pixel sprites','Insomnia-Sprites.png',leads.map(o=>({name:o.name,art:[o.id,o.id+'-z'].filter(k=>spriteFiles.includes(k+'.png')).map(k=>`assets/sprites/${k}.png`)})).filter(o=>o.art.length).sort((a,b)=>b.art.length-a.art.length))}</div><noscript><p class="note">The sheets are drawn in the browser. Turn on JavaScript to see them.</p></noscript></section>`
+ const home=`<section class="page" id="somni"><div class="bar"><h1>Somni</h1><small>Story cast &nbsp; / &nbsp; ${leads.length}</small></div><div class="roster">${roster}</div>${sheets}</section>`
  const page=(id,html)=>'<section id="'+id+'" class="page">'+html+'</section>'
  return {somni:home,ideas,...Object.fromEntries(leads.map((o,i)=>['somni/'+o.id,profiles[i]])),game:page('game',game),brand:page('brand',brandPage),cards:page('cards',cardsPage)}
 }
@@ -89,7 +92,7 @@ for(const o of cardSet){
 const parts=vm.runInNewContext(['cast','roster','chronology','atlas','forms','timeline','types','canon','lore','game','brand','cards-page'].map(k=>read(k+'.js')).join('\n')+'\n;('+render.toString()+')()',{palette,cardSet,spriteFiles:fs.readdirSync('assets/sprites')})
 const pathFor=id=>id==='somni'?'index.html':id.replace('/','-')+'.html'
 const sections={lore:'ideas.html#lore'}
-const scripts={cards:'<script src="card-engine.js"></script>\n<script src="cards.js"></script>\n<script src="cards-view.js"></script>'}
+const scripts={somni:'<script src="sheets.js"></script>',cards:'<script src="card-engine.js"></script>\n<script src="cards.js"></script>\n<script src="cards-view.js"></script>'}
 for(const [id,part] of Object.entries(parts)){
  const nav=id.split('/')[0],deckPage=id.startsWith('somni/')&&part.includes('class="cards deck"')
  if(deckPage)scripts[id]='<script src="card-engine.js"></script>\n<script src="cards.js"></script>\n<script src="profile-cards.js"></script>'
