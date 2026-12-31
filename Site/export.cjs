@@ -92,10 +92,10 @@ for(const o of cardSet){
 const parts=vm.runInNewContext(['cast','roster','chronology','atlas','forms','timeline','types','canon','lore','game','brand','cards-page'].map(k=>read(k+'.js')).join('\n')+'\n;('+render.toString()+')()',{palette,cardSet,spriteFiles:fs.readdirSync('assets/sprites')})
 const pathFor=id=>id==='somni'?'index.html':id.replace('/','-')+'.html'
 const sections={lore:'ideas.html#lore'}
-const scripts={somni:'<script src="sheets.js"></script>',cards:'<script src="card-engine.js"></script>\n<script src="cards.js"></script>\n<script src="cards-view.js"></script>'}
+const scripts={somni:'<script src="sheets.js"></script>',cards:'<script src="card-engine.js"></script>\n<script src="hires.js"></script>\n<script src="cards.js"></script>\n<script src="cards-view.js"></script>'}
 for(const [id,part] of Object.entries(parts)){
  const nav=id.split('/')[0],deckPage=id.startsWith('somni/')&&part.includes('class="cards deck"')
- if(deckPage)scripts[id]='<script src="card-engine.js"></script>\n<script src="cards.js"></script>\n<script src="profile-cards.js"></script>'
+ if(deckPage)scripts[id]='<script src="card-engine.js"></script>\n<script src="hires.js"></script>\n<script src="cards.js"></script>\n<script src="profile-cards.js"></script>'
  const page=read('template.html').replace('<!--content-->',()=>part.replace(/<a href="#(somni\/[^"]+)">(.*?)<\/a>/g,(m,key,text)=>parts[key]?m:text)) // no link to a Somni outside the main cast
   .replace('<!--scripts-->',()=>scripts[id]||'')
   .replace('<link rel="stylesheet" href="style.css">',m=>id==='cards'||deckPage?m+'\n<link rel="stylesheet" href="fonts.css">':m)

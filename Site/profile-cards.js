@@ -17,5 +17,5 @@
   if(!b.dataset.url){seen.unobserve(b);await render(b);if(!b.dataset.url)return}
   const large=viewer.querySelector('img'),link=viewer.querySelector('a'),label=b.querySelector('img').alt
   large.src=link.href=b.dataset.url;large.alt=label;large.className='';link.download=b.dataset.name
-  viewer.querySelector('strong').textContent=label;viewer.showModal()})})
+  viewer.querySelector('strong').textContent=label;viewer.showModal();HiRes.link(link,()=>job(b),b.dataset.url,large)})})
 })()

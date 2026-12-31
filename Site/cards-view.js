@@ -44,7 +44,7 @@
   if(!b.dataset.url){seen.unobserve(b);await render(b);if(!b.dataset.url)return} // tapped before it was drawn
   const large=viewer.querySelector('img'),link=viewer.querySelector('a'),label=b.querySelector('img').alt
   large.src=link.href=b.dataset.url;large.alt=label;large.className='';large.style.background='';link.download=b.dataset.name
-  viewer.querySelector('strong').textContent=label;viewer.showModal()}})
+  viewer.querySelector('strong').textContent=label;viewer.showModal();HiRes.link(link,()=>job(b),b.dataset.url,large)}})
  const tabs=[...all('[role=tab]')],panel=t=>document.getElementById(t.getAttribute('aria-controls'))
  const finishBar=document.querySelector('[data-finish]').parentNode
  const syncFinish=t=>{const id=t.id.slice(4),has=FINISHES[id];finishBar.hidden=!has;if(has)all('[data-finish]').forEach(b=>{b.hidden=!has.includes(b.dataset.finish);if(b.dataset.finish==='Framed')b.textContent=id==='genesis'?'Standard':'Framed';b.setAttribute('aria-pressed',b.dataset.finish===finishOf(id))})}
@@ -60,6 +60,21 @@
   all('#library .chapter').forEach(d=>d.hidden=![...d.querySelectorAll('figure')].some(open))
   tabs.forEach(t=>{const n=[...panel(t).querySelectorAll('figure')].filter(f=>open(f)&&!f.closest('.chapter')).length;t.querySelector('small').textContent=n;panel(t).querySelector('.none').hidden=n>0})
   all('[data-card]').forEach(t=>{seen.unobserve(t);seen.observe(t)})}) // redraws each card as it comes into view
+ // Packs print-size cards into one ZIP: the open edition, or every card. Uses the finish picked above.
+ const pack=document.querySelector('.pack'),status=pack.querySelector('p'),save=pack.querySelector('a'),packers=[...pack.querySelectorAll('button')]
+ let packed
+ packers.forEach(b=>b.onclick=async()=>{
+  const tab=tabs.find(t=>t.getAttribute('aria-selected')==='true'),one=b.dataset.pack==='edition',finish=choice.finish
+  const cards=[...(one?panel(tab):document.getElementById('library')).querySelectorAll('[data-card]')].filter(c=>!one||!c.closest('figure').hidden)
+  if(!cards.length){status.textContent='No cards in this edition have that finish.';return}
+  const files=[],failed=[];packers.forEach(x=>x.disabled=true);save.hidden=true;if(packed)URL.revokeObjectURL(packed)
+  for(const [n,c] of cards.entries()){
+   status.textContent=`Drawing card ${n+1} of ${cards.length}. Keep this page open.`
+   try{const now=choice.finish;choice.finish=finish;const ready=job(c);choice.finish=now;const [i,d,art,name]=await ready;files.push([name+'.png',await HiRes.png(i,d,art)])}catch(e){console.error(e);failed.push(c.querySelector('img').alt)}}
+  try{const z=await HiRes.zip(files);save.href=packed=URL.createObjectURL(z);save.download=`Insomnia-${one?tab.id.slice(4):'all'}-cards.zip`;save.textContent=`Save ZIP · ${Math.max(1,Math.round(z.size/1e6))} MB`;save.hidden=false
+   status.textContent=`${files.length} cards ready.`+(failed.length?` Could not draw: ${failed.join(', ')}.`:'')}
+  catch(e){console.error(e);status.textContent='This device ran out of room. Try one edition at a time.'}
+  packers.forEach(x=>x.disabled=false)})
  for(const key of ['type','era','realm','length'])all('[data-'+key+']').forEach(b=>b.onclick=()=>{
   choice[key]=b.dataset[key]
   all('[data-'+key+']').forEach(x=>x.setAttribute('aria-pressed',x===b))
