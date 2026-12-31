@@ -713,7 +713,7 @@ function draw(cv,i,d,art,frame=false){
      q3.globalCompositeOperation='source-in';const ng=q3.createLinearGradient(px,0,px+W2,SH);[[0,'#0d0a1c'],[.45,'#1b1546'],[.75,'#120e2c'],[1,'#0d0b20']].forEach(([u,k])=>ng.addColorStop(u,k));q3.fillStyle=ng;q3.fillRect(0,0,SW,SH)
      q3.globalCompositeOperation='source-atop';for(const [u,v,z,k,al] of [[px+W2*.62,my-22,120,'#7a5fe0','58'],[px+W2*.98,my+14,100,'#3f86d8','50']]){const g=q3.createRadialGradient(u,v,0,u,v,z);g.addColorStop(0,k+al);g.addColorStop(1,k+'00');q3.fillStyle=g;q3.fillRect(0,0,SW,SH)}
      for(let k=0;k<SW/3.4;k++){const u=px-8+R()*(SW-px+8),v=py+R()*hh,z=R(),quiet=Math.abs(v-my)<21&&u>px+12&&u<px+W2-14;q3.globalAlpha=(.25+.6*R())*(quiet?.12:1);q3.fillStyle=k%5?'#ffffff':'#ffe7b0';q3.beginPath();if(z>.94&&!quiet)for(let t=0;t<8;t++){const e=t%2?1.3:6.5;q3.lineTo(u+e*Math.sin(p*t/4),v+e*Math.cos(p*t/4))}else q3.arc(u,v,.6+z*1.1,0,7);q3.fill()} // stars keep off the words
-     c.drawImage(sky,X-px,Y-py,SW,SH)
+     c.save();c.globalAlpha=.6;c.drawImage(sky,X-px,Y-py,SW,SH);c.restore() // see-through, so the card's color comes up into the night
      if(what){c.save();c.translate(X+39,m);c.lineJoin=c.lineCap='round';const path=new Path2D(A?'M-5.5 8V-19L0-27 5.5-19V8Z M-14 8H14V13.5H-14Z M-3 13.5H3V23H-3Z M-5 22H5V27H-5Z':'M0-25C6-20 13-18.5 20-18.5 21.5 5 14 19 0 26-14 19-21.5 5-20-18.5-13-18.5-6-20 0-25Z')
       if(A){c.rotate(p/4);c.scale(.98,.98)}
       c.strokeStyle=A?'#3a2004':'#14233a';c.lineWidth=5;c.fillStyle=ramp(-14,-24,14,24,A?[[0,'#fffbe0'],[.45,'#ffd45e'],[1,'#ee9f1f']]:[[0,'#ffffff'],[.5,'#dfe9f4'],[1,'#9db4cf']]);c.stroke(path);c.fill(path)
