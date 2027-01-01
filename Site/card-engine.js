@@ -532,7 +532,7 @@ function draw(cv,i,d,art,frame=false){
  // Which moves are attacks and which are blocks, by title. Read from the story text, not final.
  const MOVE={attack:['Sky Dive','Sky Tide','Silent Strike','One Wingbeat','Instigate','Rift','Let Go','Bottomless','Keep Pace','Nowhere to Run','Devour','Hellmouth','Star Sight','Permeate','Critical Mass','Ink Blot','Deep Breath'],
   block:['Make Believe','Double Sight','Stay Awhile','Standstill','Rewind','Loose String','No Harm Done','Gentle Appetite','Tuck In','One Ear Up','Homeward','Fixed Star','Follow the Star','Disperse','Reconstitute','Doodle','Second Sight','Round Again']}
- // Resolve: a banner on the right, the twin of the suit banner. The type color sinks into a starry night. One numbered moon per point, counted from the top,
+ // Resolve: a banner on the right, the twin of the suit banner. It is painted as a night sky, matching the brush stroke behind the dice. One numbered moon per point, counted from the top,
  // so the lowest moon left is the Resolve left. The moons change color every five: white, gold, then ice blue. On a Distorted card the banner is torn and shows the old type color below.
  // The places are the same on every card, so a longer banner always means more Resolve. The right side of the cloth is tucked under the border, so it hangs flush against it.
  const HANG={left:884,right:977,first:82,step:92,most:12,room:70},hangY=k=>HANG.first+k*HANG.step,
@@ -548,14 +548,16 @@ function draw(cv,i,d,art,frame=false){
    const ty=hangY(Math.max(1,Math.floor(N/2)))-57,tear=[[L-6,ty+6],[L+9,ty+20],[L+19,ty+4],[L+31,ty+26],[L+43,ty+7],[L+54,ty+17],[R+6,ty-6]],line=()=>tear.forEach(q=>c.lineTo(...q))
    c.save();c.beginPath();c.moveTo(L-6,-20);line();c.lineTo(R+6,-20);c.closePath();c.shadowColor='#000c';c.shadowBlur=9;c.shadowOffsetY=5;c.fillStyle=col;c.fill();c.shadowColor='transparent';c.beginPath();line();c.strokeStyle='#fff6e6';c.lineWidth=3;c.lineJoin='round';c.stroke();c.restore()
   }else{
-   const night=nature==='Wonder'?'#1d1238':mixed(col,'#0b0e2c',.88),g=c.createLinearGradient(0,31,0,e+30);[[0,col],[.3,col],[.68,nature==='Wonder'?'#8a3a3c':mixed(col,night,.6)],[1,night]].forEach(q=>g.addColorStop(...q));c.fillStyle=g;c.fillRect(L-9,0,R-L+18,H)
+   // the same night sky as the brush stroke behind the dice, on every dream type
+   const g=c.createLinearGradient(0,31,0,e+30);[[0,'#1b1147'],[.4,'#151449'],[1,'#070a24']].forEach(q=>g.addColorStop(...q));c.fillStyle=g;c.fillRect(L-9,0,R-L+18,H)
+   ;['#8a3fd0','#3f6fe0','#c9479e','#35b6d6'].forEach((k,n,all)=>{for(let Y=70+n*118;Y<e+60;Y+=all.length*118){const X0=n%2?L+14:R-22,q=c.createRadialGradient(X0,Y,0,X0,Y,92);q.addColorStop(0,k+'a0');q.addColorStop(.5,k+'3c');q.addColorStop(1,k+'00');c.fillStyle=q;c.fillRect(L-9,Y-92,R-L+18,184)}})
    let n=11;const rnd=()=>(n=(n*16807)%2147483647)/2147483647;c.fillStyle='#fff'
-   for(let Y=e*.42;Y<e+30;Y+=9){const u=rnd(),v=rnd();c.globalAlpha=Math.min(1,(Y-e*.4)/(e*.5))*(.25+.5*v);c.beginPath();c.arc(L+8+u*(R-L-16),Y,.8+1.2*v,0,7);c.fill()}
+   for(let Y=36;Y<e+30;Y+=5){const u=rnd(),v=rnd();c.globalAlpha=.3+.65*v;c.beginPath();c.arc(L+7+u*(R-L-20),Y,.6+rnd()**3*2,0,7);c.fill()}
    c.globalAlpha=1}
   const f=c.createLinearGradient(L,0,R,0);[[0,'#0006'],[.12,'#fff2'],[.3,'#0000'],[.48,'#0003'],[.64,'#fff2'],[.82,'#0000'],[1,'#0005']].forEach(q=>f.addColorStop(...q));c.fillStyle=f;c.fillRect(L-9,0,R-L+18,H)
   const t=c.createLinearGradient(0,31,0,66);t.addColorStop(0,'#0008');t.addColorStop(1,'#0000');c.fillStyle=t;c.fillRect(L-9,31,R-L+18,35);c.restore()
   for(let k=0;k<N;k++){
-   const n=String(k+1),dark=mixed(col,'#000000',.5),[hi,lo,ink]=MOON[Math.floor(k/5)]
+   const n=String(k+1),dark=broken?mixed(col,'#000000',.5):'#05061c',[hi,lo,ink]=MOON[Math.floor(k/5)]
    c.save();c.translate(X+sway(hangY(k),.3)+1,hangY(k));c.save();c.rotate(-.3);c.scale(1.22,1.22);c.beginPath();c.arc(0,0,25,p*.3,p*1.7);c.arc(8.9,0,21.3,p*1.62,p*.38,true);c.closePath()
    c.lineJoin='round';c.shadowColor='#000a';c.shadowBlur=6;c.shadowOffsetY=3;c.strokeStyle=dark;c.lineWidth=3;c.stroke();c.shadowColor='transparent'
    const m=c.createLinearGradient(-20,-20,20,20);m.addColorStop(0,hi);m.addColorStop(1,lo);c.fillStyle=m;c.fill();c.restore()
