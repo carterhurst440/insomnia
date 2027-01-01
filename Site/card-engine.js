@@ -525,7 +525,7 @@ function draw(cv,i,d,art,frame=false){
   const [,pre,num,suf]=/^(\D*)([\d,]+)\s*(.*)$/.exec(meta)||[0,'',meta,''],big=/\d/.test(num)?large:words
   return [[pre.trim(),small],[num,big],...(/ – /.test(' '+suf+' ')?[[suf.split('–')[0].trim(),small],['–',big*.6],[suf.split('–')[1].trim(),big]]:[[suf,small]])].filter(q=>q[0]).map(([w,z])=>[w.toUpperCase(),z])
  }
- // Type power: every Somni of a type shares one, and it wakes only as a Zeitgeist (a Distorted Somni keeps its own for good). It sits right under the art, above the attacks: symbol and name on a pointed label in the type's color, rule in italics beside it. A framed card sets it in a gold bar that joins the border; full art keeps only the gold-edged label. The full wording is on the Game tab (game.js), so change both.
+ // Type power: every Somni of a type shares one, and it wakes only as a Zeitgeist (a Distorted Somni keeps its own for good). It sits right under the art, above the attacks: symbol and name on a stroke of paint in the type's color, rule in italics beside it. A framed card sets it in a gold bar that joins the border; full art keeps only the gold-edged label. The full wording is on the Game tab (game.js), so change both.
  const POWER={Nightmare:['Paralysis','Its rival cannot block.'],Hallucination:['Trade Places','Your turn: swap for a Hallucination in hand.'],Dread:['It’s Getting Closer','One more die each turn, up to three.'],
   Slumber:['Deep Sleep','Each block brings back two moons.'],Lucid:['Take Control','Turn one die up or down by one.'],Wonder:['And Then Some','Every 6 adds another die.'],
   Daydream:['Head in the Clouds','The first two strikes miss.'],Fantasy:['Make Believe','Use any attack you have on deck.']},POWER_H=54
@@ -656,6 +656,18 @@ function draw(cv,i,d,art,frame=false){
   const shield=(X,Y,k,f,e)=>{c.save();c.translate(X,Y);c.scale(k,k);const q=new Path2D('M0-24Q10-17 20-18 22 12 0 25-22 12-20-18-10-17 0-24Z');if(e){c.lineJoin='round';c.strokeStyle=e;c.lineWidth=7/k;c.stroke(q)}c.fillStyle=f;c.fill(q);c.restore()}
   // Dice and minimum Aura at the top right, beside the Resolve banner. d.power is [dice, Resolve]. Dread gains dice as a battle goes on, so its number carries a plus. STATS picks the design: numbers (straight on the card) or corner (a fold of the border).
   // One loose brush stroke of night sky behind the dice count. Bristles of different lengths are joined into one shape, then the sky is painted inside it.
+  // A stroke of suit-colored paint behind a type power's name. R is half its height.
+  function suitStroke(a,b,Y,R,k){
+   let s=61;const rnd=()=>(s=s*16807%2147483647)/2147483647,bow=X=>Y+1.5-((X-a)/(b-a))*3,path=new Path2D()
+   const hair=(v,x0,x1,t)=>{const up=[],low=[];for(let n=0;n<=14;n++){const u=n/14,X=x0+(x1-x0)*u,w=Math.min(1,u*7+.15,(1-u)*9+.12),q=bow(X)+v*R*(.9+.1*Math.sin(u*p))+Math.sin(X/33+v*6)*.9;up.push([X,q-t*w]);low.unshift([X,q+t*w])}
+    const o=new Path2D();up.concat(low).forEach((q,n)=>n?o.lineTo(...q):o.moveTo(...q));o.closePath();path.addPath(o)}
+   for(let n=0;n<36;n++){const v=-1+2*n/35,e=Math.abs(v)**2.4;hair(v,a+rnd()*9+e*9,b-rnd()*20-e*14,1.3+rnd()*1.1)}
+   for(let n=0;n<7;n++){const v=(rnd()*2-1)*1.1;hair(v,a-9*rnd(),a+40+rnd()*60,.8);hair(v*.85,b-60-50*rnd(),b+9*rnd(),.8)}
+   c.save();c.shadowColor='#000000b0';c.shadowBlur=6;c.shadowOffsetY=3;c.fillStyle=k;c.fill(path);c.restore()
+   c.save();c.clip(path);const g=c.createLinearGradient(0,Y-R,0,Y+R);g.addColorStop(0,mixed(k,'#ffffff',.14));g.addColorStop(.45,k);g.addColorStop(1,mixed(k,'#000000',.24));c.fillStyle=g;c.fillRect(a-30,Y-R-12,b-a+70,2*R+24)
+   for(let n=0;n<30;n++){const v=rnd()*2-1,x0=a+rnd()*(b-a)*.6,x1=x0+70+rnd()*150;c.beginPath();for(let X=x0;X<x1;X+=10)c.lineTo(X,bow(X)+v*R*.95);c.strokeStyle=n%2?'#000000':'#ffffff';c.globalAlpha=n%2?.17:.15;c.lineWidth=.9+rnd()*1.5;c.stroke()} // bristle marks in the wet paint
+   c.restore()
+  }
   function nightStroke(a,b,Y){
    let s=29;const rnd=()=>(s=s*16807%2147483647)/2147483647,mid=(a+b)/2,bow=X=>Y+6-((X-a)/(b-a))*13-Math.sin((X-a)/(b-a)*p)*5
    const path=new Path2D(),hair=(v,x0,x1,t)=>{const up=[],low=[];for(let n=0;n<=14;n++){const u=n/14,X=x0+(x1-x0)*u,k=Math.min(1,u*5+.12,(1-u)*6+.1),q=bow(X)+v*51*(.86+.14*Math.sin(u*p))+Math.sin(X/31+v*7)*1.3;up.push([X,q-t*k]);low.unshift([X,q+t*k])}
@@ -708,14 +720,12 @@ function draw(cv,i,d,art,frame=false){
      const [name,rule]=POWER[type],own=TYPES[type].color,small=n=>'italic bold '+(n-3)+'px '+FONT.body,wide=(t,f)=>{c.font=f;return c.measureText(t).width},tip=24,L=full?x-4:x-7
      let n=36;while(n>21&&L+wide(name,fd(n))+134+wide(rule,small(n))>r-6-hang)n--
      const F=72+wide(name,fd(n))+tip,T=full?y:y-13,B=full?y+50:y+q.h-3,m=(T+B)/2,base=m+n*.34,words=(t,X,f,k)=>{c.save();c.font=f;c.textAlign='left';c.fillStyle=k;c.fillText(t,X,base);c.restore()}
-     const flag=o=>{c.beginPath();c.moveTo(L+o,T+o);c.lineTo(L+F-tip-o*.5,T+o);c.lineTo(L+F-o*1.35,m);c.lineTo(L+F-tip-o*.5,B-o);c.lineTo(L+o,B-o);c.closePath()}
-     const cloth=c.createLinearGradient(0,T,0,B);cloth.addColorStop(0,mixed(own,'#ffffff',.1));cloth.addColorStop(1,mixed(own,'#000000',.2))
-     if(full){ // a pointed label edged in gold (silver on a Distorted card), the rule loose beside it
-      c.save();c.shadowColor='#000a';c.shadowBlur=10;c.shadowOffsetY=4;c.fillStyle=metal(broken?['#f2f3ff','#55566e','#c9cce6','#3a3a4e','#a9adc8']:RIM.gold.stops);flag(-1);c.fill();c.restore();c.strokeStyle=broken?'#0b0a12':RIM.gold.line;c.lineWidth=1.5;flag(-1);c.stroke();c.fillStyle=cloth;flag(4.5);c.fill()
+     if(full){ // the name on a stroke of suit-colored paint, the rule loose beside it
+      suitStroke(L-4,L+F-2,m,(B-T)/2+3,own)
       put(rule,L+F+12,base,small(n),'left',low)
      }else{ // a gold bar from border to border, lettered like the edition tag
       const T2=T-6;c.save();c.shadowColor='#0008';c.shadowBlur=8;c.shadowOffsetY=3;c.fillStyle=metal();c.fillRect(EDGE_IN,T2,W-2*EDGE_IN,B-T2);c.restore();c.fillStyle=RIM.gold.line;c.fillRect(EDGE_IN,T2,W-2*EDGE_IN,2.5);c.fillRect(EDGE_IN,B-2.5,W-2*EDGE_IN,2.5);joins.push([T2+2.5,B-T2-5])
-      c.fillStyle=cloth;flag(6);c.fill();c.strokeStyle=RIM.gold.line;c.lineWidth=2.5;c.stroke();words(rule,L+F+13,small(n),'#2a1705')
+      suitStroke(L-4,L+F-2,(T2+B)/2,(B-T2)/2-5,own);words(rule,L+F+13,small(n),'#2a1705')
      }
      icon(c,type,L+34,m,.38);words(name,L+59,fd(n),'#fff6e6')
      y+=q.h+gap;return}
