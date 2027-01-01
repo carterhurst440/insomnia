@@ -563,8 +563,8 @@ function draw(cv,i,d,art,frame=false){
    c.save();c.translate(X+sway(hangY(k),.3)+1,hangY(k));c.save();c.rotate(-.3);c.scale(1.22,1.22);c.beginPath();c.arc(0,0,25,p*.3,p*1.7);c.arc(8.9,0,21.3,p*1.62,p*.38,true);c.closePath()
    c.lineJoin='round';c.shadowColor='#000a';c.shadowBlur=6;c.shadowOffsetY=3;c.strokeStyle=dark;c.lineWidth=edge?6:3;c.stroke();c.shadowColor='transparent';if(edge){c.strokeStyle=edge;c.lineWidth=2.6;c.stroke()}
    const m=c.createLinearGradient(-20,-22,8,24);shine.forEach((q,n)=>m.addColorStop(n/(shine.length-1),q));c.fillStyle=m;c.fill();c.restore()
-   c.font='bold '+(n.length>1?31:39)+'px '+FONT.display;c.textAlign='center';const q=c.measureText(n),y=(q.actualBoundingBoxAscent-q.actualBoundingBoxDescent)/2
-   c.lineJoin='round';c.strokeStyle=dark;c.lineWidth=4;c.strokeText(n,8,y);c.fillStyle=ink;c.fillText(n,8,y);c.restore()
+   c.font='bold '+(n.length>1?23:27)+'px '+FONT.display;c.textAlign='center';const q=c.measureText(n),y=(q.actualBoundingBoxAscent-q.actualBoundingBoxDescent)/2
+   c.lineJoin='round';c.strokeStyle=dark;c.lineWidth=3.5;c.strokeText(n,8,y);c.fillStyle=ink;c.fillText(n,8,y);c.restore()
   }
  }
 
