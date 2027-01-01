@@ -533,10 +533,12 @@ function draw(cv,i,d,art,frame=false){
  const MOVE={attack:['Sky Dive','Sky Tide','Silent Strike','One Wingbeat','Instigate','Rift','Let Go','Bottomless','Keep Pace','Nowhere to Run','Devour','Hellmouth','Star Sight','Permeate','Critical Mass','Ink Blot','Deep Breath'],
   block:['Make Believe','Double Sight','Stay Awhile','Standstill','Rewind','Loose String','No Harm Done','Gentle Appetite','Tuck In','One Ear Up','Homeward','Fixed Star','Follow the Star','Disperse','Reconstitute','Doodle','Second Sight','Round Again']}
  // Resolve: a banner on the right, the twin of the suit banner. It is painted as a night sky, matching the brush stroke behind the dice. One numbered moon per point, counted from the top,
- // so the lowest moon left is the Resolve left. The moons change color every five: white, gold, then ice blue. On a Distorted card the banner is torn and shows the old type color below.
+ // so the lowest moon left is the Resolve left. The moons are the color of the card's border, so they also name the edition. On a Distorted card the banner is torn and shows the old type color below.
  // The places are the same on every card, so a longer banner always means more Resolve. The right side of the cloth is tucked under the border, so it hangs flush against it.
  const HANG={left:884,right:977,first:82,step:92,most:12,room:70},hangY=k=>HANG.first+k*HANG.step,
-  MOON=[['#ffffff','#fff3dc','#fff6e6'],['#ffe28a','#f7b733','#ffd466'],['#c4f3ff','#6fcdf5','#9fe4ff']], // top light, bottom light, number
+  // moons match the card's border: shine is the metal from top left to bottom right, ink the number, edge the outline
+  MOON={white:{shine:['#ffffff','#fffaf0','#f3ead8'],ink:'#fff9ee'},silver:{shine:['#ffffff','#8996a3','#eef3f7','#6f7c89'],ink:'#cfd9e2'},gold:{shine:['#fff6c8','#f2bd3f','#ffe590','#c98817'],ink:'#ffd466'},
+   distorted:{shine:['#7d82ab','#15141d','#3b3c53','#050408'],ink:'#dfe2fa',edge:'#d5d9f5'},novelty:{shine:['#ff8fc7','#ffc46b','#fff08a','#8ff0a8','#7fd4ff','#b79bff'],ink:'#ffffff'},mythic:{shine:['#4a42ad','#100d38','#2a2168'],ink:'#ffe39a',edge:'#f0c765'}},
   hangEnd=N=>N?hangY(N-1)+74:0
  function resolveBanner(N){
   const L=HANG.left,R=HANG.right,X=(L+W-FRAME.rim.width)/2,e=hangY(N-1)+46,col=type?TYPES[type].color:'#7d7588'
@@ -557,10 +559,10 @@ function draw(cv,i,d,art,frame=false){
   const f=c.createLinearGradient(L,0,R,0);[[0,'#0006'],[.12,'#fff2'],[.3,'#0000'],[.48,'#0003'],[.64,'#fff2'],[.82,'#0000'],[1,'#0005']].forEach(q=>f.addColorStop(...q));c.fillStyle=f;c.fillRect(L-9,0,R-L+18,H)
   const t=c.createLinearGradient(0,31,0,66);t.addColorStop(0,'#0008');t.addColorStop(1,'#0000');c.fillStyle=t;c.fillRect(L-9,31,R-L+18,35);c.restore()
   for(let k=0;k<N;k++){
-   const n=String(k+1),dark=broken?mixed(col,'#000000',.5):'#05061c',[hi,lo,ink]=MOON[Math.floor(k/5)]
+   const n=String(k+1),dark=broken?mixed(col,'#000000',.5):'#05061c',{shine,ink,edge}=MOON[basic?'white':i===0?'silver':broken?'distorted':extra?d.special:'gold']
    c.save();c.translate(X+sway(hangY(k),.3)+1,hangY(k));c.save();c.rotate(-.3);c.scale(1.22,1.22);c.beginPath();c.arc(0,0,25,p*.3,p*1.7);c.arc(8.9,0,21.3,p*1.62,p*.38,true);c.closePath()
-   c.lineJoin='round';c.shadowColor='#000a';c.shadowBlur=6;c.shadowOffsetY=3;c.strokeStyle=dark;c.lineWidth=3;c.stroke();c.shadowColor='transparent'
-   const m=c.createLinearGradient(-20,-20,20,20);m.addColorStop(0,hi);m.addColorStop(1,lo);c.fillStyle=m;c.fill();c.restore()
+   c.lineJoin='round';c.shadowColor='#000a';c.shadowBlur=6;c.shadowOffsetY=3;c.strokeStyle=dark;c.lineWidth=edge?6:3;c.stroke();c.shadowColor='transparent';if(edge){c.strokeStyle=edge;c.lineWidth=2.6;c.stroke()}
+   const m=c.createLinearGradient(-20,-22,8,24);shine.forEach((q,n)=>m.addColorStop(n/(shine.length-1),q));c.fillStyle=m;c.fill();c.restore()
    c.font='bold '+(n.length>1?31:39)+'px '+FONT.display;c.textAlign='center';const q=c.measureText(n),y=(q.actualBoundingBoxAscent-q.actualBoundingBoxDescent)/2
    c.lineJoin='round';c.strokeStyle=dark;c.lineWidth=4;c.strokeText(n,8,y);c.fillStyle=ink;c.fillText(n,8,y);c.restore()
   }
@@ -747,7 +749,7 @@ function draw(cv,i,d,art,frame=false){
   }
   if(N)resolveBanner(N)
   smallPrint((t,X,Y,f,al)=>put(t,X,Y,f,al,full?low:IV,.9))
-  border();if(joins.length){c.save();c.fillStyle=metal(rim.stops);for(const [Y,h2] of joins)for(const X of [FRAME.rim.width-5,W-FRAME.rim.width-7])c.fillRect(X,Y,12,h2);c.restore()}
+  border();if(joins.length){c.save();c.fillStyle=metal(rim.stops);for(const [Y,h2] of joins)for(const X of [FRAME.rim.width-5,W-FRAME.rim.width-7])if(X<500||Y>hangEnd(N)-20)c.fillRect(X,Y,12,h2);c.restore()}
   editionTag();if(STATS==='corner'&&!frame)stats((d.power||[]).map(x=>String(x??'').trim()))
   return fits
  }
