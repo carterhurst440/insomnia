@@ -606,9 +606,10 @@ function draw(cv,i,d,art,frame=false){
   }else{
    rect(0,0,W,H,type?BODY[type]:'#57505f');c.save();c.globalAlpha=.6;c.drawImage(wash(),0,0);c.restore()
    ;((x,w,top,bot)=>{ // a Zeitgeist's art runs from border to border; a Basic's sits in a picture frame. The rest of the card is one color, top to bottom
-   if(z){c.fillStyle='#00000070';c.fillRect(x-7,top-7,w+14,bot-top+7)}else{ // a Basic's picture frame: ivory molding with a dark line on both sides, lifted off the card
+   if(z){c.fillStyle='#00000070';c.fillRect(x-7,top-7,w+14,bot-top+7)}else{ // a Basic's picture frame: molding in a deep shade of the type color with a dark line on both sides, lifted off the card
     const e=FRAME.picture.edge,dark=type?mixed(DEEP[type],'#000000',.3):'#241f2b',ring=(o,k)=>{c.fillStyle=k;c.fillRect(x-o,top-o,w+2*o,bot-top+2*o)}
-    c.save();c.shadowColor='#000a';c.shadowBlur=20;c.shadowOffsetY=8;ring(e+3,dark);c.restore();ring(e,'#fff6e6')
+    c.save();c.shadowColor='#000a';c.shadowBlur=20;c.shadowOffsetY=8;ring(e+3,dark);c.restore();ring(e,type?mixed(DEEP[type],BODY[type],.45):'#4a4352')
+    c.fillStyle='#ffffff26';c.beginPath();c.moveTo(x-e,bot+e);c.lineTo(x-e,top-e);c.lineTo(x+w+e,top-e);c.lineTo(x+w,top);c.lineTo(x,top);c.lineTo(x,bot);c.closePath();c.fill() // lit sides
     c.fillStyle='#00000024';c.beginPath();c.moveTo(x-e,bot+e);c.lineTo(x+w+e,bot+e);c.lineTo(x+w+e,top-e);c.lineTo(x+w,top);c.lineTo(x+w,bot);c.lineTo(x,bot);c.closePath();c.fill() // shaded sides, so it reads as a beveled edge
     ring(4,dark)}
    c.save();c.beginPath();c.rect(x,top,w,bot-top);c.clip();const h=bot-top
