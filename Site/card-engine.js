@@ -534,12 +534,12 @@ function draw(cv,i,d,art,frame=false){
   block:['Make Believe','Double Sight','Stay Awhile','Standstill','Rewind','Loose String','No Harm Done','Gentle Appetite','Tuck In','One Ear Up','Homeward','Fixed Star','Follow the Star','Disperse','Reconstitute','Doodle','Second Sight','Round Again']}
  // Resolve: a banner on the right, the twin of the suit banner. The type color sinks into a starry night. One numbered moon per point, counted from the top,
  // so the lowest moon left is the Resolve left. The moons change color every five: white, gold, then ice blue. On a Distorted card the banner is torn and shows the old type color below.
- // The places are the same on every card, so a longer banner always means more Resolve. The cloth stays 54 px (3.4 mm) from the cut.
- const HANG={left:879,right:945,first:82,step:92,most:12,room:70},hangY=k=>HANG.first+k*HANG.step,
+ // The places are the same on every card, so a longer banner always means more Resolve. The right side of the cloth is tucked under the border, so it hangs flush against it.
+ const HANG={left:884,right:977,first:82,step:92,most:12,room:70},hangY=k=>HANG.first+k*HANG.step,
   MOON=[['#ffffff','#fff3dc','#fff6e6'],['#ffe28a','#f7b733','#ffd466'],['#c4f3ff','#6fcdf5','#9fe4ff']], // top light, bottom light, number
   hangEnd=N=>N?hangY(N-1)+74:0
  function resolveBanner(N){
-  const L=HANG.left,R=HANG.right,X=(L+R)/2,e=hangY(N-1)+44,col=type?TYPES[type].color:'#7d7588'
+  const L=HANG.left,R=HANG.right,X=(L+W-FRAME.rim.width)/2,e=hangY(N-1)+46,col=type?TYPES[type].color:'#7d7588'
   const sway=(Y,k)=>Math.sin(Y/74+k)*2.4*Math.min(1,Math.max(0,(Y-60)/300))
   const cloth=o=>{c.beginPath();c.moveTo(L+o,-20);for(let Y=0;Y<=e-o*.4;Y+=6)c.lineTo(L+o+sway(Y,0),Y);c.lineTo(X+sway(e,.3),e+30-o*1.5);for(let Y=e-o*.4;Y>=0;Y-=6)c.lineTo(R-o+sway(Y,.6),Y);c.lineTo(R-o,-20);c.closePath()}
   c.save();c.shadowColor='#000b';c.shadowBlur=16;c.shadowOffsetX=-3;c.shadowOffsetY=7;c.fillStyle='#fff6e6';cloth(0);c.fill();c.restore()
@@ -556,11 +556,11 @@ function draw(cv,i,d,art,frame=false){
   const t=c.createLinearGradient(0,31,0,66);t.addColorStop(0,'#0008');t.addColorStop(1,'#0000');c.fillStyle=t;c.fillRect(L-9,31,R-L+18,35);c.restore()
   for(let k=0;k<N;k++){
    const n=String(k+1),dark=mixed(col,'#000000',.5),[hi,lo,ink]=MOON[Math.floor(k/5)]
-   c.save();c.translate(X+sway(hangY(k),.3)+1,hangY(k));c.save();c.rotate(-.3);c.beginPath();c.arc(0,0,25,p*.3,p*1.7);c.arc(8.9,0,21.3,p*1.62,p*.38,true);c.closePath()
+   c.save();c.translate(X+sway(hangY(k),.3)+1,hangY(k));c.save();c.rotate(-.3);c.scale(1.22,1.22);c.beginPath();c.arc(0,0,25,p*.3,p*1.7);c.arc(8.9,0,21.3,p*1.62,p*.38,true);c.closePath()
    c.lineJoin='round';c.shadowColor='#000a';c.shadowBlur=6;c.shadowOffsetY=3;c.strokeStyle=dark;c.lineWidth=3;c.stroke();c.shadowColor='transparent'
    const m=c.createLinearGradient(-20,-20,20,20);m.addColorStop(0,hi);m.addColorStop(1,lo);c.fillStyle=m;c.fill();c.restore()
-   c.font='bold '+(n.length>1?26:32)+'px '+FONT.display;c.textAlign='center';const q=c.measureText(n),y=(q.actualBoundingBoxAscent-q.actualBoundingBoxDescent)/2
-   c.lineJoin='round';c.strokeStyle=dark;c.lineWidth=4;c.strokeText(n,6,y);c.fillStyle=ink;c.fillText(n,6,y);c.restore()
+   c.font='bold '+(n.length>1?31:39)+'px '+FONT.display;c.textAlign='center';const q=c.measureText(n),y=(q.actualBoundingBoxAscent-q.actualBoundingBoxDescent)/2
+   c.lineJoin='round';c.strokeStyle=dark;c.lineWidth=4;c.strokeText(n,8,y);c.fillStyle=ink;c.fillText(n,8,y);c.restore()
   }
  }
 
@@ -655,13 +655,28 @@ function draw(cv,i,d,art,frame=false){
   const sword=(X,Y,k,f,e)=>{c.save();c.translate(X,Y);c.rotate(p/4);c.scale(k,k);const q=new Path2D('M0-26 5-19 5 8-5 8-5-19Z M-13 9H13V14H-13Z M-3 14H3V24H-3Z');if(e){c.lineJoin='round';c.strokeStyle=e;c.lineWidth=7/k;c.stroke(q)}c.fillStyle=f;c.fill(q);c.beginPath();c.arc(0,26,4.5,0,7);c.fill();c.restore()}
   const shield=(X,Y,k,f,e)=>{c.save();c.translate(X,Y);c.scale(k,k);const q=new Path2D('M0-24Q10-17 20-18 22 12 0 25-22 12-20-18-10-17 0-24Z');if(e){c.lineJoin='round';c.strokeStyle=e;c.lineWidth=7/k;c.stroke(q)}c.fillStyle=f;c.fill(q);c.restore()}
   // Dice and minimum Aura at the top right, beside the Resolve banner. d.power is [dice, Resolve]. Dread gains dice as a battle goes on, so its number carries a plus. STATS picks the design: numbers (straight on the card) or corner (a fold of the border).
+  // One loose brush stroke of night sky behind the dice count. Bristles of different lengths are joined into one shape, then the sky is painted inside it.
+  function nightStroke(a,b,Y){
+   let s=29;const rnd=()=>(s=s*16807%2147483647)/2147483647,mid=(a+b)/2,bow=X=>Y+6-((X-a)/(b-a))*13-Math.sin((X-a)/(b-a)*p)*5
+   const path=new Path2D(),hair=(v,x0,x1,t)=>{const up=[],low=[];for(let n=0;n<=14;n++){const u=n/14,X=x0+(x1-x0)*u,k=Math.min(1,u*5+.12,(1-u)*6+.1),q=bow(X)+v*51*(.86+.14*Math.sin(u*p))+Math.sin(X/31+v*7)*1.3;up.push([X,q-t*k]);low.unshift([X,q+t*k])}
+    const o=new Path2D();up.concat(low).forEach((q,n)=>n?o.lineTo(...q):o.moveTo(...q));o.closePath();path.addPath(o)}
+   for(let k=0;k<46;k++){const v=-1+2*k/45,e=Math.abs(v)**2.2;hair(v,a+rnd()*30+e*34,b-rnd()*26-e*22,1.5+rnd()*1.5)}
+   for(let k=0;k<9;k++){const v=(rnd()*2-1)*1.12;hair(v,a-20*rnd(),a+50+rnd()*70,.9);hair(v*.9,b-70*rnd()-30,b+22*rnd(),.9)} // stray bristles
+   c.save();c.clip(path)
+   const g=c.createLinearGradient(a,Y-50,b,Y+50);[[0,'#0a0c2a'],[.35,'#151449'],[.65,'#1b1147'],[1,'#070a24']].forEach(q=>g.addColorStop(...q));c.fillStyle=g;c.fillRect(a-40,Y-80,b-a+80,160)
+   for(const [X,y,R,k] of [[a+46,Y+24,70,'#3f6fe0'],[mid+4,Y-26,80,'#8a3fd0'],[b-38,Y+22,66,'#c9479e'],[mid-34,Y+6,46,'#35b6d6']]){const q=c.createRadialGradient(X,y,0,X,y,R);q.addColorStop(0,k+'a8');q.addColorStop(.5,k+'40');q.addColorStop(1,k+'00');c.fillStyle=q;c.fillRect(a-40,Y-80,b-a+80,160)}
+   for(let k=0;k<26;k++){const v=rnd()*2-1,x0=a+rnd()*(b-a)*.5;c.beginPath();for(let X=x0;X<x0+60+rnd()*90;X+=10)c.lineTo(X,bow(X)+v*48);c.strokeStyle=k%3?'#05061c':'#b9c4ff';c.globalAlpha=k%3?.35:.16;c.lineWidth=1+rnd()*1.6;c.stroke()} // bristle marks in the wet paint
+   c.fillStyle='#fff';for(let k=0;k<70;k++){c.globalAlpha=.35+rnd()*.65;c.beginPath();c.arc(a+rnd()*(b-a),Y-52+rnd()*104,.6+rnd()**3*2.1,0,7);c.fill()}
+   c.globalAlpha=1;for(const [X,y,z] of [[a+28,Y-24,9],[b-30,Y+32,8],[mid-4,Y+37,6]])star(X,y,z,'#fff8df')
+   c.restore()
+  }
   function stats(power,head){
    const fight=power[0]&&power[1]
    const wide=(t,n)=>{c.font=fd(n);return c.measureText(t).width}
    if(STATS==='numbers'){
-    const e=full?head===INK?'#ffffff90':'#0b0812':null
-    if(fight){let X=922-aside;if(type==='Dread'&&z&&!broken){put('+',X,128,fd(62),'right',head);X-=wide('+',62)+1}put(power[0],X,132,fd(82),'right',head);X-=wide(power[0],82)+36;die(X,105,45,5,-.14)}
-    if(stake){const y=fight?180:124,n=fight?34:64,a=wide(stake,n);gold(stake,921-aside-a,y,fd(n));put('MIN AURA',909-aside-a,y-1,fd(20),'right',head)}
+    const was=head,e=full?head===INK?'#ffffff90':'#0b0812':null
+    if(fight){let X=922-aside;const plus=type==='Dread'&&z&&!broken;nightStroke(X-wide(power[0],82)-(plus?wide('+',62)+1:0)-102,aside?HANG.left+14:X+30,104);head=IV;if(type==='Dread'&&z&&!broken){put('+',X,128,fd(62),'right',head);X-=wide('+',62)+1}put(power[0],X,132,fd(82),'right',head);X-=wide(power[0],82)+36;die(X,105,45,5,-.14)}
+    if(stake){head=was;const y=fight?184:124,n=fight?34:64,a=wide(stake,n);gold(stake,921-aside-a,y,fd(n));put('MIN AURA',909-aside-a,y-1,fd(20),'right',head)}
     return}
    const g=c.createLinearGradient(0,0,W,H);rim.stops.forEach((k,n)=>g.addColorStop(n/(rim.stops.length-1),k))
    const t=FRAME.rim.width,x0=636,b=164,edge=()=>{c.moveTo(x0-34,t);c.arcTo(x0,t,x0+34,b,14);c.arcTo(x0+38,b,x0+90,b,16);c.lineTo(W-t-16,b);c.arcTo(W-t,b,W-t,b+16,14);c.lineTo(W-t,b+18)}
